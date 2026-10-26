@@ -1,21 +1,27 @@
 generator client {
   provider = "prisma-client-js"
 }
+
 datasource db {
   provider = "sqlite"
-  url      = "file:./dev.db"
+  url = "file:./dev.db"
 }
+
 model User {
-  id    String @id @default(cuid())
-  email String @unique
-  name  String?
+  id       String @id @default(cuid())
+  email    String @unique
+  name     String?
+  password String?
+  role     String @default("USER")
 }
+
 model Course {
   id          String   @id @default(cuid())
   title       String
   description String?
   lessons     Lesson[]
 }
+
 model Lesson {
   id       String  @id @default(cuid())
   title    String
@@ -23,22 +29,26 @@ model Lesson {
   courseId String?
   course   Course? @relation(fields: [courseId], references: [id])
 }
+
 model Progress {
   id      String   @id @default(cuid())
   percent Int
   note    String
   date    DateTime @default(now())
 }
+
 model AuditLog {
   id        String   @id @default(cuid())
   action    String
   createdAt DateTime @default(now())
 }
+
 model Message {
   id        String   @id @default(cuid())
   content   String
   createdAt DateTime @default(now())
 }
+
 model Enrollment {
   id        String   @id @default(cuid())
   userId    String
