@@ -1,4 +1,4 @@
-# Learn-to-learn - Complete Backend
+# Tooris- Complete Backend
 
 ## Stages Completed:
 ✅ Stage 1 - Auth Foundation
