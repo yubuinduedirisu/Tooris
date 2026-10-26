@@ -1,18 +1,47 @@
 generator client {
   provider = "prisma-client-js"
 }
-
 datasource db {
   provider = "sqlite"
-  url      = env("DATABASE_URL")
+  url      = "file:./dev.db"
 }
-
-// enum Role removed for sqlite compatibility
-
-
-model Institution {
-  id        Int      @id @default(autoincrement())
-  name      String
-  slug      String   @unique
+model User {
+  id    String @id @default(cuid())
+  email String @unique
+  name  String?
+}
+model Course {
+  id          String   @id @default(cuid())
+  title       String
+  description String?
+  lessons     Lesson[]
+}
+model Lesson {
+  id       String  @id @default(cuid())
+  title    String
+  content  String
+  courseId String?
+  course   Course? @relation(fields: [courseId], references: [id])
+}
+model Progress {
+  id      String   @id @default(cuid())
+  percent Int
+  note    String
+  date    DateTime @default(now())
+}
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  createdAt DateTime @default(now())
+}
+model Message {
+  id        String   @id @default(cuid())
+  content   String
+  createdAt DateTime @default(now())
+}
+model Enrollment {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String
   createdAt DateTime @default(now())
 }
