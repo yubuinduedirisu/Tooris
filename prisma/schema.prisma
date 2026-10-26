@@ -3,55 +3,102 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
-  url = "file:./dev.db"
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  INSTITUTION_ADMIN
+  TEACHER
+  STUDENT
+  PARENT
+}
+
+enum MembershipStatus {
+  ACTIVE
+  INVITED
+  SUSPENDED
 }
 
 model User {
-  id       String @id @default(cuid())
-  email    String @unique
-  name     String?
-  password String?
-  role     String @default("USER")
+  id            String   @id @default(cuid())
+  email         String   @unique
+  phone         String?  @unique
+  name          String
+  passwordHash  String
+  emailVerified Boolean  @default(false)
+  phoneVerified Boolean  @default(false)
+  avatarUrl     String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  memberships   Membership[]
+  sessions      Session[]
+  auditLogs     AuditLog[]
+
+  @@index([email])
 }
 
-model Course {
+model Institution {
   id          String   @id @default(cuid())
-  title       String
-  description String?
-  lessons     Lesson[]
+  name        String
+  slug        String   @unique
+  type        String   // SCHOOL, UNIVERSITY, TRAINING_CENTER
+  logoUrl     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  memberships Membership[]
+  auditLogs   AuditLog[]
+
+  @@index([slug])
 }
 
-model Lesson {
-  id       String  @id @default(cuid())
-  title    String
-  content  String
-  courseId String?
-  course   Course? @relation(fields: [courseId], references: [id])
+model Membership {
+  id            String           @id @default(cuid())
+  userId        String
+  institutionId String
+  role          Role
+  status        MembershipStatus @default(ACTIVE)
+  joinedAt      DateTime         @default(now())
+
+  user          User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  institution   Institution      @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, institutionId])
+  @@index([userId])
+  @@index([institutionId])
 }
 
-model Progress {
-  id      String   @id @default(cuid())
-  percent Int
-  note    String
-  date    DateTime @default(now())
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([token])
 }
 
 model AuditLog {
-  id        String   @id @default(cuid())
-  action    String
-  createdAt DateTime @default(now())
-}
+  id            String   @id @default(cuid())
+  actorId       String
+  action        String   // CREATE_USER, LOGIN, CHANGE_ROLE, etc
+  targetType    String?
+  targetId      String?
+  institutionId String?
+  metadata      Json?
+  timestamp     DateTime @default(now())
 
-model Message {
-  id        String   @id @default(cuid())
-  content   String
-  createdAt DateTime @default(now())
-}
+  actor         User     @relation(fields: [actorId], references: [id])
+  institution   Institution? @relation(fields: [institutionId], references: [id])
 
-model Enrollment {
-  id        String   @id @default(cuid())
-  userId    String
-  courseId  String
-  createdAt DateTime @default(now())
+  @@index([actorId])
+  @@index([institutionId])
+  @@index([timestamp])
 }
