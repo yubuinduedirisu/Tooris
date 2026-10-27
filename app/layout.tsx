@@ -1,9 +1,21 @@
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "Tooris - Secure Education Platform",
+  description: "A secure communication and management platform for educational institutions",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en">
-      <body style={{margin:0, fontFamily:"sans-serif"}}>
+      <body className="min-h-screen bg-background font-sans antialiased">
         {children}
       </body>
     </html>
-  )
+  );
 }
