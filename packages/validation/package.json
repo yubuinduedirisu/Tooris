@@ -1,0 +1,9 @@
+{
+  "name": "@tooris/validation",
+  "version": "1.0.0",
+  "main": "src/index.ts",
+  "type": "module",
+  "dependencies": {
+    "zod": "^3.22.0"
+  }
+}
