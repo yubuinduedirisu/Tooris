@@ -1,12 +1,33 @@
-import Link from "next/link"
+import Link from "next/link";
+
 export default function Home() {
   return (
-    <div style={{padding:20}}>
-      <h1>Learn-to-Learn v10 - 100%</h1>
-      <p>Assessment: {new Date().toLocaleString("en-GB", {timeZone:"Africa/Lagos"})}</p>
-      <Link href="/dashboard" style={{padding:10, background:"blue", color:"white"}}>Go to Dashboard</Link>
-      <br/><br/>
-      <Link href="/courses" style={{padding:10, background:"black", color:"white"}}>Go to Courses</Link>
-    </div>
-  )
+    <main className="flex min-h-screen flex-col items-center justify-center p-8">
+      <div className="text-center space-y-6">
+        <h1 className="text-5xl font-bold tracking-tight">
+          Tooris
+        </h1>
+        <p className="text-xl text-muted-foreground">
+          Secure Education Platform
+        </p>
+        <p className="text-sm text-gray-500">
+          Status: Stage 1 Complete - {new Date().toLocaleDateString()}
+        </p>
+        <div className="flex gap-4 justify-center pt-4">
+          <Link 
+            href="/dashboard" 
+            className="rounded-md bg-black px-6 py-2.5 text-white hover:bg-black/90"
+          >
+            Dashboard
+          </Link>
+          <Link 
+            href="/courses" 
+            className="rounded-md border px-6 py-2.5 hover:bg-gray-50"
+          >
+            Courses
+          </Link>
+        </div>
+      </div>
+    </main>
+  );
 }
