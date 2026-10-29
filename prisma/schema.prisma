@@ -3,89 +3,56 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url = env("DATABASE_URL")
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
 }
 
-enum Role {
-  SUPER_ADMIN
-  INSTITUTION_ADMIN
-  TEACHER
-  STUDENT
-  PARENT
-}
-
-enum MembershipStatus {
-  ACTIVE
-  INACTIVE
-  PENDING
-}
-
-model Institution {
+model User {
   id        String   @id @default(cuid())
-  slug      String   @unique
-  name      String
+  email     String   @unique
+  password  String
+  name      String?
+  role      Role     @default(STUDENT)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   memberships Membership[]
-  auditLogs   AuditLog[]
-  users       User[]
 }
 
-model User {
-  id             String    @id @default(cuid())
-  email          String    @unique
-  name           String?
-  password       String?
-  emailVerified  Boolean   @default(false)
-  phoneVerified  Boolean   @default(false)
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+model Institution {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
 
-  memberships Membership[]
-  sessions    Session[]
-  auditLogs   AuditLog[]
-  institutionId String?
-  institution   Institution? @relation(fields: [institutionId], references: [id])
+  members Membership[]
 }
 
 model Membership {
-  id            String           @id @default(cuid())
+  id            String     @id @default(cuid())
   userId        String
   institutionId String
-  role          Role             @default(STUDENT)
-  status        MembershipStatus @default(ACTIVE)
-  createdAt     DateTime         @default(now())
+  role          MemberRole @default(MEMBER)
+  createdAt     DateTime   @default(now())
 
-  user        User        @relation(fields: [userId], references: [id])
-  institution Institution @relation(fields: [institutionId], references: [id])
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  institution Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
 
   @@unique([userId, institutionId])
 }
 
-model Session {
-  id        String   @id @default(cuid())
-  userId    String
-  token     String   @unique
-  createdAt DateTime @default(now())
-
-  user User @relation(fields: [userId], references: [id])
+enum Role {
+  STUDENT
+  TEACHER
+  PARENT
+  ADMIN
+  SUPER_ADMIN
 }
 
-model AuditLog {
-  id            String   @id @default(cuid())
-  action        String
-  targetType    String?
-  targetId      String?
-  institutionId String?
-  metadata      Json?
-  timestamp     DateTime @default(now())
-  userId        String
-
-  user        User         @relation(fields: [userId], references: [id])
-  institution Institution? @relation(fields: [institutionId], references: [id])
-
-  @@index([timestamp])
+enum MemberRole {
+  MEMBER
+  ADMIN
+  OWNER
 }
