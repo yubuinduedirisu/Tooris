@@ -1,0 +1,57 @@
+{
+  "name": "Tooris - Fast Light",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:20-bullseye",
+  "customizations": {
+    "vscode": {
+      "extensions": ["bradlc.vscode-tailwindcss", "Prisma.prisma"],
+      "settings": {
+        "files.watcherExclude": {
+          "**/node_modules/**": true,
+          "**/.next/**": true
+        },
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/.next": true
+        },
+        "typescript.tsserver.maxTsServerMemory": 512,
+        "telemetry.telemetryLevel": "off",
+        "git.autofetch": false
+      }
+    }
+  },
+  "forwardPorts": [3000],
+  "postCreateCommand": "npm install --prefer-offline --no-audit --no-fund",
+  "remoteEnv": {
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "PRISMA_HIDE_UPDATE_MESSAGE": "1"
+  }
+}
+EOFcat > .devcontainer/devcontainer.json << 'EOF'
+{
+  "name": "Tooris - Fast Light",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:20-bullseye",
+  "customizations": {
+    "vscode": {
+      "extensions": ["bradlc.vscode-tailwindcss", "Prisma.prisma"],
+      "settings": {
+        "files.watcherExclude": {
+          "**/node_modules/**": true,
+          "**/.next/**": true
+        },
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/.next": true
+        },
+        "typescript.tsserver.maxTsServerMemory": 512,
+        "telemetry.telemetryLevel": "off",
+        "git.autofetch": false
+      }
+    }
+  },
+  "forwardPorts": [3000],
+  "postCreateCommand": "npm install --prefer-offline --no-audit --no-fund",
+  "remoteEnv": {
+    "NEXT_TELEMETRY_DISABLED": "1",
+    "PRISMA_HIDE_UPDATE_MESSAGE": "1"
+  }
+}
