@@ -1,10 +1,11 @@
 generator client {
   provider = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
 }
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
+  provider = "postgresql"
+  url = env("DATABASE_URL")
   directUrl = env("DIRECT_URL")
 }
 
@@ -16,7 +17,6 @@ model User {
   role      Role     @default(STUDENT)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-
   memberships Membership[]
 }
 
@@ -26,8 +26,8 @@ model Institution {
   slug        String   @unique
   description String?
   createdAt   DateTime @default(now())
-
   members Membership[]
+  courses Course[]
 }
 
 model Membership {
@@ -36,11 +36,19 @@ model Membership {
   institutionId String
   role          MemberRole @default(MEMBER)
   createdAt     DateTime   @default(now())
-
   user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   institution Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
-
   @@unique([userId, institutionId])
+}
+
+model Course {
+  id            String   @id @default(cuid())
+  title         String
+  description   String?
+  institutionId String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  institution Institution @relation(fields: [institutionId], references: [id], onDelete: Cascade)
 }
 
 enum Role {
