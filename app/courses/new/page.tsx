@@ -37,3 +37,4 @@ export default async function NewCoursePage() {
   )
 }
 export const dynamic = 'force-dynamic'
+export const dynamic = 'force-dynamic'
