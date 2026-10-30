@@ -36,3 +36,4 @@ export default async function NewCoursePage() {
     </main>
   )
 }
+export const dynamic = 'force-dynamic'

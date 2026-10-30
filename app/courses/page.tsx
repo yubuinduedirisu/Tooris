@@ -35,3 +35,4 @@ export default async function CoursesPage() {
 }
 
 export const dynamic = 'force-dynamic'
+export const dynamic = 'force-dynamic'
