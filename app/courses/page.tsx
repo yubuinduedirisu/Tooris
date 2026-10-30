@@ -1,5 +1,3 @@
-export const dynamic = 'force-dynamic'
-export const dynamic = 'force-dynamic'
 import { prisma } from '@/lib/prisma'
 import Link from 'next/link'
 
@@ -36,8 +34,4 @@ export default async function CoursesPage() {
   )
 }
 
-export const dynamic = 'force-dynamic'
-export const dynamic = 'force-dynamic'
 
-export const dynamic = 'force-dynamic'
-export const dynamic = 'force-dynamic'

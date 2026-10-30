@@ -1,5 +1,3 @@
-export const dynamic = 'force-dynamic'
-export const dynamic = 'force-dynamic'
 import { prisma } from '@/lib/prisma'
 import { redirect } from 'next/navigation'
 
@@ -38,5 +36,3 @@ export default async function NewCoursePage() {
     </main>
   )
 }
-export const dynamic = 'force-dynamic'
-export const dynamic = 'force-dynamic'
