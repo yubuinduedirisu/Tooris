@@ -1,23 +1,22 @@
-import { NextResponse } from 'next/server'
-import { prisma } from '@/lib/prisma'
-
-export async function POST(req: Request) {
-  try {
-    const { title, description } = await req.json()
-    const course = await prisma.course.create({
-      data: { title, description, institutionId: (await prisma.institution.findFirst())?.id || '' }
-    })
+import { NextResponse } from "next/server"
+import { prisma } from "@/lib/prisma"
+export async function GET(){
+  const courses = await prisma.course.findMany({ orderBy: { createdAt: 'desc' } })
+  return NextResponse.json(courses)
+}
+export async function POST(req: Request){
+  try{
+    const body = await req.json()
+    console.log("BODY:", body)
+    const title = body.title?.trim()
+    const code = (body.code || body.courseCode)?.trim().toUpperCase()
+    if(!title || !code) return NextResponse.json({error:`Missing - title:${title} code:${code}`},{status:400})
+    const exists = await prisma.course.findUnique({ where: { code } })
+    if(exists) return NextResponse.json({error:`Code ${code} exists already`},{status:400})
+    const course = await prisma.course.create({ data: { title, code, description: title } })
     return NextResponse.json(course)
-  } catch (e:any) {
-    // fallback if prisma path different
-    try {
-      const { PrismaClient } = await import('@prisma/client')
-      const p = new PrismaClient()
-      const inst = await p.institution.findFirst()
-      const course = await p.course.create({ data: { title: (await req.json()).title, description: (await req.json()).description, institutionId: inst?.id || '' } })
-      return NextResponse.json(course)
-    } catch (err) {
-      return NextResponse.json({ error: String(e) }, { status: 500 })
-    }
+  }catch(e:any){
+    console.error(e)
+    return NextResponse.json({error:e.message},{status:500})
   }
 }

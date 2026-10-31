@@ -4,3 +4,12 @@
   "postCreateCommand": "npm install",
   "forwardPorts": [3000]
 }
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "files.watcherExclude": { "**/node_modules/**": true }
+      }
+    }
+  },
+  "onAutoForward": "silent"
+}
