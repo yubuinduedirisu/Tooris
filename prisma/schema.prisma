@@ -36,6 +36,7 @@ model User {
   createdAt DateTime @default(now())
 }
 model GatewayCode {
+    role      String   @default("USER")
   id        String   @id @default(cuid())
   code      String   @unique
   used      Boolean  @default(false)
