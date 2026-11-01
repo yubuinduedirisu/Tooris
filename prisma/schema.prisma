@@ -1,45 +1,61 @@
 generator client {
   provider = "prisma-client-js"
 }
+
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
 model Course {
   id          String   @id @default(cuid())
   title       String
   code        String   @unique
   description String?
   createdAt   DateTime @default(now())
+  lessons     Lesson[]
 }
+
 model User {
-  id        String   @id @default(cuid())
-  fullName  String?
-  email     String   @unique
-  password  String?
-  phone     String?
-  age       Int?
-  sex       String?
-  country   String?
-  state     String?
-  county    String?
-  lga       String?
-  town      String?
-  village   String?
-  homeAddress String?
-  guardianName String?
-  guardianNumber String?
-  guarantorName String?
-  guarantorNumber String?
+  id                 String   @id @default(cuid())
+  fullName           String?
+  email              String   @unique
+  password           String?
+  phone              String?
+  age                Int?
+  sex                String?
+  county             String?
+  lga                String?
+  town               String?
+  village            String?
+  homeAddress        String?
+  guardianName       String?
+  guardianNumber     String?
+  guarantorName      String?
+  guarantorNumber    String?
   registrationNumber String?
-  gatewayCode String?
-  createdAt DateTime @default(now())
+  gatewayCode        String?
+  createdAt          DateTime @default(now())
 }
+
 model GatewayCode {
-    role      String   @default("USER")
+  role      String   @default("USER")
   id        String   @id @default(cuid())
   code      String   @unique
   used      Boolean  @default(false)
   usedBy    String?
   createdAt DateTime @default(now())
+}
+
+model Lesson {
+  id        String   @id @default(cuid())
+  title     String
+  order     Int
+  courseId  String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@map("lessons")
 }
