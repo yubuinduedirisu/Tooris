@@ -3,59 +3,309 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
-model Course {
-  id          String   @id @default(cuid())
-  title       String
-  code        String   @unique
-  description String?
-  createdAt   DateTime @default(now())
-  lessons     Lesson[]
+model AccessCode {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  status    String   @default("ACTIVE")
+  createdAt DateTime @default(now())
+  expiresAt DateTime?
+  usedAt    DateTime?
 }
 
 model User {
-  id                 String   @id @default(cuid())
-  fullName           String?
-  email              String   @unique
-  password           String?
-  phone              String?
-  age                Int?
-  sex                String?
-  county             String?
-  lga                String?
-  town               String?
-  village            String?
-  homeAddress        String?
-  guardianName       String?
-  guardianNumber     String?
-  guarantorName      String?
-  guarantorNumber    String?
-  registrationNumber String?
-  gatewayCode        String?
-  createdAt          DateTime @default(now())
+  id                String              @id @default(cuid())
+  email             String              @unique
+  password          String
+  role              String              @default("STUDENT")
+  createdAt         DateTime            @default(now())
+  age               Int?
+  isChild           Boolean             @default(false)
+  consentGiven      Boolean             @default(false)
+  guardianEmail     String?
+  dataProtected     Boolean             @default(true)
+  aiInteractions    AiInteraction[]
+  learningPaths     LearningPath[]
+  offlineQueues     OfflineQueue[]
+  submissions       Submission[]
+  examSessions      ExamSession[]
+  institutionLinks  InstitutionMember[]
+  parentLinks       ParentLink[]
+  wellbeingChecks   WellbeingCheck[]
+  credentials       Credential[]
+  accessibility     AccessibilityProfile?
+  safetyFlags       SafetyFlag[]
 }
 
-model GatewayCode {
-  role      String   @default("USER")
+model Course {
+  id          String           @id @default(cuid())
+  title       String
+  level       String           @default("ALL")
+  isChildSafe Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+  assessments Assessment[]
+  curriculum  CurriculumNode[]
+  assets      LibraryAsset[]
+}
+
+model ConsentLog {
   id        String   @id @default(cuid())
-  code      String   @unique
-  used      Boolean  @default(false)
-  usedBy    String?
+  userId    String
+  type      String
+  given     Boolean  @default(false)
   createdAt DateTime @default(now())
 }
 
-model Lesson {
+model Enrollment {
   id        String   @id @default(cuid())
-  title     String
-  order     Int
+  userId    String
   courseId  String
-  content   String
   createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  @@unique([userId, courseId])
+}
 
-  @@map("lessons")
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorEmail String?
+  action     String?
+  target     String?
+  detail     String?
+  ip         String?
+  createdAt  DateTime @default(now())
+}
+
+model SecurityEvent {
+  id        String   @id @default(cuid())
+  type      String
+  email     String?
+  severity  String   @default("LOW")
+  blocked   Boolean  @default(false)
+  detail    String?
+  createdAt DateTime @default(now())
+}
+
+model EnrollmentLog {
+  id         String   @id @default(cuid())
+  userId     String
+  courseId   String
+  action     String
+  ip         String?
+  userAgent  String?
+  roleAtTime String?
+  createdAt  DateTime @default(now())
+}
+
+model AiInteraction {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String?
+  type      String
+  prompt    String
+  response  String
+  subject   String?
+  level     String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  @@index([userId, courseId])
+}
+
+model LearningPath {
+  id            String   @id @default(cuid())
+  userId        String
+  courseId      String
+  status        String   @default("ACTIVE")
+  adaptiveLevel Int      @default(1)
+  progress      Float    @default(0)
+  strengths     String   @default("[]")
+  weaknesses    String   @default("[]")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  user          User     @relation(fields: [userId], references: [id])
+  @@unique([userId, courseId])
+}
+
+model OfflineQueue {
+  id        String   @id @default(cuid())
+  userId    String
+  action    String
+  payload   String
+  synced    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model SyncLog {
+  id        String   @id @default(cuid())
+  userId    String
+  deviceId  String?
+  status    String
+  createdAt DateTime @default(now())
+}
+
+model Assessment {
+  id        String     @id @default(cuid())
+  courseId  String
+  title     String
+  type      String     @default("QUIZ")
+  integrity Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  course    Course     @relation(fields: [courseId], references: [id])
+  questions Question[]
+}
+
+model Question {
+  id           String     @id @default(cuid())
+  assessmentId String
+  text         String
+  options      String     @default("[]")
+  answer       String
+  createdAt    DateTime   @default(now())
+  assessment   Assessment @relation(fields: [assessmentId], references: [id])
+}
+
+model Submission {
+  id           String   @id @default(cuid())
+  userId       String
+  assessmentId String
+  answers      String   @default("[]")
+  score        Float?
+  flagged      Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id])
+}
+
+model ExamSession {
+  id           String   @id @default(cuid())
+  userId       String
+  assessmentId String
+  startedAt    DateTime @default(now())
+  endedAt      DateTime?
+  ip           String?
+  integrityOk  Boolean  @default(true)
+  user         User     @relation(fields: [userId], references: [id])
+}
+
+model Institution {
+  id        String              @id @default(cuid())
+  name      String              @unique
+  type      String              @default("SCHOOL")
+  createdAt DateTime            @default(now())
+  members   InstitutionMember[]
+}
+
+model InstitutionMember {
+  id            String      @id @default(cuid())
+  userId        String
+  institutionId String
+  role          String      @default("MEMBER")
+  createdAt     DateTime    @default(now())
+  user          User        @relation(fields: [userId], references: [id])
+  institution   Institution @relation(fields: [institutionId], references: [id])
+  @@unique([userId, institutionId])
+}
+
+model CurriculumNode {
+  id        String   @id @default(cuid())
+  courseId  String
+  parentId  String?
+  title     String
+  language  String   @default("en")
+  level     String   @default("BEGINNER")
+  createdAt DateTime @default(now())
+  course    Course   @relation(fields: [courseId], references: [id])
+}
+
+model Translation {
+  id        String   @id @default(cuid())
+  key       String
+  lang      String
+  value     String
+  createdAt DateTime @default(now())
+  @@unique([key, lang])
+}
+
+model ParentLink {
+  id        String   @id @default(cuid())
+  parentId  String
+  childId   String
+  relation  String   @default("GUARDIAN")
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  parent    User     @relation(fields: [parentId], references: [id])
+}
+
+model WellbeingCheck {
+  id        String   @id @default(cuid())
+  userId    String
+  mood      String?
+  note      String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model CommunityPost {
+  id        String   @id @default(cuid())
+  authorId  String
+  content   String
+  safe      Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model LibraryAsset {
+  id        String   @id @default(cuid())
+  courseId  String?
+  title     String
+  type      String   @default("BOOK")
+  url       String?
+  childSafe Boolean  @default(true)
+  createdAt DateTime @default(now())
+  course    Course?  @relation(fields: [courseId], references: [id])
+}
+
+model Credential {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  hash      String   @unique
+  verified  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model AccessibilityProfile {
+  id           String  @id @default(cuid())
+  userId       String  @unique
+  screenReader Boolean @default(false)
+  highContrast Boolean @default(false)
+  fontSize     String  @default("NORMAL")
+  language     String  @default("en")
+  user         User    @relation(fields: [userId], references: [id])
+}
+
+model SafetyFlag {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String
+  detail    String?
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model SystemMetric {
+  id        String   @id @default(cuid())
+  name      String
+  value     Float
+  createdAt DateTime @default(now())
+}
+
+model SystemLog {
+  id        String   @id @default(cuid())
+  level     String   @default("INFO")
+  message   String
+  createdAt DateTime @default(now())
 }

@@ -1,0 +1,1 @@
+import{NextResponse}from"next/server";export async function GET(){return NextResponse.json({future:"ai/co-pilot",status:"ACTIVE"})} export async function POST(r:Request){return NextResponse.json({success:true,future:"ai/co-pilot"})}

@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server"; import { prisma } from "@/lib/prisma"; import { getCurrentUser, isSecurity } from "@/lib/auth";
+export async function GET(){const cur=await getCurrentUser(); if(!cur||!isSecurity(cur.role)) return NextResponse.json({ok:false},{status:403}); const logs=await prisma.consentLog.findMany({orderBy:{createdAt:"desc"},take:50}); const children=await prisma.user.findMany({where:{isChild:true}}); return NextResponse.json({logs,children})}

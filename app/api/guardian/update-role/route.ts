@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server"; import { prisma } from "@/lib/prisma"; import { getCurrentUser, isSupreme } from "@/lib/auth";
+export async function POST(req:Request){const cur=await getCurrentUser(); if(!cur||!isSupreme(cur.role)) return NextResponse.json({ok:false,msg:"Only SUPREME can delegate roles"}, {status:403}); const {userId,newRole}=await req.json(); const u=await prisma.user.update({where:{id:userId},data:{role:newRole}}); return NextResponse.json({ok:true,user:u})}

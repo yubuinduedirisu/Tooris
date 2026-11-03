@@ -1,0 +1,1 @@
+import{NextResponse}from"next/server";export async function GET(){return NextResponse.json({future:"credential/verify",status:"ACTIVE"})} export async function POST(r:Request){return NextResponse.json({success:true,future:"credential/verify"})}

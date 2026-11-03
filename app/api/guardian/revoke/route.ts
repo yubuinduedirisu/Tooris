@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server"; import { prisma } from "@/lib/prisma"; import { getCurrentUser, isSecurity } from "@/lib/auth";
+export async function POST(req:Request){const cur=await getCurrentUser(); if(!cur||!isSecurity(cur.role)) return NextResponse.json({ok:false,msg:"Unauthorized"}, {status:403}); const {id}=await req.json(); await prisma.accessCode.update({where:{id},data:{status:"REVOKED"}}); return NextResponse.json({ok:true})}

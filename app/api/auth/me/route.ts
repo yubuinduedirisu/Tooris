@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server"; import { cookies } from "next/headers"; import { prisma } from "@/lib/prisma";
+export async function GET(){try{const cs=cookies(); const c=cs.get("tooris_user")?.value; if(!c) return NextResponse.json({ok:false}); let u:any; try{u=JSON.parse(decodeURIComponent(c))}catch{u=JSON.parse(c)} const db=await prisma.user.findUnique({where:{id:u.id}}); if(!db) return NextResponse.json({ok:false}); return NextResponse.json({ok:true,user:db})}catch(e:any){return NextResponse.json({ok:false,error:String(e)})}}
