@@ -1,2 +1,3 @@
-import { NextResponse } from "next/server"; import { prisma } from "@/lib/prisma"; import bcrypt from "bcryptjs";
-export async function POST(req:Request){const {email,password,role}=await req.json(); if(!email||!password) return NextResponse.json({ok:false,msg:"Missing"}); const ex=await prisma.user.findUnique({where:{email}}); if(ex) return NextResponse.json({ok:false,msg:"Email already exists"}); const hash=await bcrypt.hash(password,10); const u=await prisma.user.create({data:{email,password:hash,role:role||"STUDENT"}}); return NextResponse.json({ok:true,user:{id:u.id,email:u.email,role:u.role}})}
+import { NextResponse } from "next/server";
+export async function GET(){ return NextResponse.json({status:"ACTIVE", path:""}); }
+export async function POST(req:Request){ const b=await req.json().catch(()=>(app/api/auth/register/route.ts)); return NextResponse.json({success:true, data:b}); }

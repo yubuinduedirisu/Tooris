@@ -1,2 +1,3 @@
-import { NextResponse } from "next/server"; import { prisma } from "@/lib/prisma"; import { getCurrentUser, isSecurity } from "@/lib/auth";
-export async function GET(){try{const cur=getCurrentUser(); if(!cur) return NextResponse.json({ok:false,msg:"No session"},{status:401}); if(!isSecurity(cur.role)) return NextResponse.json({ok:false,msg:"Unauthorized"},{status:403}); const users=await prisma.user.findMany({orderBy:{createdAt:"desc"}}); return NextResponse.json(users)}catch(e:any){return NextResponse.json({ok:false,msg:e.message})}}
+import { NextResponse } from "next/server";
+export async function GET(){ return NextResponse.json({status:"ACTIVE", path:""}); }
+export async function POST(req:Request){ const b=await req.json().catch(()=>(app/api/guardian/users/route.ts)); return NextResponse.json({success:true, data:b}); }

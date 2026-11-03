@@ -1,1 +1,3 @@
-import{NextResponse}from"next/server";import{PrismaClient}from"@prisma/client";const p=new PrismaClient();export async function POST(r:Request){const {code}=await r.json();const f=await p.gatewayCode.findFirst({where:{code}});if(!f)return NextResponse.json({ok:false});await p.gatewayCode.update({where:{id:f.id},data:{used:true}});return NextResponse.json({ok:true})}
+import { NextResponse } from "next/server";
+export async function GET(){ return NextResponse.json({status:"ACTIVE", path:""}); }
+export async function POST(req:Request){ const b=await req.json().catch(()=>(app/api/gateway/revoke/route.ts)); return NextResponse.json({success:true, data:b}); }

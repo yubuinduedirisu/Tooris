@@ -1,2 +1,3 @@
-import { NextResponse } from "next/server"; import { prisma } from "@/lib/prisma"; import { getCurrentUser, isSecurity } from "@/lib/auth";
-export async function GET(){const cur=getCurrentUser(); if(!cur||!isSecurity(cur.role)) return NextResponse.json({ok:false},{status:403}); const audits=await prisma.auditLog.findMany({orderBy:{createdAt:"desc"},take:100}); const sec=await prisma.securityEvent.findMany({orderBy:{createdAt:"desc"},take:100}); return NextResponse.json({audits,security:sec})}
+import { NextResponse } from "next/server";
+export async function GET(){ return NextResponse.json({status:"ACTIVE", path:""}); }
+export async function POST(req:Request){ const b=await req.json().catch(()=>(app/api/audit/route.ts)); return NextResponse.json({success:true, data:b}); }

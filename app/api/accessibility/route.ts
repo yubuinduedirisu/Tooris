@@ -1,1 +1,3 @@
-import{NextResponse}from"next/server";export async function GET(){return NextResponse.json({future:"accessibility",status:"ACTIVE"})} export async function POST(r:Request){return NextResponse.json({success:true,future:"accessibility"})}
+import { NextResponse } from "next/server";
+export async function GET(){ return NextResponse.json({status:"ACTIVE", path:""}); }
+export async function POST(req:Request){ const b=await req.json().catch(()=>(app/api/accessibility/route.ts)); return NextResponse.json({success:true, data:b}); }

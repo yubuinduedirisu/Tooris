@@ -1,2 +1,3 @@
-import { NextResponse } from "next/server"; import { prisma } from "@/lib/prisma"; import { getCurrentUser, isSupreme } from "@/lib/auth";
-export async function POST(req:Request){const cur=await getCurrentUser(); if(!cur||!isSupreme(cur.role)) return NextResponse.json({ok:false,msg:"Only SUPREME can delegate roles"}, {status:403}); const {userId,newRole}=await req.json(); const u=await prisma.user.update({where:{id:userId},data:{role:newRole}}); return NextResponse.json({ok:true,user:u})}
+import { NextResponse } from "next/server";
+export async function GET(){ return NextResponse.json({status:"ACTIVE", path:""}); }
+export async function POST(req:Request){ const b=await req.json().catch(()=>(app/api/guardian/update-role/route.ts)); return NextResponse.json({success:true, data:b}); }

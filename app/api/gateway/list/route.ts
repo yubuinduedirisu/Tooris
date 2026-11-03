@@ -1,2 +1,3 @@
-import { NextResponse } from "next/server"; import { prisma } from "@/lib/prisma";
-export async function GET(){const list=await prisma.accessCode.findMany({orderBy:{createdAt:"desc"},take:20}); return NextResponse.json(list)}
+import { NextResponse } from "next/server";
+export async function GET(){ return NextResponse.json({status:"ACTIVE", path:""}); }
+export async function POST(req:Request){ const b=await req.json().catch(()=>(app/api/gateway/list/route.ts)); return NextResponse.json({success:true, data:b}); }
