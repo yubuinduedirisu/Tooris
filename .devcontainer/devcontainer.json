@@ -1,15 +1,18 @@
 {
-  "name": "Tooris Next.js",
-  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
-  "postCreateCommand": "npm install",
-  "forwardPorts": [3000]
-}
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:20",
   "customizations": {
     "vscode": {
+      "extensions": [],
       "settings": {
-        "files.watcherExclude": { "**/node_modules/**": true }
+        "extensions.autoCheckUpdates": false,
+        "extensions.autoUpdate": false
       }
     }
   },
-  "onAutoForward": "silent"
+  "postCreateCommand": "npm install",
+  "postStartCommand": "npm run dev > /tmp/tooris.log 2>&1 &",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "onAutoForward": "openPreview" }
+  }
 }
