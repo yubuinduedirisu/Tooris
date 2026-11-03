@@ -1,3 +1,2 @@
-import { NextResponse } from "next/server";
-export async function GET(){ return NextResponse.json({status:"ACTIVE", path:""}); }
-export async function POST(req:Request){ const b=await req.json().catch(()=>(app/api/offline/sync/route.ts)); return NextResponse.json({success:true, data:b}); }
+import{NextResponse}from"next/server";export async function POST(){return NextResponse.json({synced:true})}
+export async function GET(){return NextResponse.json({future:"F2"})}
