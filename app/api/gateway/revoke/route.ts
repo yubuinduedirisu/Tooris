@@ -1,0 +1,1 @@
+import{NextResponse}from"next/server";import{PrismaClient}from"@prisma/client";const p=new PrismaClient();export async function POST(r:Request){const {code}=await r.json();const f=await p.gatewayCode.findFirst({where:{code}});if(!f)return NextResponse.json({ok:false});await p.gatewayCode.update({where:{id:f.id},data:{used:true}});return NextResponse.json({ok:true})}
