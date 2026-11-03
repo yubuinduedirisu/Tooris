@@ -1,0 +1,8 @@
+ M tsconfig.tsbuildinfo
+?? MASTER_PLAN.BACKUP.md
+?? TOORIS_201_COMPLETE_AUDIT_20261103_130911/
+?? TOORIS_201_FUTURES_COMPLETE_AUDIT.sh
+?? TOORIS_FULL_INSPECTION_REPORT.txt
+?? audit_reports/
+?? tooris_audit.py
+?? tooris_full_inspection.sh

@@ -1,0 +1,14 @@
+{
+  "audit": "TOORIS 201 FUTURES",
+  "expected_future_count": 201,
+  "generated_registry_rows": 201,
+  "missing_source_definitions": 197,
+  "duplicate_reference_numbers": 2,
+  "original_development_stages": 16,
+  "future_completion_claims": 0,
+  "automatic_approval": false,
+  "source_documents": [
+    "MASTER_PLAN.BACKUP.md",
+    "docs/01-master-governance/MASTER_PLAN.md"
+  ]
+}

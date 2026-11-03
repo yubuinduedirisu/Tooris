@@ -1,0 +1,288 @@
+{
+  "2": [
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 85,
+      "text": "./__tests__/stage2/test-1-api-401.js"
+    },
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 86,
+      "text": "./__tests__/stage2/test-2-institution-isolation.js"
+    },
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 87,
+      "text": "./__tests__/stage2/test-3-founder-creds.js"
+    },
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 88,
+      "text": "./__tests__/stage2/test-4-session-architecture.js"
+    },
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 89,
+      "text": "./__tests__/stage2/test-5-sacguardianGuard.js"
+    },
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 90,
+      "text": "./tests/stage2-verification.test.ts"
+    },
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 521,
+      "text": "./__tests__/stage2/test-4-session-architecture.js"
+    },
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 522,
+      "text": "./__tests__/stage2/test-1-api-401.js"
+    },
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 523,
+      "text": "./__tests__/stage2/test-5-sacguardianGuard.js"
+    },
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 524,
+      "text": "./__tests__/stage2/test-2-institution-isolation.js"
+    },
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 525,
+      "text": "./__tests__/stage2/test-3-founder-creds.js"
+    },
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 529,
+      "text": "./tests/stage2-verification.test.ts"
+    },
+    {
+      "file": "docs/TRACKING.md",
+      "line": 4,
+      "text": "| Auth SUPREME_AUTHORITY + bcrypt | Stage2 | COMPLETE | AuditLog GATEWAY_VERIFY + FAILED_LOGIN | [today] |"
+    },
+    {
+      "file": "docs/README.md",
+      "line": 10,
+      "text": "Current Priority: STAGE 1 Verification + STAGE 2 COMPLETE Evidence (done 2026-11-03)"
+    },
+    {
+      "file": "docs/TESTING_STRATEGY.md",
+      "line": 15,
+      "text": "## Stage 2 Checks"
+    },
+    {
+      "file": "docs/API_DESIGN.md",
+      "line": 13,
+      "text": "## Planned Routes - Stage 2"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "line": 21,
+      "text": "- Redis (Stage 2), S3 (Stage 3), Service Worker (Stage 5)"
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "line": 3,
+      "text": "Stage 2: Auth + Multi-tenancy - NEXT"
+    },
+    {
+      "file": "docs/03-security/SACGUARDRISS.md",
+      "line": 15,
+      "text": "- Status: PLANNED \u2014 next priority after Stage 2 verification"
+    },
+    {
+      "file": "docs/status/EVIDENCE_2026-11-03.md",
+      "line": 3,
+      "text": "## STAGE 2 AUTH \u2014 COMPLETE"
+    }
+  ],
+  "3": [
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 91,
+      "text": "./tests/stage3-verification.test.ts"
+    },
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 528,
+      "text": "./tests/stage3-verification.test.ts"
+    },
+    {
+      "file": "docs/ERD_v31Oct2026.md",
+      "line": 1,
+      "text": "# ERD v31Oct2026 - CONTROLLED MIGRATION - STAGE 3"
+    },
+    {
+      "file": "docs/ERD_v31Oct2026.md",
+      "line": 19,
+      "text": "Stage 3 tests will prove 6 Courses Proof: Institution A cannot see Institution B courses (403)"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "line": 21,
+      "text": "- Redis (Stage 2), S3 (Stage 3), Service Worker (Stage 5)"
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "line": 4,
+      "text": "Stage 3: Core Learning"
+    },
+    {
+      "file": "docs/status/EVIDENCE_2026-11-03.md",
+      "line": 8,
+      "text": "## STAGE 3 CORE LEARNING \u2014 COMPLETE"
+    }
+  ],
+  "1": [
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 543,
+      "text": "# REDIS (Stage 1.3)"
+    },
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 546,
+      "text": "# OBJECT STORAGE (Stage 1.3 - S3 Compatible)"
+    },
+    {
+      "file": "docs/TRACKING.md",
+      "line": 3,
+      "text": "| Foundation DB migrations | Stage1 | COMPLETE | Prisma schema + npx prisma migrate | [today] |"
+    },
+    {
+      "file": "docs/README.md",
+      "line": 10,
+      "text": "Current Priority: STAGE 1 Verification + STAGE 2 COMPLETE Evidence (done 2026-11-03)"
+    },
+    {
+      "file": "docs/TESTING_STRATEGY.md",
+      "line": 11,
+      "text": "## Stage 1 Checks"
+    },
+    {
+      "file": "docs/DEPLOYMENT.md",
+      "line": 1,
+      "text": "# Deployment - Stage 1"
+    },
+    {
+      "file": "docs/DEPLOYMENT.md",
+      "line": 15,
+      "text": "## Docker (Future Stage 1)"
+    },
+    {
+      "file": "docs/API_DESIGN.md",
+      "line": 1,
+      "text": "# API Design - Stage 1"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "line": 1,
+      "text": "# TOORIS Architecture v2.1 - Stage 1"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "line": 17,
+      "text": "## Tech Stack - Stage 1"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "line": 29,
+      "text": "## Stage 1 Acceptance"
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "line": 2,
+      "text": "Stage 1: Foundation - COMPLETE"
+    },
+    {
+      "file": "packages/ui/README.md",
+      "line": 2,
+      "text": "Stage 1 Complete - Shared Components"
+    }
+  ],
+  "4": [
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 553,
+      "text": "# AI PROVIDERS (Stage 4 prep - placeholder)"
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "line": 5,
+      "text": "Stage 4: AI Intelligence"
+    }
+  ],
+  "8": [
+    {
+      "file": "TOORIS_FULL_INSPECTION_REPORT.txt",
+      "line": 558,
+      "text": "# PAYMENTS (Stage 8 prep)"
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "line": 9,
+      "text": "Stage 8: Ecosystem"
+    }
+  ],
+  "6": [
+    {
+      "file": "docs/TRACKING.md",
+      "line": 5,
+      "text": "| Enrollment enroll+list | Stage6 | COMPLETE | Enrollment 5, EnrollmentLog 8, 429 rate limit, 409 duplicate | [today] |"
+    },
+    {
+      "file": "docs/TRACKING.md",
+      "line": 6,
+      "text": "| SACGUARDISS F1-F5 overlay M6 | Stage6 | COMPLETE | ConsentLog 1, isChildSafe, dataProtected true, roleAtTime+IP | [today] |"
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "line": 7,
+      "text": "Stage 6: Multilingual"
+    }
+  ],
+  "5": [
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "line": 21,
+      "text": "- Redis (Stage 2), S3 (Stage 3), Service Worker (Stage 5)"
+    },
+    {
+      "file": "docs/ROADMAP.md",
+      "line": 6,
+      "text": "Stage 5: Offline-First"
+    }
+  ],
+  "7": [
+    {
+      "file": "docs/ROADMAP.md",
+      "line": 8,
+      "text": "Stage 7: Assessments"
+    }
+  ],
+  "9": [
+    {
+      "file": "docs/ROADMAP.md",
+      "line": 10,
+      "text": "Stage 9: Accessibility"
+    }
+  ],
+  "10": [
+    {
+      "file": "docs/ROADMAP.md",
+      "line": 11,
+      "text": "Stage 10: Launch"
+    }
+  ],
+  "11": [],
+  "12": [],
+  "13": [],
+  "14": [],
+  "15": [],
+  "16": []
+}

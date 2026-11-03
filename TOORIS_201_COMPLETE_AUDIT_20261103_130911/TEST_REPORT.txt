@@ -1,0 +1,1398 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/workspaces/Tooris[39m
+
+ [31m❯[39m tests/stage2-verification.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 55[2mms[22m[39m
+[31m     [31m×[31m B1: /api/courses without token must be 401 NOT 302 redirect[39m[32m 53[2mms[22m[39m
+ [31m❯[39m tests/stage3-verification.test.ts [2m([22m[2m7 tests[22m[2m | [22m[31m4 failed[39m[2m)[22m[32m 54[2mms[22m[39m
+[31m       [31m×[31m prisma/schema.prisma must exist and be valid[39m[32m 15[2mms[22m[39m
+[31m       [31m×[31m Institution has slug for concealed gateway[39m[32m 5[2mms[22m[39m
+[31m       [31m×[31m Session must have jti + refreshTokenHash + 15m+7d fields[39m[32m 10[2mms[22m[39m
+[31m       [31m×[31m FounderCredential table separate from User.passwordHash - Law 6[39m[32m 16[2mms[22m[39m
+       [32m✓[39m User, Course, Session, AuditLog must have institutionId[32m 4[2mms[22m[39m
+       [32m✓[39m No Business Centre models in Stage 3[32m 1[2mms[22m[39m
+     [32m✓[39m ERD designed, validated, NOT migrated - Ready for CERTIFY ERD[32m 0[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 5 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m tests/stage2-verification.test.ts[2m > [22mSTAGE 2 - BLOCKED FOR COMPLETE[2m > [22mB1: /api/courses without token must be 401 NOT 302 redirect
+[31m[1mTypeError[22m: fetch failed[39m
+[36m [2m❯[22m req tests/stage2-verification.test.ts:[2m4:15[22m[39m
+    [90m  2|[39m [35mconst[39m [33mBASE_URL[39m [33m=[39m process[33m.[39menv[33m.[39m[33mTEST_BASE_URL[39m [33m||[39m [32m'http://localhost:3000'[39m[33m;[39m
+    [90m  3|[39m [35masync[39m [35mfunction[39m [34mreq[39m(path[33m:[39m string[33m,[39m opts[33m:[39m any [33m=[39m {}) {
+    [90m  4|[39m   [35mconst[39m res [33m=[39m [35mawait[39m [34mfetch[39m([32m`[39m[36m${[39m[33mBASE_URL[39m[36m}[39m[32m[39m[36m${[39mpath[36m}[39m[32m`[39m[33m,[39m {
+    [90m   |[39m               [31m^[39m
+    [90m  5|[39m     [33m...[39mopts[33m,[39m
+    [90m  6|[39m     headers: { 'Content-Type': 'application/json', ...(opts.headers ||…
+[90m [2m❯[22m tests/stage2-verification.test.ts:[2m12:15[22m[39m
+
+{
+  stack: 'AggregateError: \n' +
+    '    at internalConnectMultiple (node:net:1122:18)\n' +
+    '    at afterConnectMultiple (node:net:1689:7)',
+  errors: [
+    {
+      stack: 'Error: connect ECONNREFUSED ::1:3000\n' +
+        '    at createConnectionError (node:net:1652:14)\n' +
+        '    at afterConnectMultiple (node:net:1682:16)',
+      message: 'connect ECONNREFUSED ::1:3000',
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '::1',
+      port: 3000,
+      constructor: 'Function<Error>',
+      name: 'Error',
+      toString: 'Function<toString>'
+    },
+    {
+      stack: 'Error: connect ECONNREFUSED 127.0.0.1:3000\n' +
+        '    at createConnectionError (node:net:1652:14)\n' +
+        '    at afterConnectMultiple (node:net:1682:16)',
+      message: 'connect ECONNREFUSED 127.0.0.1:3000',
+      errno: -111,
+      code: 'ECONNREFUSED',
+      syscall: 'connect',
+      address: '127.0.0.1',
+      port: 3000,
+      constructor: 'Function<Error>',
+      name: 'Error',
+      toString: 'Function<toString>'
+    }
+  ],
+  code: 'ECONNREFUSED',
+  constructor: 'Function<AggregateError>',
+  name: 'Caused by: AggregateError',
+  message: '',
+  toString: 'Function<toString>',
+  stacks: []
+}
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ errors: [ { stack: 'Error: connect ECONNREFUSED ::1:3000\n    at createConnectionError (node:net:1652:14)\n    at afterConnectMultiple (node:net:1682:16)', message: 'connect ECONNREFUSED ::1:3000', errno: -111, code: 'ECONNREFUSED', syscall: 'connect', address: '::1', port: 3000, constructor: 'Function<Error>', name: 'Error', toString: 'Function<toString>' }, { stack: 'Error: connect ECONNREFUSED 127.0.0.1:3000\n    at createConnectionError (node:net:1652:14)\n    at afterConnectMultiple (node:net:1682:16)', message: 'connect ECONNREFUSED 127.0.0.1:3000', errno: -111, code: 'ECONNREFUSED', syscall: 'connect', address: '127.0.0.1', port: 3000, constructor: 'Function<Error>', name: 'Error', toString: 'Function<toString>' } ], code: 'ECONNREFUSED' }[39m
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/stage3-verification.test.ts[2m > [22mSTAGE 3 VERIFICATION - 6 Courses Proof + ERD[2m > [22mC1: ERD File Exists[2m > [22mprisma/schema.prisma must exist and be valid
+[31m[1mAssertionError[22m: expected 'generator client {\n  provider = "pri…' to contain 'model Session'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- model Session[39m
+[31m+ generator client {[39m
+[31m+   provider = "prisma-client-js"[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ datasource db {[39m
+[31m+   provider = "sqlite"[39m
+[31m+   url      = env("DATABASE_URL")[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AccessCode {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   code      String   @unique[39m
+[31m+   status    String   @default("ACTIVE")[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   expiresAt DateTime?[39m
+[31m+   usedAt    DateTime?[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model User {[39m
+[31m+   id                String              @id @default(cuid())[39m
+[31m+   email             String              @unique[39m
+[31m+   password          String[39m
+[31m+   role              String              @default("STUDENT")[39m
+[31m+   createdAt         DateTime            @default(now())[39m
+[31m+   age               Int?[39m
+[31m+   isChild           Boolean             @default(false)[39m
+[31m+   consentGiven      Boolean             @default(false)[39m
+[31m+   guardianEmail     String?[39m
+[31m+   dataProtected     Boolean             @default(true)[39m
+[31m+   aiInteractions    AiInteraction[][39m
+[31m+   learningPaths     LearningPath[][39m
+[31m+   offlineQueues     OfflineQueue[][39m
+[31m+   submissions       Submission[][39m
+[31m+   examSessions      ExamSession[][39m
+[31m+   institutionLinks  InstitutionMember[][39m
+[31m+   parentLinks       ParentLink[][39m
+[31m+   wellbeingChecks   WellbeingCheck[][39m
+[31m+   credentials       Credential[][39m
+[31m+   accessibility     AccessibilityProfile?[39m
+[31m+   safetyFlags       SafetyFlag[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Course {[39m
+[31m+   id          String           @id @default(cuid())[39m
+[31m+   title       String[39m
+[31m+   level       String           @default("ALL")[39m
+[31m+   isChildSafe Boolean          @default(true)[39m
+[31m+   createdAt   DateTime         @default(now())[39m
+[31m+   assessments Assessment[][39m
+[31m+   curriculum  CurriculumNode[][39m
+[31m+   assets      LibraryAsset[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model ConsentLog {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   type      String[39m
+[31m+   given     Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Enrollment {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   courseId  String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   @@unique([userId, courseId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AuditLog {[39m
+[31m+   id         String   @id @default(cuid())[39m
+[31m+   actorId    String?[39m
+[31m+   actorEmail String?[39m
+[31m+   action     String?[39m
+[31m+   target     String?[39m
+[31m+   detail     String?[39m
+[31m+   ip         String?[39m
+[31m+   createdAt  DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SecurityEvent {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   type      String[39m
+[31m+   email     String?[39m
+[31m+   severity  String   @default("LOW")[39m
+[31m+   blocked   Boolean  @default(false)[39m
+[31m+   detail    String?[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model EnrollmentLog {[39m
+[31m+   id         String   @id @default(cuid())[39m
+[31m+   userId     String[39m
+[31m+   courseId   String[39m
+[31m+   action     String[39m
+[31m+   ip         String?[39m
+[31m+   userAgent  String?[39m
+[31m+   roleAtTime String?[39m
+[31m+   createdAt  DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AiInteraction {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   courseId  String?[39m
+[31m+   type      String[39m
+[31m+   prompt    String[39m
+[31m+   response  String[39m
+[31m+   subject   String?[39m
+[31m+   level     String?[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+   @@index([userId, courseId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model LearningPath {[39m
+[31m+   id            String   @id @default(cuid())[39m
+[31m+   userId        String[39m
+[31m+   courseId      String[39m
+[31m+   status        String   @default("ACTIVE")[39m
+[31m+   adaptiveLevel Int      @default(1)[39m
+[31m+   progress      Float    @default(0)[39m
+[31m+   strengths     String   @default("[]")[39m
+[31m+   weaknesses    String   @default("[]")[39m
+[31m+   createdAt     DateTime @default(now())[39m
+[31m+   updatedAt     DateTime @updatedAt[39m
+[31m+   user          User     @relation(fields: [userId], references: [id])[39m
+[31m+   @@unique([userId, courseId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model OfflineQueue {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   action    String[39m
+[31m+   payload   String[39m
+[31m+   synced    Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SyncLog {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   deviceId  String?[39m
+[31m+   status    String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Assessment {[39m
+[31m+   id        String     @id @default(cuid())[39m
+[31m+   courseId  String[39m
+[31m+   title     String[39m
+[31m+   type      String     @default("QUIZ")[39m
+[31m+   integrity Boolean    @default(true)[39m
+[31m+   createdAt DateTime   @default(now())[39m
+[31m+   course    Course     @relation(fields: [courseId], references: [id])[39m
+[31m+   questions Question[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Question {[39m
+[31m+   id           String     @id @default(cuid())[39m
+[31m+   assessmentId String[39m
+[31m+   text         String[39m
+[31m+   options      String     @default("[]")[39m
+[31m+   answer       String[39m
+[31m+   createdAt    DateTime   @default(now())[39m
+[31m+   assessment   Assessment @relation(fields: [assessmentId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Submission {[39m
+[31m+   id           String   @id @default(cuid())[39m
+[31m+   userId       String[39m
+[31m+   assessmentId String[39m
+[31m+   answers      String   @default("[]")[39m
+[31m+   score        Float?[39m
+[31m+   flagged      Boolean  @default(false)[39m
+[31m+   createdAt    DateTime @default(now())[39m
+[31m+   user         User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model ExamSession {[39m
+[31m+   id           String   @id @default(cuid())[39m
+[31m+   userId       String[39m
+[31m+   assessmentId String[39m
+[31m+   startedAt    DateTime @default(now())[39m
+[31m+   endedAt      DateTime?[39m
+[31m+   ip           String?[39m
+[31m+   integrityOk  Boolean  @default(true)[39m
+[31m+   user         User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Institution {[39m
+[31m+   id        String              @id @default(cuid())[39m
+[31m+   name      String              @unique[39m
+[31m+   type      String              @default("SCHOOL")[39m
+[31m+   createdAt DateTime            @default(now())[39m
+[31m+   members   InstitutionMember[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model InstitutionMember {[39m
+[31m+   id            String      @id @default(cuid())[39m
+[31m+   userId        String[39m
+[31m+   institutionId String[39m
+[31m+   role          String      @default("MEMBER")[39m
+[31m+   createdAt     DateTime    @default(now())[39m
+[31m+   user          User        @relation(fields: [userId], references: [id])[39m
+[31m+   institution   Institution @relation(fields: [institutionId], references: [id])[39m
+[31m+   @@unique([userId, institutionId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model CurriculumNode {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   courseId  String[39m
+[31m+   parentId  String?[39m
+[31m+   title     String[39m
+[31m+   language  String   @default("en")[39m
+[31m+   level     String   @default("BEGINNER")[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   course    Course   @relation(fields: [courseId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Translation {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   key       String[39m
+[31m+   lang      String[39m
+[31m+   value     String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   @@unique([key, lang])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model ParentLink {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   parentId  String[39m
+[31m+   childId   String[39m
+[31m+   relation  String   @default("GUARDIAN")[39m
+[31m+   verified  Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   parent    User     @relation(fields: [parentId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model WellbeingCheck {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   mood      String?[39m
+[31m+   note      String?[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model CommunityPost {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   authorId  String[39m
+[31m+   content   String[39m
+[31m+   safe      Boolean  @default(true)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model LibraryAsset {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   courseId  String?[39m
+[31m+   title     String[39m
+[31m+   type      String   @default("BOOK")[39m
+[31m+   url       String?[39m
+[31m+   childSafe Boolean  @default(true)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   course    Course?  @relation(fields: [courseId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Credential {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   title     String[39m
+[31m+   hash      String   @unique[39m
+[31m+   verified  Boolean  @default(true)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AccessibilityProfile {[39m
+[31m+   id           String  @id @default(cuid())[39m
+[31m+   userId       String  @unique[39m
+[31m+   screenReader Boolean @default(false)[39m
+[31m+   highContrast Boolean @default(false)[39m
+[31m+   fontSize     String  @default("NORMAL")[39m
+[31m+   language     String  @default("en")[39m
+[31m+   user         User    @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SafetyFlag {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   type      String[39m
+[31m+   detail    String?[39m
+[31m+   resolved  Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SystemMetric {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   name      String[39m
+[31m+   value     Float[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SystemLog {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   level     String   @default("INFO")[39m
+[31m+   message   String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+
+[36m [2m❯[22m tests/stage3-verification.test.ts:[2m10:22[22m[39m
+    [90m  8|[39m       [35mconst[39m schema [33m=[39m fs[33m.[39m[34mreadFileSync[39m([32m'prisma/schema.prisma'[39m[33m,[39m[32m'utf8'[39m)[33m;[39m
+    [90m  9|[39m       [34mexpect[39m(schema)[33m.[39m[34mtoContain[39m([32m'model Institution'[39m)[33m;[39m
+    [90m 10|[39m       [34mexpect[39m(schema)[33m.[39m[34mtoContain[39m([32m'model Session'[39m)[33m;[39m
+    [90m   |[39m                      [31m^[39m
+    [90m 11|[39m       [34mexpect[39m(schema)[33m.[39m[34mtoContain[39m([32m'model FounderCredential'[39m)[33m;[39m
+    [90m 12|[39m       [34mexpect[39m(schema)[33m.[39m[34mtoContain[39m([32m'model AuditLog'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/stage3-verification.test.ts[2m > [22mSTAGE 3 VERIFICATION - 6 Courses Proof + ERD[2m > [22mC1: ERD File Exists[2m > [22mInstitution has slug for concealed gateway
+[31m[1mAssertionError[22m: expected 'generator client {\n  provider = "pri…' to contain 'slug'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- slug[39m
+[31m+ generator client {[39m
+[31m+   provider = "prisma-client-js"[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ datasource db {[39m
+[31m+   provider = "sqlite"[39m
+[31m+   url      = env("DATABASE_URL")[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AccessCode {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   code      String   @unique[39m
+[31m+   status    String   @default("ACTIVE")[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   expiresAt DateTime?[39m
+[31m+   usedAt    DateTime?[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model User {[39m
+[31m+   id                String              @id @default(cuid())[39m
+[31m+   email             String              @unique[39m
+[31m+   password          String[39m
+[31m+   role              String              @default("STUDENT")[39m
+[31m+   createdAt         DateTime            @default(now())[39m
+[31m+   age               Int?[39m
+[31m+   isChild           Boolean             @default(false)[39m
+[31m+   consentGiven      Boolean             @default(false)[39m
+[31m+   guardianEmail     String?[39m
+[31m+   dataProtected     Boolean             @default(true)[39m
+[31m+   aiInteractions    AiInteraction[][39m
+[31m+   learningPaths     LearningPath[][39m
+[31m+   offlineQueues     OfflineQueue[][39m
+[31m+   submissions       Submission[][39m
+[31m+   examSessions      ExamSession[][39m
+[31m+   institutionLinks  InstitutionMember[][39m
+[31m+   parentLinks       ParentLink[][39m
+[31m+   wellbeingChecks   WellbeingCheck[][39m
+[31m+   credentials       Credential[][39m
+[31m+   accessibility     AccessibilityProfile?[39m
+[31m+   safetyFlags       SafetyFlag[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Course {[39m
+[31m+   id          String           @id @default(cuid())[39m
+[31m+   title       String[39m
+[31m+   level       String           @default("ALL")[39m
+[31m+   isChildSafe Boolean          @default(true)[39m
+[31m+   createdAt   DateTime         @default(now())[39m
+[31m+   assessments Assessment[][39m
+[31m+   curriculum  CurriculumNode[][39m
+[31m+   assets      LibraryAsset[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model ConsentLog {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   type      String[39m
+[31m+   given     Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Enrollment {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   courseId  String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   @@unique([userId, courseId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AuditLog {[39m
+[31m+   id         String   @id @default(cuid())[39m
+[31m+   actorId    String?[39m
+[31m+   actorEmail String?[39m
+[31m+   action     String?[39m
+[31m+   target     String?[39m
+[31m+   detail     String?[39m
+[31m+   ip         String?[39m
+[31m+   createdAt  DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SecurityEvent {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   type      String[39m
+[31m+   email     String?[39m
+[31m+   severity  String   @default("LOW")[39m
+[31m+   blocked   Boolean  @default(false)[39m
+[31m+   detail    String?[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model EnrollmentLog {[39m
+[31m+   id         String   @id @default(cuid())[39m
+[31m+   userId     String[39m
+[31m+   courseId   String[39m
+[31m+   action     String[39m
+[31m+   ip         String?[39m
+[31m+   userAgent  String?[39m
+[31m+   roleAtTime String?[39m
+[31m+   createdAt  DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AiInteraction {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   courseId  String?[39m
+[31m+   type      String[39m
+[31m+   prompt    String[39m
+[31m+   response  String[39m
+[31m+   subject   String?[39m
+[31m+   level     String?[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+   @@index([userId, courseId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model LearningPath {[39m
+[31m+   id            String   @id @default(cuid())[39m
+[31m+   userId        String[39m
+[31m+   courseId      String[39m
+[31m+   status        String   @default("ACTIVE")[39m
+[31m+   adaptiveLevel Int      @default(1)[39m
+[31m+   progress      Float    @default(0)[39m
+[31m+   strengths     String   @default("[]")[39m
+[31m+   weaknesses    String   @default("[]")[39m
+[31m+   createdAt     DateTime @default(now())[39m
+[31m+   updatedAt     DateTime @updatedAt[39m
+[31m+   user          User     @relation(fields: [userId], references: [id])[39m
+[31m+   @@unique([userId, courseId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model OfflineQueue {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   action    String[39m
+[31m+   payload   String[39m
+[31m+   synced    Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SyncLog {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   deviceId  String?[39m
+[31m+   status    String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Assessment {[39m
+[31m+   id        String     @id @default(cuid())[39m
+[31m+   courseId  String[39m
+[31m+   title     String[39m
+[31m+   type      String     @default("QUIZ")[39m
+[31m+   integrity Boolean    @default(true)[39m
+[31m+   createdAt DateTime   @default(now())[39m
+[31m+   course    Course     @relation(fields: [courseId], references: [id])[39m
+[31m+   questions Question[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Question {[39m
+[31m+   id           String     @id @default(cuid())[39m
+[31m+   assessmentId String[39m
+[31m+   text         String[39m
+[31m+   options      String     @default("[]")[39m
+[31m+   answer       String[39m
+[31m+   createdAt    DateTime   @default(now())[39m
+[31m+   assessment   Assessment @relation(fields: [assessmentId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Submission {[39m
+[31m+   id           String   @id @default(cuid())[39m
+[31m+   userId       String[39m
+[31m+   assessmentId String[39m
+[31m+   answers      String   @default("[]")[39m
+[31m+   score        Float?[39m
+[31m+   flagged      Boolean  @default(false)[39m
+[31m+   createdAt    DateTime @default(now())[39m
+[31m+   user         User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model ExamSession {[39m
+[31m+   id           String   @id @default(cuid())[39m
+[31m+   userId       String[39m
+[31m+   assessmentId String[39m
+[31m+   startedAt    DateTime @default(now())[39m
+[31m+   endedAt      DateTime?[39m
+[31m+   ip           String?[39m
+[31m+   integrityOk  Boolean  @default(true)[39m
+[31m+   user         User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Institution {[39m
+[31m+   id        String              @id @default(cuid())[39m
+[31m+   name      String              @unique[39m
+[31m+   type      String              @default("SCHOOL")[39m
+[31m+   createdAt DateTime            @default(now())[39m
+[31m+   members   InstitutionMember[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model InstitutionMember {[39m
+[31m+   id            String      @id @default(cuid())[39m
+[31m+   userId        String[39m
+[31m+   institutionId String[39m
+[31m+   role          String      @default("MEMBER")[39m
+[31m+   createdAt     DateTime    @default(now())[39m
+[31m+   user          User        @relation(fields: [userId], references: [id])[39m
+[31m+   institution   Institution @relation(fields: [institutionId], references: [id])[39m
+[31m+   @@unique([userId, institutionId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model CurriculumNode {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   courseId  String[39m
+[31m+   parentId  String?[39m
+[31m+   title     String[39m
+[31m+   language  String   @default("en")[39m
+[31m+   level     String   @default("BEGINNER")[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   course    Course   @relation(fields: [courseId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Translation {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   key       String[39m
+[31m+   lang      String[39m
+[31m+   value     String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   @@unique([key, lang])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model ParentLink {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   parentId  String[39m
+[31m+   childId   String[39m
+[31m+   relation  String   @default("GUARDIAN")[39m
+[31m+   verified  Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   parent    User     @relation(fields: [parentId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model WellbeingCheck {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   mood      String?[39m
+[31m+   note      String?[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model CommunityPost {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   authorId  String[39m
+[31m+   content   String[39m
+[31m+   safe      Boolean  @default(true)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model LibraryAsset {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   courseId  String?[39m
+[31m+   title     String[39m
+[31m+   type      String   @default("BOOK")[39m
+[31m+   url       String?[39m
+[31m+   childSafe Boolean  @default(true)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   course    Course?  @relation(fields: [courseId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Credential {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   title     String[39m
+[31m+   hash      String   @unique[39m
+[31m+   verified  Boolean  @default(true)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AccessibilityProfile {[39m
+[31m+   id           String  @id @default(cuid())[39m
+[31m+   userId       String  @unique[39m
+[31m+   screenReader Boolean @default(false)[39m
+[31m+   highContrast Boolean @default(false)[39m
+[31m+   fontSize     String  @default("NORMAL")[39m
+[31m+   language     String  @default("en")[39m
+[31m+   user         User    @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SafetyFlag {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   type      String[39m
+[31m+   detail    String?[39m
+[31m+   resolved  Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SystemMetric {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   name      String[39m
+[31m+   value     Float[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SystemLog {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   level     String   @default("INFO")[39m
+[31m+   message   String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+
+[36m [2m❯[22m tests/stage3-verification.test.ts:[2m19:22[22m[39m
+    [90m 17|[39m     [34mit[39m([32m'Institution has slug for concealed gateway'[39m[33m,[39m () [33m=>[39m {
+    [90m 18|[39m       [35mconst[39m schema [33m=[39m fs[33m.[39m[34mreadFileSync[39m([32m'prisma/schema.prisma'[39m[33m,[39m[32m'utf8'[39m)[33m;[39m
+    [90m 19|[39m       [34mexpect[39m(schema)[33m.[39m[34mtoContain[39m([32m'slug'[39m)[33m;[39m
+    [90m   |[39m                      [31m^[39m
+    [90m 20|[39m       [34mexpect[39m(schema)[33m.[39m[34mtoContain[39m([32m'@unique'[39m)[33m;[39m
+    [90m 21|[39m     })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/stage3-verification.test.ts[2m > [22mSTAGE 3 VERIFICATION - 6 Courses Proof + ERD[2m > [22mC2: Session Architecture - Correction #1 - NOT 7d->30m naive[2m > [22mSession must have jti + refreshTokenHash + 15m+7d fields
+[31m[1mAssertionError[22m: expected 'generator client {\n  provider = "pri…' to contain 'jti'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- jti[39m
+[31m+ generator client {[39m
+[31m+   provider = "prisma-client-js"[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ datasource db {[39m
+[31m+   provider = "sqlite"[39m
+[31m+   url      = env("DATABASE_URL")[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AccessCode {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   code      String   @unique[39m
+[31m+   status    String   @default("ACTIVE")[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   expiresAt DateTime?[39m
+[31m+   usedAt    DateTime?[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model User {[39m
+[31m+   id                String              @id @default(cuid())[39m
+[31m+   email             String              @unique[39m
+[31m+   password          String[39m
+[31m+   role              String              @default("STUDENT")[39m
+[31m+   createdAt         DateTime            @default(now())[39m
+[31m+   age               Int?[39m
+[31m+   isChild           Boolean             @default(false)[39m
+[31m+   consentGiven      Boolean             @default(false)[39m
+[31m+   guardianEmail     String?[39m
+[31m+   dataProtected     Boolean             @default(true)[39m
+[31m+   aiInteractions    AiInteraction[][39m
+[31m+   learningPaths     LearningPath[][39m
+[31m+   offlineQueues     OfflineQueue[][39m
+[31m+   submissions       Submission[][39m
+[31m+   examSessions      ExamSession[][39m
+[31m+   institutionLinks  InstitutionMember[][39m
+[31m+   parentLinks       ParentLink[][39m
+[31m+   wellbeingChecks   WellbeingCheck[][39m
+[31m+   credentials       Credential[][39m
+[31m+   accessibility     AccessibilityProfile?[39m
+[31m+   safetyFlags       SafetyFlag[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Course {[39m
+[31m+   id          String           @id @default(cuid())[39m
+[31m+   title       String[39m
+[31m+   level       String           @default("ALL")[39m
+[31m+   isChildSafe Boolean          @default(true)[39m
+[31m+   createdAt   DateTime         @default(now())[39m
+[31m+   assessments Assessment[][39m
+[31m+   curriculum  CurriculumNode[][39m
+[31m+   assets      LibraryAsset[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model ConsentLog {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   type      String[39m
+[31m+   given     Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Enrollment {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   courseId  String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   @@unique([userId, courseId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AuditLog {[39m
+[31m+   id         String   @id @default(cuid())[39m
+[31m+   actorId    String?[39m
+[31m+   actorEmail String?[39m
+[31m+   action     String?[39m
+[31m+   target     String?[39m
+[31m+   detail     String?[39m
+[31m+   ip         String?[39m
+[31m+   createdAt  DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SecurityEvent {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   type      String[39m
+[31m+   email     String?[39m
+[31m+   severity  String   @default("LOW")[39m
+[31m+   blocked   Boolean  @default(false)[39m
+[31m+   detail    String?[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model EnrollmentLog {[39m
+[31m+   id         String   @id @default(cuid())[39m
+[31m+   userId     String[39m
+[31m+   courseId   String[39m
+[31m+   action     String[39m
+[31m+   ip         String?[39m
+[31m+   userAgent  String?[39m
+[31m+   roleAtTime String?[39m
+[31m+   createdAt  DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AiInteraction {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   courseId  String?[39m
+[31m+   type      String[39m
+[31m+   prompt    String[39m
+[31m+   response  String[39m
+[31m+   subject   String?[39m
+[31m+   level     String?[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+   @@index([userId, courseId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model LearningPath {[39m
+[31m+   id            String   @id @default(cuid())[39m
+[31m+   userId        String[39m
+[31m+   courseId      String[39m
+[31m+   status        String   @default("ACTIVE")[39m
+[31m+   adaptiveLevel Int      @default(1)[39m
+[31m+   progress      Float    @default(0)[39m
+[31m+   strengths     String   @default("[]")[39m
+[31m+   weaknesses    String   @default("[]")[39m
+[31m+   createdAt     DateTime @default(now())[39m
+[31m+   updatedAt     DateTime @updatedAt[39m
+[31m+   user          User     @relation(fields: [userId], references: [id])[39m
+[31m+   @@unique([userId, courseId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model OfflineQueue {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   action    String[39m
+[31m+   payload   String[39m
+[31m+   synced    Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SyncLog {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   deviceId  String?[39m
+[31m+   status    String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Assessment {[39m
+[31m+   id        String     @id @default(cuid())[39m
+[31m+   courseId  String[39m
+[31m+   title     String[39m
+[31m+   type      String     @default("QUIZ")[39m
+[31m+   integrity Boolean    @default(true)[39m
+[31m+   createdAt DateTime   @default(now())[39m
+[31m+   course    Course     @relation(fields: [courseId], references: [id])[39m
+[31m+   questions Question[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Question {[39m
+[31m+   id           String     @id @default(cuid())[39m
+[31m+   assessmentId String[39m
+[31m+   text         String[39m
+[31m+   options      String     @default("[]")[39m
+[31m+   answer       String[39m
+[31m+   createdAt    DateTime   @default(now())[39m
+[31m+   assessment   Assessment @relation(fields: [assessmentId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Submission {[39m
+[31m+   id           String   @id @default(cuid())[39m
+[31m+   userId       String[39m
+[31m+   assessmentId String[39m
+[31m+   answers      String   @default("[]")[39m
+[31m+   score        Float?[39m
+[31m+   flagged      Boolean  @default(false)[39m
+[31m+   createdAt    DateTime @default(now())[39m
+[31m+   user         User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model ExamSession {[39m
+[31m+   id           String   @id @default(cuid())[39m
+[31m+   userId       String[39m
+[31m+   assessmentId String[39m
+[31m+   startedAt    DateTime @default(now())[39m
+[31m+   endedAt      DateTime?[39m
+[31m+   ip           String?[39m
+[31m+   integrityOk  Boolean  @default(true)[39m
+[31m+   user         User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Institution {[39m
+[31m+   id        String              @id @default(cuid())[39m
+[31m+   name      String              @unique[39m
+[31m+   type      String              @default("SCHOOL")[39m
+[31m+   createdAt DateTime            @default(now())[39m
+[31m+   members   InstitutionMember[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model InstitutionMember {[39m
+[31m+   id            String      @id @default(cuid())[39m
+[31m+   userId        String[39m
+[31m+   institutionId String[39m
+[31m+   role          String      @default("MEMBER")[39m
+[31m+   createdAt     DateTime    @default(now())[39m
+[31m+   user          User        @relation(fields: [userId], references: [id])[39m
+[31m+   institution   Institution @relation(fields: [institutionId], references: [id])[39m
+[31m+   @@unique([userId, institutionId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model CurriculumNode {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   courseId  String[39m
+[31m+   parentId  String?[39m
+[31m+   title     String[39m
+[31m+   language  String   @default("en")[39m
+[31m+   level     String   @default("BEGINNER")[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   course    Course   @relation(fields: [courseId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Translation {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   key       String[39m
+[31m+   lang      String[39m
+[31m+   value     String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   @@unique([key, lang])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model ParentLink {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   parentId  String[39m
+[31m+   childId   String[39m
+[31m+   relation  String   @default("GUARDIAN")[39m
+[31m+   verified  Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   parent    User     @relation(fields: [parentId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model WellbeingCheck {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   mood      String?[39m
+[31m+   note      String?[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model CommunityPost {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   authorId  String[39m
+[31m+   content   String[39m
+[31m+   safe      Boolean  @default(true)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model LibraryAsset {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   courseId  String?[39m
+[31m+   title     String[39m
+[31m+   type      String   @default("BOOK")[39m
+[31m+   url       String?[39m
+[31m+   childSafe Boolean  @default(true)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   course    Course?  @relation(fields: [courseId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Credential {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   title     String[39m
+[31m+   hash      String   @unique[39m
+[31m+   verified  Boolean  @default(true)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AccessibilityProfile {[39m
+[31m+   id           String  @id @default(cuid())[39m
+[31m+   userId       String  @unique[39m
+[31m+   screenReader Boolean @default(false)[39m
+[31m+   highContrast Boolean @default(false)[39m
+[31m+   fontSize     String  @default("NORMAL")[39m
+[31m+   language     String  @default("en")[39m
+[31m+   user         User    @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SafetyFlag {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   type      String[39m
+[31m+   detail    String?[39m
+[31m+   resolved  Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SystemMetric {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   name      String[39m
+[31m+   value     Float[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SystemLog {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   level     String   @default("INFO")[39m
+[31m+   message   String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+
+[36m [2m❯[22m tests/stage3-verification.test.ts:[2m27:22[22m[39m
+    [90m 25|[39m     it('Session must have jti + refreshTokenHash + 15m+7d fields', () …
+    [90m 26|[39m       [35mconst[39m schema [33m=[39m fs[33m.[39m[34mreadFileSync[39m([32m'prisma/schema.prisma'[39m[33m,[39m[32m'utf8'[39m)[33m;[39m
+    [90m 27|[39m       [34mexpect[39m(schema)[33m.[39m[34mtoContain[39m([32m'jti'[39m)[33m;[39m
+    [90m   |[39m                      [31m^[39m
+    [90m 28|[39m       [34mexpect[39m(schema)[33m.[39m[34mtoContain[39m([32m'refreshTokenHash'[39m)[33m;[39m
+    [90m 29|[39m       [34mexpect[39m(schema)[33m.[39m[34mtoContain[39m([32m'accessTokenExpiresAt'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m tests/stage3-verification.test.ts[2m > [22mSTAGE 3 VERIFICATION - 6 Courses Proof + ERD[2m > [22mC3: Founder Independent Credential - Correction #4[2m > [22mFounderCredential table separate from User.passwordHash - Law 6
+[31m[1mAssertionError[22m: expected 'generator client {\n  provider = "pri…' to contain 'model FounderCredential'[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- model FounderCredential[39m
+[31m+ generator client {[39m
+[31m+   provider = "prisma-client-js"[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ datasource db {[39m
+[31m+   provider = "sqlite"[39m
+[31m+   url      = env("DATABASE_URL")[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AccessCode {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   code      String   @unique[39m
+[31m+   status    String   @default("ACTIVE")[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   expiresAt DateTime?[39m
+[31m+   usedAt    DateTime?[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model User {[39m
+[31m+   id                String              @id @default(cuid())[39m
+[31m+   email             String              @unique[39m
+[31m+   password          String[39m
+[31m+   role              String              @default("STUDENT")[39m
+[31m+   createdAt         DateTime            @default(now())[39m
+[31m+   age               Int?[39m
+[31m+   isChild           Boolean             @default(false)[39m
+[31m+   consentGiven      Boolean             @default(false)[39m
+[31m+   guardianEmail     String?[39m
+[31m+   dataProtected     Boolean             @default(true)[39m
+[31m+   aiInteractions    AiInteraction[][39m
+[31m+   learningPaths     LearningPath[][39m
+[31m+   offlineQueues     OfflineQueue[][39m
+[31m+   submissions       Submission[][39m
+[31m+   examSessions      ExamSession[][39m
+[31m+   institutionLinks  InstitutionMember[][39m
+[31m+   parentLinks       ParentLink[][39m
+[31m+   wellbeingChecks   WellbeingCheck[][39m
+[31m+   credentials       Credential[][39m
+[31m+   accessibility     AccessibilityProfile?[39m
+[31m+   safetyFlags       SafetyFlag[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Course {[39m
+[31m+   id          String           @id @default(cuid())[39m
+[31m+   title       String[39m
+[31m+   level       String           @default("ALL")[39m
+[31m+   isChildSafe Boolean          @default(true)[39m
+[31m+   createdAt   DateTime         @default(now())[39m
+[31m+   assessments Assessment[][39m
+[31m+   curriculum  CurriculumNode[][39m
+[31m+   assets      LibraryAsset[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model ConsentLog {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   type      String[39m
+[31m+   given     Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Enrollment {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   courseId  String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   @@unique([userId, courseId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AuditLog {[39m
+[31m+   id         String   @id @default(cuid())[39m
+[31m+   actorId    String?[39m
+[31m+   actorEmail String?[39m
+[31m+   action     String?[39m
+[31m+   target     String?[39m
+[31m+   detail     String?[39m
+[31m+   ip         String?[39m
+[31m+   createdAt  DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SecurityEvent {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   type      String[39m
+[31m+   email     String?[39m
+[31m+   severity  String   @default("LOW")[39m
+[31m+   blocked   Boolean  @default(false)[39m
+[31m+   detail    String?[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model EnrollmentLog {[39m
+[31m+   id         String   @id @default(cuid())[39m
+[31m+   userId     String[39m
+[31m+   courseId   String[39m
+[31m+   action     String[39m
+[31m+   ip         String?[39m
+[31m+   userAgent  String?[39m
+[31m+   roleAtTime String?[39m
+[31m+   createdAt  DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AiInteraction {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   courseId  String?[39m
+[31m+   type      String[39m
+[31m+   prompt    String[39m
+[31m+   response  String[39m
+[31m+   subject   String?[39m
+[31m+   level     String?[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+   @@index([userId, courseId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model LearningPath {[39m
+[31m+   id            String   @id @default(cuid())[39m
+[31m+   userId        String[39m
+[31m+   courseId      String[39m
+[31m+   status        String   @default("ACTIVE")[39m
+[31m+   adaptiveLevel Int      @default(1)[39m
+[31m+   progress      Float    @default(0)[39m
+[31m+   strengths     String   @default("[]")[39m
+[31m+   weaknesses    String   @default("[]")[39m
+[31m+   createdAt     DateTime @default(now())[39m
+[31m+   updatedAt     DateTime @updatedAt[39m
+[31m+   user          User     @relation(fields: [userId], references: [id])[39m
+[31m+   @@unique([userId, courseId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model OfflineQueue {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   action    String[39m
+[31m+   payload   String[39m
+[31m+   synced    Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SyncLog {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   deviceId  String?[39m
+[31m+   status    String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Assessment {[39m
+[31m+   id        String     @id @default(cuid())[39m
+[31m+   courseId  String[39m
+[31m+   title     String[39m
+[31m+   type      String     @default("QUIZ")[39m
+[31m+   integrity Boolean    @default(true)[39m
+[31m+   createdAt DateTime   @default(now())[39m
+[31m+   course    Course     @relation(fields: [courseId], references: [id])[39m
+[31m+   questions Question[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Question {[39m
+[31m+   id           String     @id @default(cuid())[39m
+[31m+   assessmentId String[39m
+[31m+   text         String[39m
+[31m+   options      String     @default("[]")[39m
+[31m+   answer       String[39m
+[31m+   createdAt    DateTime   @default(now())[39m
+[31m+   assessment   Assessment @relation(fields: [assessmentId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Submission {[39m
+[31m+   id           String   @id @default(cuid())[39m
+[31m+   userId       String[39m
+[31m+   assessmentId String[39m
+[31m+   answers      String   @default("[]")[39m
+[31m+   score        Float?[39m
+[31m+   flagged      Boolean  @default(false)[39m
+[31m+   createdAt    DateTime @default(now())[39m
+[31m+   user         User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model ExamSession {[39m
+[31m+   id           String   @id @default(cuid())[39m
+[31m+   userId       String[39m
+[31m+   assessmentId String[39m
+[31m+   startedAt    DateTime @default(now())[39m
+[31m+   endedAt      DateTime?[39m
+[31m+   ip           String?[39m
+[31m+   integrityOk  Boolean  @default(true)[39m
+[31m+   user         User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Institution {[39m
+[31m+   id        String              @id @default(cuid())[39m
+[31m+   name      String              @unique[39m
+[31m+   type      String              @default("SCHOOL")[39m
+[31m+   createdAt DateTime            @default(now())[39m
+[31m+   members   InstitutionMember[][39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model InstitutionMember {[39m
+[31m+   id            String      @id @default(cuid())[39m
+[31m+   userId        String[39m
+[31m+   institutionId String[39m
+[31m+   role          String      @default("MEMBER")[39m
+[31m+   createdAt     DateTime    @default(now())[39m
+[31m+   user          User        @relation(fields: [userId], references: [id])[39m
+[31m+   institution   Institution @relation(fields: [institutionId], references: [id])[39m
+[31m+   @@unique([userId, institutionId])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model CurriculumNode {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   courseId  String[39m
+[31m+   parentId  String?[39m
+[31m+   title     String[39m
+[31m+   language  String   @default("en")[39m
+[31m+   level     String   @default("BEGINNER")[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   course    Course   @relation(fields: [courseId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Translation {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   key       String[39m
+[31m+   lang      String[39m
+[31m+   value     String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   @@unique([key, lang])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model ParentLink {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   parentId  String[39m
+[31m+   childId   String[39m
+[31m+   relation  String   @default("GUARDIAN")[39m
+[31m+   verified  Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   parent    User     @relation(fields: [parentId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model WellbeingCheck {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   mood      String?[39m
+[31m+   note      String?[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model CommunityPost {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   authorId  String[39m
+[31m+   content   String[39m
+[31m+   safe      Boolean  @default(true)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model LibraryAsset {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   courseId  String?[39m
+[31m+   title     String[39m
+[31m+   type      String   @default("BOOK")[39m
+[31m+   url       String?[39m
+[31m+   childSafe Boolean  @default(true)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   course    Course?  @relation(fields: [courseId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model Credential {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   title     String[39m
+[31m+   hash      String   @unique[39m
+[31m+   verified  Boolean  @default(true)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model AccessibilityProfile {[39m
+[31m+   id           String  @id @default(cuid())[39m
+[31m+   userId       String  @unique[39m
+[31m+   screenReader Boolean @default(false)[39m
+[31m+   highContrast Boolean @default(false)[39m
+[31m+   fontSize     String  @default("NORMAL")[39m
+[31m+   language     String  @default("en")[39m
+[31m+   user         User    @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SafetyFlag {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   userId    String[39m
+[31m+   type      String[39m
+[31m+   detail    String?[39m
+[31m+   resolved  Boolean  @default(false)[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+   user      User     @relation(fields: [userId], references: [id])[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SystemMetric {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   name      String[39m
+[31m+   value     Float[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+[31m+ model SystemLog {[39m
+[31m+   id        String   @id @default(cuid())[39m
+[31m+   level     String   @default("INFO")[39m
+[31m+   message   String[39m
+[31m+   createdAt DateTime @default(now())[39m
+[31m+ }[39m
+[31m+[39m
+
+[36m [2m❯[22m tests/stage3-verification.test.ts:[2m38:22[22m[39m
+    [90m 36|[39m     it('FounderCredential table separate from User.passwordHash - Law …
+    [90m 37|[39m       [35mconst[39m schema [33m=[39m fs[33m.[39m[34mreadFileSync[39m([32m'prisma/schema.prisma'[39m[33m,[39m[32m'utf8'[39m)[33m;[39m
+    [90m 38|[39m       [34mexpect[39m(schema)[33m.[39m[34mtoContain[39m([32m'model FounderCredential'[39m)[33m;[39m
+    [90m   |[39m                      [31m^[39m
+    [90m 39|[39m       [34mexpect[39m(schema)[33m.[39m[34mtoContain[39m([32m'secretHash'[39m)[33m;[39m
+    [90m 40|[39m       [34mexpect[39m(schema)[33m.[39m[34mtoContain[39m([32m'credentialType'[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[31m5 failed[39m[22m[2m | [22m[1m[32m3 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 13:09:26
+[2m   Duration [22m 1.33s[2m (transform 170ms, setup 0ms, import 460ms, tests 109ms, environment 0ms)[22m
+

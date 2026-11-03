@@ -1,0 +1,26 @@
+{
+  "3": [
+    {
+      "file": "docs/03-security/SACGUARDRISS.md",
+      "line": 13,
+      "text": "## Future 3: Universal Participation, Business and Social Security"
+    },
+    {
+      "file": "docs/03-security/SACGUARDRISS.md",
+      "line": 14,
+      "text": "- Implementation: app/api/gateway (Future 3 Payment = Future 9 Monetisation + SACGUARDRISS F3)"
+    }
+  ],
+  "9": [
+    {
+      "file": "docs/status/EVIDENCE_2026-11-03.md",
+      "line": 12,
+      "text": "## FUTURE 9 + SACGUARDRISS F3 GATEWAY \u2014 COMPLETE"
+    },
+    {
+      "file": "docs/03-security/SACGUARDRISS.md",
+      "line": 14,
+      "text": "- Implementation: app/api/gateway (Future 3 Payment = Future 9 Monetisation + SACGUARDRISS F3)"
+    }
+  ]
+}
