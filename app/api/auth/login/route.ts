@@ -20,7 +20,7 @@ export async function POST(req: Request) {
   if (!user) {
     return NextResponse.json({ success: false, error: "Invalid credentials" }, { status: 401 });
   }
-  const token = jwt.sign(user, process.env.JWT_SECRET || "tooris-dev-secret-123", { expiresIn: "7d" });
+  const token = jwt.sign(user, process.env.JWT_SECRET!, { expiresIn: "7d" });
   const res = NextResponse.json({ success: true, data: { user } });
   res.cookies.set("token", token, { httpOnly: true, path: "/", maxAge: 60 * 60 * 24 * 7, sameSite: "lax" });
   return res;
