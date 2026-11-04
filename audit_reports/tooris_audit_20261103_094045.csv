@@ -1,0 +1,145 @@
+Section,Item,Status,Evidence,Next Action
+Foundation,Node.js project configuration,FOUND,package.json exists,Inspect configuration and verify operation
+Foundation,TypeScript configuration,FOUND,tsconfig.json exists,Inspect configuration and verify operation
+Foundation,Next.js configuration,NOT FOUND,next.config.js missing,Check whether this component is required
+Foundation,Next.js configuration,NOT FOUND,next.config.mjs missing,Check whether this component is required
+Foundation,Next.js configuration,NOT FOUND,next.config.ts missing,Check whether this component is required
+Foundation,Tailwind configuration,FOUND,tailwind.config.js exists,Inspect configuration and verify operation
+Foundation,Tailwind configuration,NOT FOUND,tailwind.config.ts missing,Check whether this component is required
+Foundation,PostCSS configuration,FOUND,postcss.config.js exists,Inspect configuration and verify operation
+Foundation,Prisma database schema,FOUND,prisma/schema.prisma exists,Inspect configuration and verify operation
+Foundation,Environment variable template,FOUND,.env.example exists,Inspect configuration and verify operation
+Foundation,Git ignore configuration,FOUND,.gitignore exists,Inspect configuration and verify operation
+Development,dev,FOUND,next dev,Run and verify the command
+Development,build,FOUND,next build,Run and verify the command
+Development,start,FOUND,next start,Run and verify the command
+Development,lint,NOT CONFIGURED,Script missing from package.json,Add only if required
+Development,test,NOT CONFIGURED,Script missing from package.json,Add only if required
+Development,typecheck,NOT CONFIGURED,Script missing from package.json,Add only if required
+Application,app,FOUND,71 files detected,Inspect implemented routes and functionality
+Application,src/app,FOUND,31 files detected,Inspect implemented routes and functionality
+API,app/api/ai/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/audit/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/auth/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/courses/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/offline/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/consent/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/guardian/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/monitor/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/exam/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/curriculum/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/security/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/parent/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/credential/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/library/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/accessibility/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/wellbeing/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/enroll/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/safety/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/translate/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/metrics/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/assessment/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/gateway/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/institution/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/institution/create/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/institution/join/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/gateway/list/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/gateway/verify/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/gateway/revoke/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/gateway/generate/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/gateway/cleanup/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/assessment/list/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/assessment/create/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/safety/flag/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/accessibility/profile/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/credential/verify/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/parent/link/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/security/events/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/curriculum/node/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/exam/submit/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/exam/session/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/guardian/revoke/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/guardian/update-role/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/guardian/child-logs/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/guardian/users/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/offline/sync/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/offline/queue/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/auth/login/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/auth/logout/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/auth/register/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/auth/me/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/ai/co-pilot/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/ai/practice/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/ai/tutor/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/ai/explain/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,app/api/ai/feedback/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/login/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/live-classes/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/admin/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/assessments/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/progress/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/auth/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/courses/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/offline/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/certificates/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/community/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/ai-tutor/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/jobs/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/invites/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/payments/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/super-admin/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/notifications/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/me/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/analytics/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/institution/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/institution/members/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/invites/accept/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/auth/login/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/auth/logout/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/auth/refresh/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+API,src/app/api/auth/founder/init/route.ts,FOUND,API route file exists,"Test HTTP methods, validation, authorization and responses"
+Security,Registration,EVIDENCE FOUND,register,Verify implementation and perform security tests
+Security,Login,EVIDENCE FOUND,login,Verify implementation and perform security tests
+Security,Authentication,EVIDENCE FOUND,"auth, session",Verify implementation and perform security tests
+Security,Authorization,EVIDENCE FOUND,authorize,Verify implementation and perform security tests
+Security,Middleware,EVIDENCE FOUND,middleware,Verify implementation and perform security tests
+Security,Multi-tenancy,EVIDENCE FOUND,institution,Verify implementation and perform security tests
+Security,Gateway,EVIDENCE FOUND,gateway,Verify implementation and perform security tests
+Security,Audit logging,EVIDENCE FOUND,auditlog,Verify implementation and perform security tests
+Security,Rate limiting,EVIDENCE FOUND,ratelimit,Verify implementation and perform security tests
+Database,User,FOUND,Model detected in Prisma schema,"Verify fields, relations, constraints and migrations"
+Database,Institution,FOUND,Model detected in Prisma schema,"Verify fields, relations, constraints and migrations"
+Database,Course,FOUND,Model detected in Prisma schema,"Verify fields, relations, constraints and migrations"
+Database,Student,NOT DETECTED,Model not detected,Confirm whether this model is required
+Database,Migrations,FOUND,4 migration files detected,Verify migration history and database synchronization
+Testing,Automated test files,FOUND,2 test files detected,Run tests and add missing tests
+Documentation,README.md,NOT FOUND,File missing,"Review content, accuracy and completeness"
+Documentation,PRD.md,NOT FOUND,File missing,"Review content, accuracy and completeness"
+Documentation,API_DESIGN.md,NOT FOUND,File missing,"Review content, accuracy and completeness"
+Documentation,docs/DEVELOPMENT_CONTROL.md,NOT FOUND,File missing,"Review content, accuracy and completeness"
+Documentation,docs/MASTER_PLAN.md,NOT FOUND,File missing,"Review content, accuracy and completeness"
+Documentation,docs/SECURITY.md,FOUND,File exists,"Review content, accuracy and completeness"
+Documentation,docs/DEPLOYMENT.md,FOUND,File exists,"Review content, accuracy and completeness"
+Code Quality,TODO / FIXME markers,FOUND,1 markers in 1 files,Review every marker and resolve or document it
+Configuration Security,.env,PRESENT - REVIEW LOCALLY,Environment file exists,Never expose secrets or commit credentials
+Version Control,Git working tree,AVAILABLE,"?? audit_reports/
+?? tooris_audit.py
+",Review uncommitted changes
+Build Verification,Production build,FAILED,"
+> tooris@1.0.0 build
+> next build
+
+  ▲ Next.js 14.2.0
+  - Environments: .env
+
+   Creating an optimized production build ...
+Failed to compile.
+
+./app/admin/security/page.tsx
+Module not found: Can't resolve 'next-auth'
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+> Build failed because of webpack errors
+",Fix reported errors and run again

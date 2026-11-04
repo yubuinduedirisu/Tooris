@@ -1,0 +1,32 @@
+# Add to your schema.prisma after model AccessCode
+
+model AiInteraction {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String?
+  type      String   // TUTOR_CHAT, EXPLANATION, PRACTICE, FEEDBACK, MISUNDERSTANDING
+  prompt    String   @db.Text
+  response  String   @db.Text
+  subject   String?
+  level     String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  
+  @@index([userId, courseId])
+}
+
+model LearningPath {
+  id          String   @id @default(cuid())
+  userId      String
+  courseId    String
+  status      String   @default("ACTIVE") // ACTIVE, COMPLETED, PAUSED
+  adaptiveLevel Int    @default(1)
+  progress    Float    @default(0)
+  strengths   String[] 
+  weaknesses  String[] 
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id])
+  
+  @@unique([userId, courseId])
+}

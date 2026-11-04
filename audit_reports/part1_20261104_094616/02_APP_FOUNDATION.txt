@@ -1,0 +1,79 @@
+--- package.json versions (LAW 1 - read file, no require) ---
+{
+  "name": "tooris",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.0",
+    "@prisma/adapter-neon": "^7.10.1",
+    "@prisma/client": "^6.7.0",
+    "bcryptjs": "^3.0.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "jose": "^6.2.14",
+    "jsonwebtoken": "^9.0.3",
+    "next": "14.2.0",
+    "next-auth": "^4.24.15",
+    "pm2": "^7.1.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwind-merge": "^3.7.0",
+    "ws": "^8.22.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "prisma": "^6.7.0",
+    "tailwindcss": "^3.3.5",
+    "typescript": "^5.0.0",
+    "vitest": "^4.1.12"
+  }
+}
+
+--- Next.js / React / TS check ---
+    "next": "14.2.0",
+    "react": "^18.2.0",
+    "tailwindcss": "^3.3.5",
+    "typescript": "^5.0.0",
+
+--- App Router check ---
+total 64
+drwxrwxrwx+ 14 node node 4096 Nov  2 12:52 .
+drwxrwxrwx+ 19 node root 4096 Nov  4 09:46 ..
+drwxrwxrwx+  3 node node 4096 Nov  2 12:52 admin
+drwxrwxrwx+ 25 node node 4096 Nov  3 04:00 api
+drwxrwxrwx+  2 node node 4096 Nov  2 07:39 compliance
+drwxrwxrwx+  2 node node 4096 Nov  2 04:56 consent
+drwxrwxrwx+  3 node node 4096 Nov  1 12:46 courses
+drwxrwxrwx+  2 node node 4096 Nov  2 11:03 dashboard
+drwxrwxrwx+  2 node node 4096 Nov  1 13:26 first-board
+drwxrwxrwx+  2 node node 4096 Nov  1 13:26 gateway
+drwxrwxrwx+  2 node node 4096 Nov  1 14:23 guardian
+-rw-rw-rw-   1 node node  255 Nov  1 12:33 layout.tsx
+drwxrwxrwx+  2 node node 4096 Nov  2 04:34 login
+drwxrwxrwx+  2 node node 4096 Nov  1 12:21 my-courses
+-rw-rw-rw-   1 node node  370 Nov  1 12:39 page.tsx
+drwxrwxrwx+  4 node node 4096 Nov  2 04:34 register
+-rw-rw-rw- 1 node node 255 Nov  1 12:33 app/layout.tsx
+-rw-rw-rw- 1 node node 370 Nov  1 12:39 app/page.tsx
+
+--- Loading / Error handling ---
+
+--- Components ---
+components/:
+total 12
+drwxrwxrwx+  2 node node 4096 Nov  1 12:46 .
+drwxrwxrwx+ 19 node root 4096 Nov  4 09:46 ..
+-rw-rw-rw-   1 node node  966 Nov  1 12:50 EnrollButton.tsx
+NO components folder found
