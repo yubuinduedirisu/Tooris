@@ -13,3 +13,13 @@ build/
 .vercel/
 *.tsbuildinfo
 tsconfig.tsbuildinfo
+
+# TOORIS A1 - Backups and audit artefacts - never push to GitHub
+backups/
+.backups/
+.tooris-backups/
+audit_reports/
+*.bak
+*.new
+*.zip
+*.tar.gz

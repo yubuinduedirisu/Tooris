@@ -1,1 +1,0 @@
-export default function NewUser() { return <div style={{padding:40}}><h1>New User Journey - Law 3</h1><p>First time Tooris - Create verified identity (Law 5 unified identity)</p><a href="/first-board">← Back to First Board</a></div> }

@@ -1,2 +1,0 @@
-app/layout.tsx
-app/page.tsx
