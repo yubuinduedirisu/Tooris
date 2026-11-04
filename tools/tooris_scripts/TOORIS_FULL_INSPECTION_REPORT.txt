@@ -1,0 +1,589 @@
+TOORIS PROJECT INSPECTION
+Started: Tue Nov  3 11:22:09 AM UTC 2026
+Project: /workspaces/Tooris
+
+==== 1. PROJECT STRUCTURE ====
+./app/compliance/page.tsx
+./app/consent/page.tsx
+./app/courses/page.tsx
+./app/dashboard/page.tsx
+./app/first-board/page.tsx
+./app/gateway/page.tsx
+./app/guardian/page.tsx
+./app/layout.tsx
+./app/login/page.tsx
+./app/my-courses/page.tsx
+./app/page.tsx
+./app/register/page.tsx
+./audit_reports/tooris_audit_20261103_093557.csv
+./audit_reports/tooris_audit_20261103_093557.md
+./audit_reports/tooris_audit_20261103_094045.csv
+./audit_reports/tooris_audit_20261103_094045.md
+./check-enroll.js
+./check.js
+./components/EnrollButton.tsx
+./create-user-hash.js
+./create-user.js
+./.devcontainer/devcontainer.json
+./.devcontainer/fast-start.sh
+./docs/01-master-governance/MASTER_PLAN.md
+./docs/03-security/SACGUARDRISS.md
+./docs/API_DESIGN.md
+./docs/ARCHITECTURE.md
+./docs/DATABASE_DESIGN.md
+./docs/DEPLOYMENT.md
+./docs/ERD_v31Oct2026.md
+./docs/EVIDENCE.md
+./docs/README.md
+./docs/ROADMAP.md
+./docs/SECURITY.md
+./docs/status/EVIDENCE_2026-11-03.md
+./docs/status/STATUS.json
+./docs/TESTING_STRATEGY.md
+./docs/TRACKING.md
+./.env
+./.env.example
+./.env.save
+./.env.save.1
+./.gitignore
+./lib/audit.ts
+./lib/auth.ts
+./lib/prisma.ts
+./lib/sacguardianGuard.ts
+./lib/sacguardiss.ts
+./lib/safeguard.ts
+./make-admin.js
+./middleware.ts
+./next-env.d.ts
+./.nvmrc
+./package.json
+./package-lock.json
+./packages/shared/package.json
+./packages/ui/package.json
+./packages/ui/README.md
+./packages/validation/package.json
+./postcss.config.js
+./prisma/dev.db
+./prisma/migrations/migration_lock.toml
+./prisma/schema.prisma
+./prisma/schema.prisma.bak
+./prisma/schema.prisma.new
+./prisma/seed.js
+./prisma/seed.ts
+./reseed.js
+./seed2.js
+./src/app/layout.tsx
+./src/app/page.tsx
+./src/lib/auth.ts
+./src/lib/db.ts
+./src/lib/prisma.ts
+./src/lib/sacguadriss.ts
+./src/lib/sacguardian-guard.ts
+./src/lib/utils.ts
+./src/middleware.ts
+./tailwind.config.js
+./__tests__/stage2/test-1-api-401.js
+./__tests__/stage2/test-2-institution-isolation.js
+./__tests__/stage2/test-3-founder-creds.js
+./__tests__/stage2/test-4-session-architecture.js
+./__tests__/stage2/test-5-sacguardianGuard.js
+./tests/stage2-verification.test.ts
+./tests/stage3-verification.test.ts
+./tooris_audit.py
+./TOORIS_FULL_INSPECTION_REPORT 
+./tooris_full_inspection.sh
+./tsconfig.json
+./tsconfig.tsbuildinfo
+./verify.js
+
+==== 2. PACKAGE CONFIGURATION ====
+FOUND: package.json
+{
+  "name": "tooris",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.0",
+    "@prisma/adapter-neon": "^7.10.1",
+    "@prisma/client": "^6.7.0",
+    "bcryptjs": "^3.0.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "jose": "^6.2.14",
+    "jsonwebtoken": "^9.0.3",
+    "next": "14.2.0",
+    "pm2": "^7.1.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwind-merge": "^3.7.0",
+    "ws": "^8.22.0",
+    "zod": "^3.22.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "prisma": "^6.7.0",
+    "tailwindcss": "^3.3.5",
+    "typescript": "^5.0.0",
+    "vitest": "^4.1.12"
+  }
+}
+
+==== 3. PRISMA DATABASE SCHEMA ====
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AccessCode {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  status    String   @default("ACTIVE")
+  createdAt DateTime @default(now())
+  expiresAt DateTime?
+  usedAt    DateTime?
+}
+
+model User {
+  id                String              @id @default(cuid())
+  email             String              @unique
+  password          String
+  role              String              @default("STUDENT")
+  createdAt         DateTime            @default(now())
+  age               Int?
+  isChild           Boolean             @default(false)
+  consentGiven      Boolean             @default(false)
+  guardianEmail     String?
+  dataProtected     Boolean             @default(true)
+  aiInteractions    AiInteraction[]
+  learningPaths     LearningPath[]
+  offlineQueues     OfflineQueue[]
+  submissions       Submission[]
+  examSessions      ExamSession[]
+  institutionLinks  InstitutionMember[]
+  parentLinks       ParentLink[]
+  wellbeingChecks   WellbeingCheck[]
+  credentials       Credential[]
+  accessibility     AccessibilityProfile?
+  safetyFlags       SafetyFlag[]
+}
+
+model Course {
+  id          String           @id @default(cuid())
+  title       String
+  level       String           @default("ALL")
+  isChildSafe Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+  assessments Assessment[]
+  curriculum  CurriculumNode[]
+  assets      LibraryAsset[]
+}
+
+model ConsentLog {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String
+  given     Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Enrollment {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+  @@unique([userId, courseId])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actorEmail String?
+  action     String?
+  target     String?
+  detail     String?
+  ip         String?
+  createdAt  DateTime @default(now())
+}
+
+model SecurityEvent {
+  id        String   @id @default(cuid())
+  type      String
+  email     String?
+  severity  String   @default("LOW")
+  blocked   Boolean  @default(false)
+  detail    String?
+  createdAt DateTime @default(now())
+}
+
+model EnrollmentLog {
+  id         String   @id @default(cuid())
+  userId     String
+  courseId   String
+  action     String
+  ip         String?
+  userAgent  String?
+  roleAtTime String?
+  createdAt  DateTime @default(now())
+}
+
+model AiInteraction {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String?
+  type      String
+  prompt    String
+  response  String
+  subject   String?
+  level     String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  @@index([userId, courseId])
+}
+
+model LearningPath {
+  id            String   @id @default(cuid())
+  userId        String
+  courseId      String
+  status        String   @default("ACTIVE")
+  adaptiveLevel Int      @default(1)
+  progress      Float    @default(0)
+  strengths     String   @default("[]")
+  weaknesses    String   @default("[]")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  user          User     @relation(fields: [userId], references: [id])
+  @@unique([userId, courseId])
+}
+
+model OfflineQueue {
+  id        String   @id @default(cuid())
+  userId    String
+  action    String
+  payload   String
+  synced    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model SyncLog {
+  id        String   @id @default(cuid())
+  userId    String
+  deviceId  String?
+  status    String
+  createdAt DateTime @default(now())
+}
+
+model Assessment {
+  id        String     @id @default(cuid())
+  courseId  String
+  title     String
+  type      String     @default("QUIZ")
+  integrity Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  course    Course     @relation(fields: [courseId], references: [id])
+  questions Question[]
+}
+
+model Question {
+  id           String     @id @default(cuid())
+  assessmentId String
+  text         String
+  options      String     @default("[]")
+  answer       String
+  createdAt    DateTime   @default(now())
+  assessment   Assessment @relation(fields: [assessmentId], references: [id])
+}
+
+model Submission {
+  id           String   @id @default(cuid())
+  userId       String
+  assessmentId String
+  answers      String   @default("[]")
+  score        Float?
+  flagged      Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id])
+}
+
+model ExamSession {
+  id           String   @id @default(cuid())
+  userId       String
+  assessmentId String
+  startedAt    DateTime @default(now())
+  endedAt      DateTime?
+  ip           String?
+  integrityOk  Boolean  @default(true)
+  user         User     @relation(fields: [userId], references: [id])
+}
+
+model Institution {
+  id        String              @id @default(cuid())
+  name      String              @unique
+  type      String              @default("SCHOOL")
+  createdAt DateTime            @default(now())
+  members   InstitutionMember[]
+}
+
+model InstitutionMember {
+  id            String      @id @default(cuid())
+  userId        String
+  institutionId String
+  role          String      @default("MEMBER")
+  createdAt     DateTime    @default(now())
+  user          User        @relation(fields: [userId], references: [id])
+  institution   Institution @relation(fields: [institutionId], references: [id])
+  @@unique([userId, institutionId])
+}
+
+model CurriculumNode {
+  id        String   @id @default(cuid())
+  courseId  String
+  parentId  String?
+  title     String
+  language  String   @default("en")
+  level     String   @default("BEGINNER")
+  createdAt DateTime @default(now())
+  course    Course   @relation(fields: [courseId], references: [id])
+}
+
+model Translation {
+  id        String   @id @default(cuid())
+  key       String
+  lang      String
+  value     String
+  createdAt DateTime @default(now())
+  @@unique([key, lang])
+}
+
+model ParentLink {
+  id        String   @id @default(cuid())
+  parentId  String
+  childId   String
+  relation  String   @default("GUARDIAN")
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  parent    User     @relation(fields: [parentId], references: [id])
+}
+
+model WellbeingCheck {
+  id        String   @id @default(cuid())
+  userId    String
+  mood      String?
+  note      String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model CommunityPost {
+  id        String   @id @default(cuid())
+  authorId  String
+  content   String
+  safe      Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model LibraryAsset {
+  id        String   @id @default(cuid())
+  courseId  String?
+  title     String
+  type      String   @default("BOOK")
+  url       String?
+  childSafe Boolean  @default(true)
+  createdAt DateTime @default(now())
+  course    Course?  @relation(fields: [courseId], references: [id])
+}
+
+model Credential {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  hash      String   @unique
+  verified  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model AccessibilityProfile {
+  id           String  @id @default(cuid())
+  userId       String  @unique
+  screenReader Boolean @default(false)
+  highContrast Boolean @default(false)
+  fontSize     String  @default("NORMAL")
+  language     String  @default("en")
+  user         User    @relation(fields: [userId], references: [id])
+}
+
+model SafetyFlag {
+  id        String   @id @default(cuid())
+  userId    String
+  type      String
+  detail    String?
+  resolved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model SystemMetric {
+  id        String   @id @default(cuid())
+  name      String
+  value     Float
+  createdAt DateTime @default(now())
+}
+
+model SystemLog {
+  id        String   @id @default(cuid())
+  level     String   @default("INFO")
+  message   String
+  createdAt DateTime @default(now())
+}
+
+==== 4. AUTH AND SECURITY FILES ====
+./src/lib/auth/roles.ts
+./src/lib/auth.ts
+./src/middleware.ts
+./lib/auth.ts
+./middleware.ts
+./docs/SECURITY.md
+
+==== 5. API ROUTES ====
+app/api/accessibility/profile/route.ts
+app/api/accessibility/route.ts
+app/api/ai/co-pilot/route.ts
+app/api/ai/explain/route.ts
+app/api/ai/feedback/route.ts
+app/api/ai/practice/route.ts
+app/api/ai/route.ts
+app/api/ai/tutor/route.ts
+app/api/assessment/create/route.ts
+app/api/assessment/list/route.ts
+app/api/assessment/route.ts
+app/api/audit/route.ts
+app/api/auth/login/route.ts
+app/api/auth/logout/route.ts
+app/api/auth/me/route.ts
+app/api/auth/register/route.ts
+app/api/auth/route.ts
+app/api/consent/route.ts
+app/api/courses/route.ts
+app/api/credential/route.ts
+app/api/credential/verify/route.ts
+app/api/curriculum/node/route.ts
+app/api/curriculum/route.ts
+app/api/enroll/route.ts
+app/api/exam/route.ts
+app/api/exam/session/route.ts
+app/api/exam/submit/route.ts
+app/api/gateway/cleanup/route.ts
+app/api/gateway/generate/route.ts
+app/api/gateway/list/route.ts
+app/api/gateway/revoke/route.ts
+app/api/gateway/route.ts
+app/api/gateway/verify/route.ts
+app/api/guardian/child-logs/route.ts
+app/api/guardian/revoke/route.ts
+app/api/guardian/route.ts
+app/api/guardian/update-role/route.ts
+app/api/guardian/users/route.ts
+app/api/institution/create/route.ts
+app/api/institution/join/route.ts
+app/api/institution/route.ts
+app/api/library/route.ts
+app/api/metrics/route.ts
+app/api/monitor/route.ts
+app/api/offline/queue/route.ts
+app/api/offline/route.ts
+app/api/offline/sync/route.ts
+app/api/parent/link/route.ts
+app/api/parent/route.ts
+app/api/safety/flag/route.ts
+app/api/safety/route.ts
+app/api/security/events/route.ts
+app/api/security/route.ts
+app/api/translate/route.ts
+app/api/wellbeing/route.ts
+
+==== 6. TESTING INFRASTRUCTURE ====
+./__tests__/stage2/test-4-session-architecture.js
+./__tests__/stage2/test-1-api-401.js
+./__tests__/stage2/test-5-sacguardianGuard.js
+./__tests__/stage2/test-2-institution-isolation.js
+./__tests__/stage2/test-3-founder-creds.js
+./tooris_full_inspection.sh
+./TOORIS_FULL_INSPECTION_REPORT.txt
+./tests/stage3-verification.test.ts
+./tests/stage2-verification.test.ts
+./docs/TESTING_STRATEGY.md
+
+==== 7. FUTURE REGISTRY AND CODE INTELLIGENCE ====
+
+==== 8. ENVIRONMENT VARIABLE NAMES ====
+# DATABASE
+DATABASE_URL=<VALUE HIDDEN>
+
+# AUTH
+NEXTAUTH_SECRET=<VALUE HIDDEN>
+NEXTAUTH_URL=<VALUE HIDDEN>
+JWT_SECRET=<VALUE HIDDEN>
+
+# REDIS (Stage 1.3)
+REDIS_URL=<VALUE HIDDEN>
+
+# OBJECT STORAGE (Stage 1.3 - S3 Compatible)
+S3_ENDPOINT=<VALUE HIDDEN>
+S3_REGION=<VALUE HIDDEN>
+S3_ACCESS_KEY_ID=<VALUE HIDDEN>
+S3_SECRET_ACCESS_KEY=<VALUE HIDDEN>
+S3_BUCKET=<VALUE HIDDEN>
+
+# AI PROVIDERS (Stage 4 prep - placeholder)
+OPENAI_API_KEY=<VALUE HIDDEN>
+ANTHROPIC_API_KEY=<VALUE HIDDEN>
+GROQ_API_KEY=<VALUE HIDDEN>
+
+# PAYMENTS (Stage 8 prep)
+PAYSTACK_SECRET_KEY=<VALUE HIDDEN>
+FLUTTERWAVE_SECRET_KEY=<VALUE HIDDEN>
+
+# EMAIL
+SMTP_HOST=<VALUE HIDDEN>
+SMTP_PORT=<VALUE HIDDEN>
+SMTP_USER=<VALUE HIDDEN>
+SMTP_PASS=<VALUE HIDDEN>
+EMAIL_FROM=<VALUE HIDDEN>
+
+# APP
+NODE_ENV=<VALUE HIDDEN>
+NEXT_PUBLIC_APP_URL=<VALUE HIDDEN>
+
+==== 9. GIT STATUS ====
+?? TOORIS_FULL_INSPECTION_REPORT.txt
+?? audit_reports/
+?? tooris_audit.py
+?? tooris_full_inspection.sh
+
+==== 10. AVAILABLE VALIDATION COMMANDS ====
+{
+  "dev": "next dev",
+  "build": "next build",
+  "start": "next start",
+  "postinstall": "prisma generate"
+}
+
+==== 11. INSPECTION RESULT ====
+Inspection completed: Tue Nov  3 11:22:09 AM UTC 2026
+No project files were intentionally modified by this inspection.

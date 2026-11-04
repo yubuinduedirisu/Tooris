@@ -1,11 +1,12 @@
 import { prisma } from "@/lib/prisma";
-import { getServerSession } from "next-auth";
-import { authOptions } from "@/lib/auth";
+
+import { getCurrentUser, isSecurity } from "@/lib/auth";
 import { redirect } from "next/navigation";
 export default async function Page(){
-  const s=await getServerSession(authOptions);
-  if(!s?.user?.email) redirect("/login");
-  const u=await prisma.user.findUnique({where:{email:s.user.email}});
+  const user = getCurrentUser();
+  if (!user || !isSecurity(user.role)) { redirect("/"); }
+  if(!user?.email) redirect("/login");
+  const u=await prisma.user.findUnique({where:{email:user.email}});
   if(u?.role==="STUDENT") redirect("/dashboard");
   const events=await prisma.securityEvent.findMany({orderBy:{createdAt:"desc"},take:50});
   const logs=await prisma.enrollmentLog.findMany({orderBy:{createdAt:"desc"},take:50});
