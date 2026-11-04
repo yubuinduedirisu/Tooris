@@ -7,11 +7,10 @@ async function main() {
   const hashed = await bcrypt.hash("ToorisAdmin123!", 10);
 
   const institution = await prisma.institution.upsert({
-    where: { slug: "tooris-demo" },
+    where: { name: "Tooris Demo Institution" },
     update: {},
     create: {
-      slug: "tooris-demo",
-      name: "Tooris Demo Institution",
+            name: "Tooris Demo Institution",
     },
   });
 
@@ -20,29 +19,28 @@ async function main() {
     update: {},
     create: {
       email: "admin@tooris.edu",
-      name: "Tooris Super Admin",
-      password: hashed,
-      institutionId: institution.id,
-    },
+        password: hashed,
+    role: "SUPER_ADMIN",
+      },
   });
 
-  await prisma.membership.upsert({
+  await prisma.institutionMember.upsert({
     where: {
       userId_institutionId: {
         userId: admin.id,
         institutionId: institution.id,
-      },
+          },
     },
-    update: { role: "SUPER_ADMIN", status: "ACTIVE" },
+    update: { role: "SUPER_ADMIN" },
     create: {
       userId: admin.id,
-      institutionId: institution.id,
-      role: "SUPER_ADMIN",
-      status: "ACTIVE",
+        institutionId: institution.id,
+        role: "SUPER_ADMIN",
+      
     },
   });
 
-  console.log("Seed done:", admin.email, institution.slug);
+  console.log("Seed done:", admin.email, institution.name);
 }
 
 main()
