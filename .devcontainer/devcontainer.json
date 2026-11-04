@@ -1,18 +1,104 @@
 {
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:20",
+  "name": "Tooris Fast",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "features": {},
   "customizations": {
     "vscode": {
-      "extensions": [],
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss"
+      ],
       "settings": {
-        "extensions.autoCheckUpdates": false,
-        "extensions.autoUpdate": false
+        "editor.formatOnSave": true,
+        "files.watcherExclude": {
+          "**/.git/**": true,
+          "**/node_modules/**": true,
+          "**/.next/**": true,
+          "**/dist/**": true
+        },
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/.next": true,
+          "**/dist": true
+        },
+        "typescript.tsserver.maxTsServerMemory": 1024,
+        "editor.semanticHighlighting.enabled": false,
+        "editor.minimap.enabled": false,
+        "workbenchHere is the complete copy — paste exactly:
+
+```bash
+mkdir -p .devcontainer
+cat > .devcontainer/devcontainer.json << 'EOF'
+{
+  "name": "Tooris Fast",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "features": {},
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "files.watcherExclude": {
+          "**/.git/**": true,
+          "**/node_modules/**": true,
+          "**/.next/**": true,
+          "**/dist/**": true
+        },
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/.next": true,
+          "**/dist": true
+        },
+        "typescript.tsserver.maxTsServerMemory": 1024,
+        "editor.semanticHighlighting.enabled": false,
+        "editor.minimap.enabled": false,
+        "workbenchHere is the full strong code. Paste it **one block at a time** in your terminal. This makes Tooris light, fast to load, and uses less RAM.
+
+### 1. FAST DEVCONTAINER
+
+```bash
+mkdir -p .devcontainer
+cat > .devcontainer/devcontainer.json << 'EOF'
+{
+  "name": "Tooris Fast",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "features": {},
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "files.watcherExclude": {
+          "**/.git/**": true,
+          "**/node_modules/**": true,
+          "**/.next/**": true,
+          "**/dist/**": true,
+          "**/.tooris-backups/**": true
+        },
+        "search.exclude": {
+          "**/node_modules": true,
+          "**/.next": true,
+          "**/dist": true,
+          "**/.tooris-backups": true
+        },
+        "typescript.tsserver.maxTsServerMemory": 1024,
+        "editor.semanticHighlighting.enabled": false,
+        "editor.minimap.enabled": false,
+        "workbench.startupEditor": "none",
+        "extensions.autoUpdate": false,
+        "telemetry.telemetryLevel": "off"
       }
     }
   },
-  "postCreateCommand": "npm install",
-  "postStartCommand": "npm run dev > /tmp/tooris.log 2>&1 &",
-  "forwardPorts": [3000],
-  "portsAttributes": {
-    "3000": { "onAutoForward": "openPreview" }
-  }
+  "postCreateCommand": "npm install --prefer-offline --no-audit --no-fund",
+  "remoteUser": "node"
 }
