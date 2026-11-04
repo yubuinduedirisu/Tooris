@@ -1,0 +1,64 @@
+--- Prisma files ---
+total 336K
+-rw-r--r--  1 node node 300K Nov  3 03:57 dev.db
+drwxrwxrwx+ 5 node node 4.0K Nov  2 07:39 migrations
+-rw-r--rw-  1 node node 8.2K Nov  3 03:57 schema.prisma
+-rw-rw-rw-  1 node node 2.5K Nov  1 05:54 schema.prisma.bak
+-rw-rw-rw-  1 node node  955 Nov  3 03:46 schema.prisma.new
+-rw-rw-rw-  1 node root  562 Oct 30 05:30 seed.js
+-rw-rw-rw-  1 node root 1.2K Oct 30 05:30 seed.ts
+
+--- Schema exists? ---
+-rw-r--rw- 1 node node 8.2K Nov  3 03:57 prisma/schema.prisma
+
+--- Migrations ---
+prisma/migrations:
+20261102044217_future1_init
+20261102045634_future3_safeguard
+20261102073928_future4_compliance
+migration_lock.toml
+
+prisma/migrations/20261102044217_future1_init:
+migration.sql
+
+prisma/migrations/20261102045634_future3_safeguard:
+migration.sql
+
+prisma/migrations/20261102073928_future4_compliance:
+migration.sql
+
+--- Prisma validate (READ ONLY, NO MIGRATION) ---
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+The schema at prisma/schema.prisma is valid 🚀
+
+--- Models in schema ---
+model AccessCode {
+model User {
+model Course {
+model ConsentLog {
+model Enrollment {
+model AuditLog {
+model SecurityEvent {
+model EnrollmentLog {
+model AiInteraction {
+model LearningPath {
+model OfflineQueue {
+model SyncLog {
+model Assessment {
+model Question {
+model Submission {
+model ExamSession {
+model Institution {
+model InstitutionMember {
+model CurriculumNode {
+model Translation {
+model ParentLink {
+model WellbeingCheck {
+model CommunityPost {
+model LibraryAsset {
+model Credential {
+model AccessibilityProfile {
+model SafetyFlag {
+model SystemMetric {
+model SystemLog {

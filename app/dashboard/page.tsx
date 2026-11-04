@@ -1,25 +1,26 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 export default function Dashboard(){
- const [user,setUser]=useState<any>(null);
- useEffect(()=>{
-  const c=document.cookie.split(";").find(x=>x.includes("tooris_user"));
-  if(c){ try{ const v=decodeURIComponent(c.split("=")[1]); setUser(JSON.parse(v)); }catch{} }
- },[]);
- if(!user) return <div style={{padding:20}}>Loading... <a href="/login">Login</a></div>;
- const role=user.role;
- return (
-  <div style={{padding:20}}>
-   <h1>Welcome {user.email}</h1>
-   <p>Role: <b>{role}</b></p>
-   <div style={{display:"grid",gap:10,marginTop:20}}>
-    {role==="SUPREME_AUTHORITY" && <a href="/compliance" style={{padding:15,background:"#111",color:"#fff"}}>→ /compliance (Audit Log - F4)</a>}
-    <a href="/gateway" style={{padding:15,background:"#eee"}}>→ /gateway (F1)</a>
-    <a href="/guardian" style={{padding:15,background:"#eee"}}>→ /guardian</a>
-    <a href="/first-board" style={{padding:15,background:"#eee"}}>→ /first-board</a>
-    <a href="/courses" style={{padding:15,background:"#eee"}}>→ /courses</a>
-    <a href="/consent" style={{padding:15,background:"#eee"}}>→ /consent</a>
-   </div>
-  </div>
- )
+  const [user,setUser]=useState<any>(null);
+  const [msg,setMsg]=useState("Loading...");
+  const router=useRouter();
+  useEffect(()=>{
+    fetch("/api/auth/me").then(async r=>{
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok){ setMsg("Not logged in"); setTimeout(()=>router.push("/login"),800); return; }
+      setUser(j.data?.user);
+      setMsg("");
+    });
+  },[router]);
+  if(msg) return <div style={{padding:20}}><h1>{msg}</h1><a href="/login">→ Login</a></div>;
+  return (<div style={{padding:20,fontFamily:"sans-serif"}}>
+    <h1>Welcome to Tooris ✅</h1>
+    <p><b>Email:</b> {user?.email}</p>
+    <p><b>Role:</b> {user?.role}</p>
+    <p><b>ID:</b> {user?.id}</p>
+    <a href="/my-courses" style={{display:"block",marginTop:20}}>→ My Courses</a>
+    <a href="/register" style={{display:"block",marginTop:10}}>→ Register</a>
+    <button onClick={async()=>{await fetch("/api/auth/logout",{method:"POST"});router.push("/login");}} style={{marginTop:20,padding:10}}>Logout</button>
+  </div>);
 }

@@ -1,0 +1,273 @@
+--- GIT STATUS ---
+ M .gitignore
+ M package-lock.json
+ M package.json
+ M tsconfig.tsbuildinfo
+?? .tooris-backups/part1_20261104_095112/
+?? MASTER_PLAN.BACKUP.md
+?? TOORIS_AUTH_REPAIR.sh
+?? TOORIS_AUTH_REPAIR_REPORT.txt
+?? TOORIS_FULL_INSPECTION_REPORT.txt
+?? TOORIS_PART1_ENGINE.sh
+?? TOORIS_STEP1_ENGINE.sh
+?? TOORIS_STEP1_REPAIR_REPORT.txt
+?? audit_reports/part1_20261104_095112/
+?? next.config.mjs
+?? tooris_audit.py
+?? tooris_full_inspection.sh
+
+--- GIT BRANCH ---
+main
+
+--- TOP LEVEL FILES ---
+total 512
+drwxrwxrwx+  19 node root   4096 Nov  4 09:46 .
+drwxr-xrwx+   4 node root   4096 Oct 30 05:30 ..
+drwxrwxrwx+  14 node node   4096 Nov  2 12:52 app
+drwxrwxrwx+   5 node node   4096 Nov  4 09:51 audit_reports
+-rw-rw-rw-    1 node node    574 Nov  2 11:16 check-enroll.js
+-rw-rw-rw-    1 node node    295 Nov  1 10:37 check.js
+drwxrwxrwx+   2 node node   4096 Nov  1 12:46 components
+-rw-rw-rw-    1 node node    479 Nov  1 10:36 create-user-hash.js
+-rw-rw-rw-    1 node node    726 Nov  1 10:35 create-user.js
+drwxrwxrwx+   2 node root   4096 Oct 30 05:30 .devcontainer
+drwxrwxrwx+  10 node root   4096 Nov  3 03:28 docs
+-rw-rw-rw-    1 node node     29 Nov  2 04:42 .env
+-rw-rw-rw-    1 node root    945 Oct 30 05:30 .env.example
+-rw-rw-rw-    1 node root    422 Oct 30 05:30 .env.save
+-rw-rw-rw-    1 node node    449 Oct 31 22:34 .env.save.1
+drwxrwxrwx+   7 node root   4096 Nov  4 09:51 .git
+-rw-rw-rw-    1 node root    125 Nov  4 09:22 .gitignore
+drwxrwxrwx+   2 node node   4096 Nov  2 13:34 lib
+-rw-rw-rw-    1 node node    392 Nov  3 03:02 make-admin.js
+-rw-rw-rw-    1 node node   1406 Nov  3 13:08 MASTER_PLAN.BACKUP.md
+-rw-rw-rw-    1 node node    215 Nov  1 12:40 middleware.ts
+drwxrwxrwx+   6 node node   4096 Nov  4 09:46 .next
+-rw-rw-rw-    1 node node     92 Nov  4 07:49 next.config.mjs
+-rw-rw-rw-    1 node root    201 Oct 30 05:30 next-env.d.ts
+drwxrwxrwx+ 193 node node  12288 Nov  4 08:38 node_modules
+-rw-rw-rw-    1 node node      3 Oct 30 07:06 .nvmrc
+-rw-rw-rw-    1 node root   1000 Nov  4 08:38 package.json
+-rw-rw-rw-    1 node root 142498 Nov  4 08:38 package-lock.json
+drwxrwxrwx+   5 node root   4096 Oct 30 05:30 packages
+-rw-rw-rw-    1 node root     82 Oct 30 05:30 postcss.config.js
+drwxrwxrwx+   3 node root   4096 Nov  3 03:57 prisma
+-rw-rw-rw-    1 node node    724 Nov  1 10:15 reseed.js
+-rw-rw-rw-    1 node node    332 Nov  2 10:28 seed2.js
+drwxrwxrwx+   5 node root   4096 Nov  3 05:02 src
+-rw-rw-rw-    1 node root    251 Oct 30 05:30 tailwind.config.js
+drwxrwxrwx+   4 node node   4096 Nov  1 08:42 __tests__
+drwxrwxrwx+   2 node node   4096 Oct 31 22:10 tests
+drwxrwxrwx+   2 node node   4096 Nov  3 13:09 TOORIS_201_COMPLETE_AUDIT_20261103_130911
+-rwxrwxrwx    1 node node  11139 Nov  3 13:09 TOORIS_201_FUTURES_COMPLETE_AUDIT.sh
+-rw-rw-rw-    1 node node  10450 Nov  3 09:35 tooris_audit.py
+-rw-rw-rw-    1 node node   1748 Nov  4 08:38 TOORIS_AUTH_REPAIR_REPORT.txt
+-rwxrwxrwx    1 node node   2809 Nov  4 08:38 TOORIS_AUTH_REPAIR.sh
+drwxrwxrwx+   7 node node   4096 Nov  4 09:51 .tooris-backups
+-rwxrwxrwx    1 node node    288 Nov  4 09:25 TOORIS_FAST.sh
+-rw-rw-rw-    1 node node  15336 Nov  3 11:30 TOORIS_FULL_INSPECTION_REPORT.txt
+-rwxrwxrwx    1 node node   2722 Nov  3 11:22 tooris_full_inspection.sh
+-rwxrwxrwx    1 node node   7928 Nov  4 09:46 TOORIS_PART1_ENGINE.sh
+-rwxrwxrwx    1 node node   8037 Nov  4 07:49 TOORIS_STEP1_ENGINE.sh
+-rw-rw-rw-    1 node node   2002 Nov  4 07:49 TOORIS_STEP1_REPAIR_REPORT.txt
+-rw-rw-rw-    1 node root    565 Nov  2 10:10 tsconfig.json
+-rw-rw-rw-    1 node node 125747 Nov  3 13:09 tsconfig.tsbuildinfo
+-rw-rw-rw-    1 node node    331 Nov  1 09:04 verify.js
+drwxrwxrwx+   2 node node   4096 Nov  4 09:22 .vscode
+
+--- ALL FILES (no node_modules, no .git, no .next) ---
+./app/admin/security/page.tsx
+./app/api/accessibility/route.ts
+./app/api/ai/route.ts
+./app/api/assessment/route.ts
+./app/api/audit/route.ts
+./app/api/auth/route.ts
+./app/api/consent/route.ts
+./app/api/courses/route.ts
+./app/api/credential/route.ts
+./app/api/curriculum/route.ts
+./app/api/enroll/route.ts
+./app/api/exam/route.ts
+./app/api/gateway/route.ts
+./app/api/guardian/route.ts
+./app/api/institution/route.ts
+./app/api/library/route.ts
+./app/api/metrics/route.ts
+./app/api/monitor/route.ts
+./app/api/offline/route.ts
+./app/api/parent/route.ts
+./app/api/safety/route.ts
+./app/api/security/route.ts
+./app/api/translate/route.ts
+./app/api/wellbeing/route.ts
+./app/compliance/page.tsx
+./app/consent/page.tsx
+./app/courses/[id]/page.tsx
+./app/courses/page.tsx
+./app/dashboard/page.tsx
+./app/first-board/page.tsx
+./app/gateway/page.tsx
+./app/guardian/page.tsx
+./app/layout.tsx
+./app/login/page.tsx
+./app/my-courses/page.tsx
+./app/page.tsx
+./app/register/existing/page.tsx
+./app/register/new/page.tsx
+./app/register/page.tsx
+./audit_reports/part1_20261104_094552/00_SUMMARY.txt
+./audit_reports/part1_20261104_094552/01_REPOSITORY.txt
+./audit_reports/part1_20261104_094552/02_APP_FOUNDATION.txt
+./audit_reports/part1_20261104_094552/03_DEPS_ENV.txt
+./audit_reports/part1_20261104_094552/04_DATABASE.txt
+./audit_reports/part1_20261104_094552/05_API.txt
+./audit_reports/part1_20261104_094552/06_INFRA.txt
+./audit_reports/part1_20261104_094552/07_BUILD.txt
+./audit_reports/part1_20261104_094616/00_SUMMARY.txt
+./audit_reports/part1_20261104_094616/01_REPOSITORY.txt
+./audit_reports/part1_20261104_094616/02_APP_FOUNDATION.txt
+./audit_reports/part1_20261104_094616/03_DEPS_ENV.txt
+./audit_reports/part1_20261104_094616/04_DATABASE.txt
+./audit_reports/part1_20261104_094616/05_API.txt
+./audit_reports/part1_20261104_094616/06_INFRA.txt
+./audit_reports/part1_20261104_094616/07_BUILD.txt
+./audit_reports/part1_20261104_094616/08_INTERVIEW.txt
+./audit_reports/part1_20261104_095112/00_SUMMARY.txt
+./audit_reports/part1_20261104_095112/01_REPOSITORY.txt
+./audit_reports/tooris_audit_20261103_093557.csv
+./audit_reports/tooris_audit_20261103_093557.md
+./audit_reports/tooris_audit_20261103_094045.csv
+./audit_reports/tooris_audit_20261103_094045.md
+./check-enroll.js
+./check.js
+./components/EnrollButton.tsx
+./create-user-hash.js
+./create-user.js
+./.devcontainer/devcontainer.json
+./.devcontainer/fast-start.sh
+./docs/01-master-governance/MASTER_PLAN.md
+./docs/03-security/SACGUARDRISS.md
+./docs/API_DESIGN.md
+./docs/ARCHITECTURE.md
+./docs/DATABASE_DESIGN.md
+./docs/DEPLOYMENT.md
+./docs/ERD_v31Oct2026.md
+./docs/EVIDENCE.md
+./docs/README.md
+./docs/ROADMAP.md
+./docs/SECURITY.md
+./docs/status/EVIDENCE_2026-11-03.md
+./docs/status/STATUS.json
+./docs/TESTING_STRATEGY.md
+./docs/TRACKING.md
+./.env
+./.env.example
+./.env.save
+./.env.save.1
+./.gitignore
+./lib/audit.ts
+./lib/auth.ts
+./lib/prisma.ts
+./lib/sacguardianGuard.ts
+./lib/sacguardiss.ts
+./lib/safeguard.ts
+./make-admin.js
+./MASTER_PLAN.BACKUP.md
+./middleware.ts
+./next.config.mjs
+./next-env.d.ts
+./.nvmrc
+./package.json
+./package-lock.json
+./packages/shared/package.json
+./packages/shared/src/index.ts
+./packages/ui/package.json
+./packages/ui/README.md
+./packages/ui/src/index.ts
+./packages/validation/package.json
+./packages/validation/src/index.ts
+./postcss.config.js
+./prisma/dev.db
+./prisma/migrations/20261102044217_future1_init/migration.sql
+./prisma/migrations/20261102045634_future3_safeguard/migration.sql
+./prisma/migrations/20261102073928_future4_compliance/migration.sql
+./prisma/migrations/migration_lock.toml
+./prisma/schema.prisma
+./prisma/schema.prisma.bak
+./prisma/schema.prisma.new
+./prisma/seed.js
+./prisma/seed.ts
+./reseed.js
+./seed2.js
+./src/app/dashboard/page.tsx
+./src/app/invite/page.tsx
+./src/app/layout.tsx
+./src/app/login/page.tsx
+./src/app/page.tsx
+./src/lib/auth/jwt.ts
+./src/lib/auth/password.ts
+./src/lib/auth/roles.ts
+./src/lib/auth.ts
+./src/lib/auth/verify.ts
+./src/lib/db.ts
+./src/lib/prisma.ts
+./src/lib/sacguadriss.ts
+./src/lib/sacguardian-guard.ts
+./src/lib/utils.ts
+./src/middleware.ts
+./tailwind.config.js
+./__tests__/stage2/test-1-api-401.js
+./__tests__/stage2/test-2-institution-isolation.js
+./__tests__/stage2/test-3-founder-creds.js
+./__tests__/stage2/test-4-session-architecture.js
+./__tests__/stage2/test-5-sacguardianGuard.js
+./tests/stage2-verification.test.ts
+./tests/stage3-verification.test.ts
+./TOORIS_201_COMPLETE_AUDIT_20261103_130911/AUDIT_SUMMARY.json
+./TOORIS_201_COMPLETE_AUDIT_20261103_130911/FUTURE_201_REGISTER.csv
+./TOORIS_201_COMPLETE_AUDIT_20261103_130911/FUTURE_DUPLICATES.json
+./TOORIS_201_COMPLETE_AUDIT_20261103_130911/GIT_STATUS.txt
+./TOORIS_201_COMPLETE_AUDIT_20261103_130911/GOVERNANCE_EVIDENCE.json
+./TOORIS_201_COMPLETE_AUDIT_20261103_130911/ORIGINAL_16_STAGES.json
+./TOORIS_201_COMPLETE_AUDIT_20261103_130911/PRISMA_REPORT.txt
+./TOORIS_201_COMPLETE_AUDIT_20261103_130911/TEST_REPORT.txt
+./TOORIS_201_COMPLETE_AUDIT_20261103_130911/TYPESCRIPT_REPORT.txt
+./TOORIS_201_FUTURES_COMPLETE_AUDIT.sh
+./tooris_audit.py
+./TOORIS_AUTH_REPAIR_REPORT.txt
+./TOORIS_AUTH_REPAIR.sh
+./TOORIS_FAST.sh
+./TOORIS_FULL_INSPECTION_REPORT.txt
+./tooris_full_inspection.sh
+./TOORIS_PART1_ENGINE.sh
+./TOORIS_STEP1_ENGINE.sh
+./TOORIS_STEP1_REPAIR_REPORT.txt
+./tsconfig.json
+./tsconfig.tsbuildinfo
+./verify.js
+./.vscode/settings.json
+
+--- DUPLICATE CHECK: prisma.ts ---
+./src/lib/prisma.ts
+./lib/prisma.ts
+
+--- DUPLICATE CHECK: schema.prisma ---
+./.tooris-backups/part1_20261104_094552/prisma/schema.prisma.bak
+./.tooris-backups/part1_20261104_094552/prisma/schema.prisma
+./.tooris-backups/part1_20261104_094552/prisma/schema.prisma.new
+./.tooris-backups/part1_20261104_094616/prisma/schema.prisma.bak
+./.tooris-backups/part1_20261104_094616/prisma/schema.prisma
+./.tooris-backups/part1_20261104_094616/prisma/schema.prisma.new
+./.tooris-backups/part1_20261104_095112/prisma/schema.prisma.bak
+./.tooris-backups/part1_20261104_095112/prisma/schema.prisma
+./.tooris-backups/part1_20261104_095112/prisma/schema.prisma.new
+./prisma/schema.prisma.bak
+./prisma/schema.prisma
+./prisma/schema.prisma.new
+
+--- DUPLICATE CHECK: layout.tsx ---
+./app/layout.tsx
+./src/app/layout.tsx
+
+--- DUPLICATE CHECK: page.tsx count ---
+20

@@ -1,1 +1,36 @@
-"use client";import{useState}from"react";import{useRouter}from"next/navigation";export default function R(){const[e,setE]=useState("");const[p,setP]=useState("");const[r,setR]=useState("STUDENT");const[m,setM]=useState("");const ro=useRouter();return<div style={{padding:24,fontFamily:"monospace"}}><h2>FUTURE 1 - REGISTER (Step 2,3,5)</h2><input placeholder="email" value={e} onChange={x=>setE(x.target.value)} style={{display:"block",margin:6,padding:8,width:300}}/><input placeholder="password" type="password" value={p} onChange={x=>setP(x.target.value)} style={{display:"block",margin:6,padding:8,width:300}}/><select value={r} onChange={x=>setR(x.target.value)} style={{margin:6,padding:8}}><option>STUDENT</option><option>TEACHER</option><option>FOUNDER</option><option>SECURITY_AGENT</option><option>SUPREME_AUTHORITY</option></select><button onClick={async()=>{const a=await fetch("/api/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:e,password:p,role:r})});const j=await a.json();if(j.ok)ro.push("/login");else setM(j.msg)}} style={{background:"black",color:"white",padding:8,margin:6}}>Register</button><p>{m}</p></div>}
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+export default function Register(){
+  const [email,setEmail]=useState("");
+  const [password,setPassword]=useState("");
+  const [role,setRole]=useState("STUDENT");
+  const [m,setM]=useState("");
+  const router=useRouter();
+  async function doReg(e:any){
+    e.preventDefault(); setM("Registering...");
+    const r=await fetch("/api/auth/register",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password,role})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok){ setM("FAILED: "+(j.error||r.status)); return; }
+    setM("SUCCESS! Go to Login...");
+    setTimeout(()=>router.push("/login"),800);
+  }
+  return (<div style={{padding:20,maxWidth:400,margin:"auto",fontFamily:"sans-serif"}}>
+    <h1>Register - Tooris</h1>
+    <form onSubmit={doReg}>
+      <input value={email} onChange={e=>setEmail(e.target.value)} placeholder="email" style={{display:"block",width:"100%",padding:12,marginBottom:10}} />
+      <input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="password min 6" style={{display:"block",width:"100%",padding:12,marginBottom:10}} />
+      <select value={role} onChange={e=>setRole(e.target.value)} style={{display:"block",width:"100%",padding:12,marginBottom:10}}>
+        <option>STUDENT</option>
+        <option>TEACHER</option>
+        <option>FOUNDER</option>
+        <option>SECURITY_AGENT</option>
+        <option>SUPREME_AUTHORITY</option>
+        <option>ADMIN</option>
+      </select>
+      <button style={{width:"100%",padding:12,background:"black",color:"white"}}>Register</button>
+    </form>
+    <p style={{color:"red"}}>{m}</p>
+    <a href="/login">Already have account? Login</a>
+  </div>);
+}

@@ -12,8 +12,8 @@ export default async function CoursePage({ params }: { params: { id: string } })
   return (
     <div style={{ padding: "20px" }}>
       <h1>{course.title}</h1>
-      <p>{course.description}</p>
-      <p><b>Price:</b> ${course.price}</p>
+      <p><b>Level:</b> {course.level}</p>
+      <p><b>Child Safe:</b> {course.isChildSafe ? "Yes" : "No"}</p>
       <br/>
       <EnrollButton courseId={course.id} userId={userId} />
       <br/><br/>

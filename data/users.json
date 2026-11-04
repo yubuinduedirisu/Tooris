@@ -1,0 +1,20 @@
+[
+  {
+    "id": "u-1793806925322",
+    "email": "gurfanar@test.com",
+    "passwordHash": "$2b$10$8MTx/U6.CfOXgk6cMZYJTOXzdvakCWMnRUn3.diJDe/QFaxFr4.PW",
+    "role": "STUDENT"
+  },
+  {
+    "id": "u-1793807013470",
+    "email": "mamerika@gmail.com",
+    "passwordHash": "$2b$10$fV2qNrlTqn5o11AerarTy.pMmSriEJ/Uk5jT0g.9ieY4mAJPtL/mW",
+    "role": "STUDENT"
+  },
+  {
+    "id": "u-1793807407727",
+    "email": "toorisadmin@gmail.com",
+    "passwordHash": "$2b$10$wDDJ59kBa.RHE82dmvFwZOcdrrXni4ag/BBhRHzk7gwcXULbYhXlO",
+    "role": "ADMIN"
+  }
+]

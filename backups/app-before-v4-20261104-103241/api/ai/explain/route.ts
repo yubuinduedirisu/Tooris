@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server"; import { cookies } from "next/headers"; import { prisma } from "@/lib/prisma";
+export async function POST(req:Request){ const c=await cookies(); const uid=c.get("tooris_user")?.value; if(!uid) return NextResponse.json({error:"Unauthorized"},{status:401}); const {prompt,level}=await req.json(); const r=`Explain ${prompt} for ${level}`; const log=await prisma.aiInteraction.create({data:{userId:uid,type:"EXPLANATION",prompt,response:r,level}}); return NextResponse.json({explanation:r}); }
+export async function GET(){return NextResponse.json({future:"F1 Explain"})}

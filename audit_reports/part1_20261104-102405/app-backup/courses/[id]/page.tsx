@@ -1,0 +1,23 @@
+import { PrismaClient } from "@prisma/client";
+import EnrollButton from "../../../components/EnrollButton";
+const prisma = new PrismaClient();
+
+export default async function CoursePage({ params }: { params: { id: string } }) {
+  const course = await prisma.course.findUnique({ where: { id: params.id } });
+  if (!course) return <div style={{padding:20}}>Course not found - <a href="/courses">Back to courses</a></div>;
+  
+  const user = await prisma.user.findFirst();
+  const userId = user?.id || "test";
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <h1>{course.title}</h1>
+      <p>{course.description}</p>
+      <p><b>Price:</b> ${course.price}</p>
+      <br/>
+      <EnrollButton courseId={course.id} userId={userId} />
+      <br/><br/>
+      <a href="/my-courses">→ My Courses</a> | <a href="/">Home</a>
+    </div>
+  );
+}

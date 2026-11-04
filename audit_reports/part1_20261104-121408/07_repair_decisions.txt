@@ -1,0 +1,5 @@
+PRESERVE: Files with no error in build log = PRESERVE, do not touch
+REPAIR: Files with corrupted syntax (catch(app/...), JSX >=) = REPAIR, with backup, only after owner approval
+REPLACE: Files with no valid logic = BACKUP + REPLACE + VERIFY, only after owner approval
+CREATE: Missing files found in 01_files.txt = CREATE + VERIFY, only after owner approval
+STOP: Unsafe migration, missing description/price in Course model = STOP AND PROTECT DATA. Do NOT invent (as any) workaround. Owner must decide: add columns via safe migration OR change UI spec.

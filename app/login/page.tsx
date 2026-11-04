@@ -1,23 +1,30 @@
 "use client";
 import { useState } from "react";
-export default function LoginPage(){
- const [email,setEmail]=useState("toorisadmin@gmail.com");
- const [password,setPassword]=useState("Tooris@123");
- const [msg,setMsg]=useState("");
- const login=async()=>{
-  setMsg("Logging in...");
-  const res=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});
-  const data=await res.json();
-  if(data.ok){ setMsg("Login OK! Role: "+data.user.role); window.location.href="/"; }
-  else{ setMsg(data.msg); }
- };
- return (
-  <div style={{padding:20,maxWidth:400,margin:"auto"}}>
-   <h2>Tooris Login - FIXED</h2>
-   <input value={email} onChange={e=>setEmail(e.target.value)} style={{width:"100%",padding:8,margin:"5px 0"}}/>
-   <input type="password" value={password} onChange={e=>setPassword(e.target.value)} style={{width:"100%",padding:8,margin:"5px 0"}}/>
-   <button onClick={login} style={{width:"100%",padding:10}}>Login</button>
-   <p>{msg}</p>
-  </div>
- )
+import { useRouter } from "next/navigation";
+export default function Login(){
+  const [email,setEmail]=useState("admin@tooris.edu");
+  const [password,setPassword]=useState("ToorisAdmin123!");
+  const [msg,setMsg]=useState("");
+  const router=useRouter();
+  async function doLogin(e:any){
+    e.preventDefault();
+    setMsg("Logging in...");
+    try{
+      const r=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok){ setMsg("FAILED: "+(j.error||r.status)); return; }
+      setMsg("SUCCESS! Going to dashboard...");
+      setTimeout(()=>router.push("/dashboard"),500);
+    }catch(err:any){ setMsg("NETWORK ERROR: "+err.message+" - Is dev server still running?"); }
+  }
+  return (<div style={{padding:20,maxWidth:400,margin:"auto",fontFamily:"sans-serif"}}>
+    <h1>Tooris Login - FIXED</h1>
+    <form onSubmit={doLogin}>
+      <input value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email" style={{display:"block",width:"100%",padding:12,marginBottom:10}} />
+      <input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Password" style={{display:"block",width:"100%",padding:12,marginBottom:10}} />
+      <button style={{width:"100%",padding:12}}>Login</button>
+    </form>
+    <p style={{color:"red",marginTop:10}}>{msg}</p>
+    <p style={{fontSize:12}}>Email: admin@tooris.edu<br/>Pass: ToorisAdmin123!</p>
+  </div>);
 }

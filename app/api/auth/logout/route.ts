@@ -1,3 +1,6 @@
 import { NextResponse } from "next/server";
-export async function GET(){ return NextResponse.json({status:"ACTIVE", path:""}); }
-export async function POST(req:Request){ const b=await req.json().catch(()=>({})); return NextResponse.json({success:true, data:b}); }
+export async function POST(){
+  const res = NextResponse.json({success:true});
+  res.cookies.set("token","",{httpOnly:true,path:"/",maxAge:0});
+  return res;
+}

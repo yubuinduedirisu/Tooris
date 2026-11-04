@@ -1,0 +1,4 @@
+-rw-rw-rw- 1 node node  29 Nov  2 04:42 .env
+-rw-rw-rw- 1 node root 945 Oct 30 05:30 .env.example
+-rw-rw-rw- 1 node root 422 Oct 30 05:30 .env.save
+-rw-rw-rw- 1 node node 449 Oct 31 22:34 .env.save.1

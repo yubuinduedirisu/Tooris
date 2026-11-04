@@ -1,0 +1,12 @@
+"use client";import {useEffect,useState} from "react";import {useRouter} from "next/navigation";
+export default function Guardian(){const [user,setUser]=useState<any>(null);const [users,setUsers]=useState<any[]>([]);const [codes,setCodes]=useState<any[]>([]);const [msg,setMsg]=useState("");const r=useRouter();
+useEffect(()=>{fetch("/api/auth/me").then(a=>a.json()).then(j=>{if(!j.ok) r.push("/login"); else {if(j.user.role!=="SUPREME_AUTHORITY"&&j.user.role!=="SECURITY_AGENT"){setMsg("ACCESS DENIED - Need SUPREME_AUTHORITY or SECURITY_AGENT"); return} setUser(j.user); load()}})},[]);
+const load=async()=>{const u=await fetch("/api/guardian/users").then(a=>a.json()); if(Array.isArray(u)) setUsers(u); else setMsg(u.msg||"Unauthorized"); const c=await fetch("/api/gateway/list").then(a=>a.json()); setCodes(Array.isArray(c)?c:[])};
+const updateRole=async(id:string,newRole:string)=>{const res=await fetch("/api/guardian/update-role",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({userId:id,newRole})});const j=await res.json(); if(j.ok) load(); else alert(j.msg)};
+const revoke=async(id:string)=>{await fetch("/api/guardian/revoke",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})}); load()};
+if(msg) return<div style={{padding:20,fontFamily:"monospace"}}><h2>GUARDIAN - ACCESS DENIED</h2><p>{msg}</p><p>Role: {user?.role}</p><a href="/my-courses">My Courses</a> | <a href="/compliance">Compliance</a></div>;
+if(!user) return<div style={{padding:20}}>Checking authority... (Future 2)</div>;
+return<div style={{padding:20,fontFamily:"monospace"}}><h1>GUARDIAN DASHBOARD - Future 2 + 4</h1><p>Logged as: {user.email} | Role: {user.role}</p><p><a href="/compliance">→ Go to Compliance & Security Intelligence (F4)</a></p>
+<h2>Users - {users.length}</h2>{users.map((u:any)=><div key={u.id} style={{border:"1px solid black",margin:4,padding:6}}>{u.email} - {u.role} {user.role==="SUPREME_AUTHORITY"&&<select value={u.role} onChange={e=>updateRole(u.id,e.target.value)}><option>STUDENT</option><option>TEACHER</option><option>FOUNDER</option><option>SECURITY_AGENT</option><option>SUPREME_AUTHORITY</option></select>}</div>)}
+<h2>Gateway Codes</h2>{codes.map((c:any)=><div key={c.id} style={{border:"1px solid #ccc",margin:4,padding:4}}>{c.code} - {c.status} - {new Date(c.createdAt).toLocaleString()} {c.status==="ACTIVE"&&<button onClick={()=>revoke(c.id)} style={{background:"red",color:"white",marginLeft:8}}>Revoke</button>}</div>)}
+</div>}

@@ -1,0 +1,97 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AuthorityLevel {
+  FOUNDER
+  ADMIN
+  MANAGER
+  STAFF
+  MEMBER
+}
+
+model Institution {
+  id        String   @id @default(uuid())
+  name      String
+  slug      String   @unique
+  users     User[]
+  invites   Invite[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("institutions")
+}
+
+model User {
+  id             String         @id @default(uuid())
+  email          String         @unique
+  password       String?
+  fullName       String?
+  authorityLevel AuthorityLevel @default(MEMBER)
+  institutionId  String
+  institution    Institution    @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  sentInvites    Invite[]       @relation("InvitedBy")
+  sessions       Session[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([institutionId])
+  @@map("users")
+}
+
+model Invite {
+  id             String         @id @default(uuid())
+  email          String
+  authorityLevel AuthorityLevel
+  token          String         @unique
+  institutionId  String
+  institution    Institution    @relation(fields: [institutionId], references: [id], onDelete: Cascade)
+  invitedById    String
+  invitedBy      User           @relation("InvitedBy", fields: [invitedById], references: [id], onDelete: Cascade)
+  expiresAt      DateTime
+  accepted       Boolean        @default(false)
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([institutionId])
+  @@index([email])
+  @@map("invites")
+}
+
+model Session {
+  id                   String   @id @default(uuid())
+  jti                  String   @unique
+  userId               String
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessTokenExpiresAt DateTime
+  createdAt            DateTime @default(now())
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  title       String
+  code        String   @unique
+  description String?
+  createdAt   DateTime @default(now())
+
+  @@map("courses")
+}
+
+model GatewayCode {
+  role      String   @default("USER")
+  id        String   @id @default(cuid())
+  code      String   @unique
+  used      Boolean  @default(false)
+  usedBy    String?
+  createdAt DateTime @default(now())
+
+  @@map("gateway_codes")
+}

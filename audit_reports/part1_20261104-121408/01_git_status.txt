@@ -1,0 +1,86 @@
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   .gitignore
+	modified:   app/admin/security/page.tsx
+	modified:   app/api/accessibility/profile/route.ts
+	modified:   app/api/accessibility/route.ts
+	modified:   app/api/ai/route.ts
+	modified:   app/api/assessment/create/route.ts
+	modified:   app/api/assessment/list/route.ts
+	modified:   app/api/assessment/route.ts
+	modified:   app/api/audit/route.ts
+	modified:   app/api/auth/login/route.ts
+	modified:   app/api/auth/logout/route.ts
+	modified:   app/api/auth/me/route.ts
+	modified:   app/api/auth/register/route.ts
+	modified:   app/api/auth/route.ts
+	modified:   app/api/consent/route.ts
+	modified:   app/api/courses/route.ts
+	modified:   app/api/credential/route.ts
+	modified:   app/api/credential/verify/route.ts
+	modified:   app/api/curriculum/node/route.ts
+	modified:   app/api/curriculum/route.ts
+	modified:   app/api/enroll/route.ts
+	modified:   app/api/exam/route.ts
+	modified:   app/api/exam/session/route.ts
+	modified:   app/api/exam/submit/route.ts
+	modified:   app/api/gateway/cleanup/route.ts
+	modified:   app/api/gateway/generate/route.ts
+	modified:   app/api/gateway/list/route.ts
+	modified:   app/api/gateway/revoke/route.ts
+	modified:   app/api/gateway/route.ts
+	modified:   app/api/gateway/verify/route.ts
+	modified:   app/api/guardian/child-logs/route.ts
+	modified:   app/api/guardian/revoke/route.ts
+	modified:   app/api/guardian/route.ts
+	modified:   app/api/guardian/update-role/route.ts
+	modified:   app/api/guardian/users/route.ts
+	modified:   app/api/institution/create/route.ts
+	modified:   app/api/institution/join/route.ts
+	modified:   app/api/institution/route.ts
+	modified:   app/api/library/route.ts
+	modified:   app/api/metrics/route.ts
+	modified:   app/api/monitor/route.ts
+	modified:   app/api/offline/queue/route.ts
+	modified:   app/api/offline/route.ts
+	modified:   app/api/parent/link/route.ts
+	modified:   app/api/parent/route.ts
+	modified:   app/api/safety/flag/route.ts
+	modified:   app/api/safety/route.ts
+	modified:   app/api/security/events/route.ts
+	modified:   app/api/security/route.ts
+	modified:   app/api/translate/route.ts
+	modified:   app/api/wellbeing/route.ts
+	modified:   app/compliance/page.tsx
+	modified:   package-lock.json
+	modified:   package.json
+	modified:   tsconfig.tsbuildinfo
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.tooris-backups/part1_20261104_095112/
+	MASTER_PLAN.BACKUP.md
+	TOORIS_ALL_IN_ONE.sh
+	TOORIS_AUTH_REPAIR.sh
+	TOORIS_AUTH_REPAIR_REPORT.txt
+	TOORIS_FIX_V2_ONE.sh
+	TOORIS_FIX_V3_ONE.sh
+	TOORIS_FIX_V4_ONE.sh
+	TOORIS_FULL_INSPECTION_REPORT.txt
+	TOORIS_PART1_COMPLIANT_ONE.sh
+	TOORIS_PART1_ENGINE.sh
+	TOORIS_STEP1_ENGINE.sh
+	TOORIS_STEP1_REPAIR_REPORT.txt
+	audit_reports/part1_20261104-102405/
+	audit_reports/part1_20261104-121408/
+	audit_reports/part1_20261104_095112/
+	backups/
+	next.config.mjs
+	tooris_audit.py
+	tooris_full_inspection.sh
+
+no changes added to commit (use "git add" and/or "git commit -a")

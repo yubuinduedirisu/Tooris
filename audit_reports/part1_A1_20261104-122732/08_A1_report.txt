@@ -1,0 +1,7 @@
+A1 REPOSITORY INTEGRITY - DECISION
+- PRESERVE: All files in 02_app_files.txt with no corruption = PRESERVE, do not touch
+- REPAIR: Files in 07_corrupted_catch.txt with spoiled syntax = REPAIR, after owner approval
+- REPLACE: Files with no valid logic = BACKUP, REPLACE, VERIFY, after owner approval
+- CREATE: Missing files found in 06 checks (e.g. /api/v1) = CREATE, VERIFY, in A5
+- DUPLICATE: Files in 04_duplicates.txt = IDENTIFY AUTHORITATIVE VERSION, RESOLVE
+- MISSING: To be listed by owner vs approved spec

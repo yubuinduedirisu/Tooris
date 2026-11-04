@@ -1,3 +1,10 @@
 import { NextResponse } from "next/server";
-export async function GET(){ return NextResponse.json({status:"ACTIVE", path:""}); }
-export async function POST(req:Request){ const b=await req.json().catch(()=>({})); return NextResponse.json({success:true, data:b}); }
+import jwt from "jsonwebtoken";
+export async function GET(req: Request){
+  const token = req.headers.get("cookie")?.split("token=")[1]?.split(";")[0];
+  if(!token) return NextResponse.json({success:false,error:"Not logged in"},{status:401});
+  try{
+    const u:any = jwt.verify(token, process.env.JWT_SECRET||"tooris-dev-secret-123");
+    return NextResponse.json({success:true,data:{user:{id:u.id,email:u.email,role:u.role}}});
+  }catch{ return NextResponse.json({success:false,error:"Invalid token"},{status:401}); }
+}
