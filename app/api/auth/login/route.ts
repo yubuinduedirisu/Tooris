@@ -1,27 +1,23 @@
-import { NextResponse } from "next/server";
-import jwt from "jsonwebtoken";
-import { findUser, check } from "@/lib/users";
-export async function POST(req: Request) {
-  const body = await req.json().catch(() => ({}));
-  const email = body.email;
-  const password = body.password;
-  let user = null;
-  if (email === "admin@tooris.edu" && password === "ToorisAdmin123!") {
-    user = { id: "admin-1", email: "admin@tooris.edu", role: "ADMIN" };
-  } else {
-    const found = await findUser(email || "");
-    if (found) {
-      const ok = await check(password || "", found.passwordHash);
-      if (ok) {
-        user = { id: found.id, email: found.email, role: found.role };
-      }
+import { NextRequest, NextResponse } from "next/server";
+import { findUser } from "@/lib/users";
+import bcrypt from "bcryptjs";
+
+export async function POST(req: NextRequest) {
+  try {
+    const { email, password } = await req.json();
+    if (!email || !password) {
+      return NextResponse.json({ success: false, error: "Email and password required" }, { status: 400 });
     }
+    const user = await findUser(email);
+    if (!user) {
+      return NextResponse.json({ success: false, error: "Invalid credentials" }, { status: 401 });
+    }
+    const ok = await bcrypt.compare(password, user.passwordHash);
+    if (!ok) {
+      return NextResponse.json({ success: false, error: "Invalid credentials" }, { status: 401 });
+    }
+    return NextResponse.json({ success: true, data: { user: { id: user.id, email: user.email, role: user.role } } });
+  } catch (e: any) {
+    return NextResponse.json({ success: false, error: e.message }, { status: 500 });
   }
-  if (!user) {
-    return NextResponse.json({ success: false, error: "Invalid credentials" }, { status: 401 });
-  }
-  const token = jwt.sign(user, process.env.JWT_SECRET!, { expiresIn: "7d" });
-  const res = NextResponse.json({ success: true, data: { user } });
-  res.cookies.set("token", token, { httpOnly: true, path: "/", maxAge: 60 * 60 * 24 * 7, sameSite: "lax" });
-  return res;
 }

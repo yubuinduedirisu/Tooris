@@ -16,5 +16,11 @@
     "email": "toorisadmin@gmail.com",
     "passwordHash": "$2b$10$wDDJ59kBa.RHE82dmvFwZOcdrrXni4ag/BBhRHzk7gwcXULbYhXlO",
     "role": "ADMIN"
+  },
+  {
+    "id": "u-1793812848036",
+    "email": "yubuinduedirisubolackmamerika@gmail.com",
+    "passwordHash": "$2b$10$BNx4UH32CYJc1xx4y.gIQuIG270Hl49UmhVa39C4EsETKVUswVLfy",
+    "role": "STUDENT"
   }
 ]
