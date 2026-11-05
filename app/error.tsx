@@ -1,4 +1,5 @@
-'use client'
+'use client';
+import Link from "next/link"
 export default function Error({ error, reset }: { error: Error & { digest?: string }, reset: () => void }) {
   return (
     <main style={{ padding: 32, textAlign: 'center', fontFamily: 'system-ui' }}>
@@ -9,7 +10,7 @@ export default function Error({ error, reset }: { error: Error & { digest?: stri
         Try again
       </button>
       <div style={{ marginTop: 16 }}>
-        <a href="/">Go home</a>
+        <Link href="/">Go home</Link>
       </div>
     </main>
   )

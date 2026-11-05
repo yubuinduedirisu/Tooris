@@ -6,7 +6,7 @@ export default function Login(){
   const [password,setPassword]=useState("ToorisAdmin123!");
   const [msg,setMsg]=useState("");
   const router=useRouter();
-  async function doLogin(e:any){
+  async function doLogin(e: React.FormEvent){
     e.preventDefault();
     setMsg("Logging in...");
     try{
@@ -15,7 +15,7 @@ export default function Login(){
       if(!r.ok){ setMsg("FAILED: "+(j.error||r.status)); return; }
       setMsg("SUCCESS! Going to dashboard...");
       setTimeout(()=>router.push("/dashboard"),500);
-    }catch(err:any){ setMsg("NETWORK ERROR: "+err.message+" - Is dev server still running?"); }
+    }catch(err: unknown){ setMsg("NETWORK ERROR: "+(err instanceof Error ? err.message : 'NETWORK ERROR')+" - Is dev server still running?"); }
   }
   return (<div style={{padding:20,maxWidth:400,margin:"auto",fontFamily:"sans-serif"}}>
     <h1>Tooris Login - FIXED</h1>

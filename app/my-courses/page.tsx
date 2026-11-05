@@ -20,7 +20,7 @@ export default async function MyCoursesPage() {
     }
   } catch (e: unknown) {
     const err = e instanceof Error ? e : new Error(String(e));
-    errorMsg = err.message;
+    errorMsg = (err instanceof Error ? err.message : 'NETWORK ERROR');
     errorStack = err.stack?.slice(0, 600) ?? "";
   }
 
