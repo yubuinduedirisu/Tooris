@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { findUser } from "@/lib/users";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 
 export async function POST(req: NextRequest) {
   try {
@@ -16,7 +17,10 @@ export async function POST(req: NextRequest) {
     if (!ok) {
       return NextResponse.json({ success: false, error: "Invalid credentials" }, { status: 401 });
     }
-    return NextResponse.json({ success: true, data: { user: { id: user.id, email: user.email, role: user.role } } });
+    const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, process.env.JWT_SECRET!, { expiresIn: "7d" });
+    const res = NextResponse.json({ success: true, data: { user: { id: user.id, email: user.email, role: user.role } } });
+    res.cookies.set("token", token, { httpOnly: true, path: "/", maxAge: 60*60*24*7, sameSite: "lax" });
+    return res;
   } catch (e: unknown) {
     return NextResponse.json({ success: false, error: (e instanceof Error ? e.message : 'Login failed') }, { status: 500 });
   }
