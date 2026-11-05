@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: "Invalid credentials" }, { status: 401 });
     }
     return NextResponse.json({ success: true, data: { user: { id: user.id, email: user.email, role: user.role } } });
-  } catch (e: any) {
+  } catch (e: unknown) {
     return NextResponse.json({ success: false, error: e.message }, { status: 500 });
   }
 }

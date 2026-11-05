@@ -1,20 +1,54 @@
-import { NextRequest, NextResponse } from "next/server";
-import { findUser, saveUser, hash } from "@/lib/users";
+import { NextResponse, NextRequest } from "next/server";
+import { PrismaClient } from "@prisma/client";
+import bcrypt from "bcryptjs";
+
+const prisma = new PrismaClient();
 
 export async function POST(req: NextRequest) {
   try {
-    const { email, password, role } = await req.json();
-    if (!email || !password) {
-      return NextResponse.json({ success: false, error: "Email and password required" }, { status: 400 });
-    }
-    const existing = await findUser(email);
-    if (existing) {
-      return NextResponse.json({ success: false, error: "User already exists" }, { status: 409 });
-    }
-    const passwordHash = await hash(password);
-    const user = await saveUser(email, passwordHash, role || "STUDENT");
-    return NextResponse.json({ success: true, data: { user: { id: user.id, email: user.email, role: user.role } } });
-  } catch (e: any) {
-    return NextResponse.json({ success: false, error: e.message }, { status: 500 });
-  }
-}
+      const { email, password, accessCode, role } = await req.json();
+
+          if (!email || !password || !accessCode) {
+                return NextResponse.json(
+                        { error: "Email, password and access code are required" },
+                                { status: 400 }
+                                      );
+                                          }
+
+                                              const existing = await prisma.user.findUnique({ where: { email } });
+                                                  if (existing) {
+                                                        return NextResponse.json({ error: "User already exists" }, { status: 400 });
+                                                            }
+
+                                                                const codeRecord = await prisma.accessCode.findUnique({
+                                                                      where: { code: accessCode },
+                                                                          });
+
+                                                                              if (!codeRecord || codeRecord.status === "USED") {
+                                                                                    return NextResponse.json(
+                                                                                            { error: "Invalid or already used access code" },
+                                                                                                    { status: 400 }
+                                                                                                          );
+                                                                                                              }
+
+                                                                                                                  if (codeRecord.expiresAt && new Date() > codeRecord.expiresAt) {
+                                                                                                                        return NextResponse.json({ error: "Access code expired" }, { status: 400 });
+                                                                                                                            }
+
+                                                                                                                                const hashed = await bcrypt.hash(password, 10);
+
+                                                                                                                                    const user = await prisma.user.create({
+                                                                                                                                          data: { email, password: hashed, role: role || "STUDENT" },
+                                                                                                                                              });
+
+                                                                                                                                                  await prisma.accessCode.update({
+                                                                                                                                                        where: { code: accessCode },
+                                                                                                                                                              data: { status: "USED", usedAt: new Date() },
+                                                                                                                                                                  });
+
+                                                                                                                                                                      return NextResponse.json({ success: true, userId: user.id });
+                                                                                                                                                                        } catch (e: unknown) {
+                                                                                                                                                                            console.log("Register error:", e);
+                                                                                                                                                                                return NextResponse.json({ error: "Server error" }, { status: 500 });
+                                                                                                                                                                                  }
+                                                                                                                                                                                  }
