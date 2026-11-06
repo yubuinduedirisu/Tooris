@@ -6,7 +6,6 @@ export default function Home() {
       <p>M6 Enrollment working</p>
       <Link href="/my-courses" style={{color:"blue", fontSize:20}}>→ Go to My Courses</Link>
       <br/><br/>
-      <Link href="/api/enroll?userId=cmvxp1gu30006vnivzcv01zw" style={{color:"green"}}>→ Test API</Link>
     </div>
   );
 }

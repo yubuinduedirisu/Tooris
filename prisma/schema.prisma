@@ -3,7 +3,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
@@ -308,4 +308,14 @@ model SystemLog {
   level     String   @default("INFO")
   message   String
   createdAt DateTime @default(now())
+}
+
+model GatewayCode {
+  id          String   @id @default(cuid())
+  code        String   @unique
+  expiresAt   DateTime
+  used        Boolean  @default(false)
+  usedAt      DateTime?
+  createdById String
+  createdAt   DateTime @default(now())
 }

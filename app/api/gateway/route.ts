@@ -1,3 +1,8 @@
 import { NextResponse } from "next/server";
-export async function GET(){ return NextResponse.json({status:"ACTIVE", path:""}); }
-export async function POST(req:Request){ const b=await req.json().catch(()=>({})); return NextResponse.json({success:true, data:b}); }
+import jwt from "jsonwebtoken";
+export async function GET(req: Request) {
+  const pass = req.headers.get("cookie")?.split("gateway_pass=")[1]?.split(";")[0];
+  if (!pass) return NextResponse.json({ success: false, verified: false }, { status: 401 });
+  try { jwt.verify(pass, process.env.JWT_SECRET!); return NextResponse.json({ success: true, verified: true }); }
+  catch { return NextResponse.json({ success: false, verified: false }, { status: 401 }); }
+}

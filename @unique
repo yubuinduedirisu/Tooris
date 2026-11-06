@@ -1,0 +1,10 @@
+model GatewayCode {
+      id          String   @id @default(cuid())
+        code        String   @unique
+          expiresAt   DateTime
+            used        Boolean  @default(false)
+              usedAt      DateTime?
+                createdById String
+                  createdAt   DateTime @default(now())
+}
+}
