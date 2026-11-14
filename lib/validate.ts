@@ -7,3 +7,7 @@ export function requireFields(body: any, fields: string[]): string | null {
   }
   return null;
 }
+
+import { z } from "zod";
+export const gatewayVerifySchema = z.object({ code: z.string().min(4).max(32) });
+export const gatewayGenerateSchema = z.object({ role: z.string().optional() });
