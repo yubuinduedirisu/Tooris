@@ -26,7 +26,6 @@ export default function G() {
       <p>Enter the gateway code to continue.</p>
       <input value={c} onChange={e => setC(e.target.value)} placeholder="Enter code" style={{ width: "100%", padding: 12, fontSize: 18, marginBottom: 12 }} />
       <button onClick={verify} style={{ width: "100%", padding: 12, fontSize: 16, marginBottom: 8 }}>Verify</button>
-      <button onClick={generate} style={{ width: "100%", padding: 12, fontSize: 16 }}>Generate Test Code</button>
       {gen && <p style={{ marginTop: 16, fontSize: 20, fontWeight: "bold" }}>Test Code: {gen}</p>}
       {m && <p style={{ marginTop: 12 }}>{m}</p>}
     </main>
