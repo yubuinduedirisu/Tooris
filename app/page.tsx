@@ -1,1 +1,17 @@
-import Link from "next/link"; export default function Home() { return (<main style={{maxWidth:900,margin:"0 auto",padding:24,fontFamily:"sans-serif"}}><h1 style={{fontSize:42}}>TOORIS - All-in-One AI School Platform</h1><p>Nigeria + Islamiyyah + International. AI Tutor, Digital Twin, Exams, Attendance, Fees, Admin.</p><div style={{display:"flex",gap:12,flexWrap:"wrap"}}><Link href="/gateway" style={{padding:12,background:"#111",color:"#fff",borderRadius:8}}>Enter Gateway</Link><Link href="/dashboard" style={{padding:12,border:"1px solid #111",borderRadius:8}}>Dashboard</Link><Link href="/features" style={{padding:12,border:"1px solid #111",borderRadius:8}}>Features</Link></div><h2 style={{marginTop:30}}>What TOORIS Does</h2><ul><li>AI Tutor with WhatsApp-style learning</li><li>Digital Twin - tracks every student progress</li><li>Curriculum - NERDC, WAEC, Islamiyyah</li><li>Attendance, Exams, Grading, Reports</li><li>Parent + Student + Teacher + Admin portals</li><li>Payments, Access Codes, Subscriptions</li></ul><p><Link href="/about">About</Link> | <Link href="/contact">Contact</Link> | <Link href="/billing">Billing</Link></p></main>); }
+import { PORTALS } from "@/lib/roles";
+export default function Home(){
+  return <main style={{padding:32,fontFamily:"sans-serif",maxWidth:720,margin:"0 auto"}}>
+  <h1 style={{fontSize:42}}>TOORIS - All-in-One AI School Platform</h1>
+  <p>Nigeria + Islamiyyah + International. AI Tutor, Digital Twin, Exams, Attendance, Fees, Admin.</p>
+  <div style={{display:"grid",gap:12,marginTop:20}}>
+    <a href="/login" style={{padding:16,background:"#000",color:"#fff",textAlign:"center",borderRadius:8}}>Enter Gateway / Login</a>
+    <a href="/student" style={{padding:16,border:"1px solid #000",textAlign:"center",borderRadius:8}}>Student Portal - {PORTALS.student.desc}</a>
+    <a href="/teacher" style={{padding:16,border:"1px solid #000",textAlign:"center",borderRadius:8}}>Teacher Portal - {PORTALS.teacher.desc}</a>
+    <a href="/parent" style={{padding:16,border:"1px solid #000",textAlign:"center",borderRadius:8}}>Parent Portal - {PORTALS.parent.desc}</a>
+    <a href="/staff" style={{padding:16,border:"1px solid #000",textAlign:"center",borderRadius:8}}>Staff Portal - {PORTALS.staff.desc}</a>
+    <a href="/admin" style={{padding:16,border:"1px solid #000",textAlign:"center",borderRadius:8}}>Administrator Portal - {PORTALS.admin.desc}</a>
+  </div>
+  <h3 style={{marginTop:32}}>What TOORIS Does</h3>
+  <p>AI Tutor with WhatsApp-style learning<br/>Digital Twin - tracks every student progress<br/>Curriculum - NERDC, WAEC, Islamiyyah<br/>Attendance, Exams, Grading, Reports<br/>Payments, Access Codes, Subscriptions<br/>About | Contact | Billing</p>
+  </main>
+}
