@@ -43,7 +43,7 @@ export async function registerWithAccessCode(input: {
     data: {
       email: input.email,
       password: hashed,
-      role: input.role || "STUDENT",
+      role: "STUDENT",
       age: input.age ?? null,
       isChild,
       guardianEmail: input.guardianEmail ?? null,

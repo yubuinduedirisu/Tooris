@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 export default function Login(){
-  const [email,setEmail]=useState("admin@tooris.edu");
-  const [password,setPassword]=useState("ToorisAdmin123!");
+  const [email,setEmail]=useState("");
+  const [password,setPassword]=useState("");
   const [msg,setMsg]=useState("");
   const router=useRouter();
   async function doLogin(e: React.FormEvent){
@@ -25,6 +25,5 @@ export default function Login(){
       <button style={{width:"100%",padding:12}}>Login</button>
     </form>
     <p style={{color:"red",marginTop:10}}>{msg}</p>
-    <p style={{fontSize:12}}>Email: admin@tooris.edu<br/>Pass: ToorisAdmin123!</p>
   </div>);
 }

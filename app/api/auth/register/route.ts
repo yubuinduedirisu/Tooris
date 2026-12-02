@@ -6,7 +6,7 @@ const prisma = new PrismaClient();
 
 export async function POST(req: NextRequest) {
   try {
-      const { email, password, accessCode, role } = await req.json();
+      const { email, password, accessCode } = await req.json();
 
           if (!email || !password || !accessCode) {
                 return NextResponse.json(
@@ -38,7 +38,7 @@ export async function POST(req: NextRequest) {
                                                                                                                                 const hashed = await bcrypt.hash(password, 10);
 
                                                                                                                                     const user = await prisma.user.create({
-                                                                                                                                          data: { email, password: hashed, role: role || "STUDENT" },
+                                                                                                                                          data: { email, password: hashed, role: "STUDENT" },
                                                                                                                                               });
 
                                                                                                                                                   await prisma.accessCode.update({

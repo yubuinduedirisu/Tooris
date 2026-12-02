@@ -5,8 +5,7 @@ import { useRouter } from "next/navigation";
 export default function Register() {
   const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-      const [role, setRole] = useState("STUDENT");
-        const [accessCode, setAccessCode] = useState("");
+              const [accessCode, setAccessCode] = useState("");
           const [m, setM] = useState("");
             const router = useRouter();
 
@@ -16,7 +15,7 @@ export default function Register() {
                           const r = await fetch("/api/auth/register", {
                                 method: "POST",
                                       headers: { "Content-Type": "application/json" },
-                                            body: JSON.stringify({ email, password, role, accessCode }),
+                                            body: JSON.stringify({ email, password, accessCode }),
                                                 });
                                                     const j = await r.json().catch(() => ({}));
                                                         if (!r.ok) {
@@ -46,10 +45,7 @@ export default function Register() {
                                                                                                                                                                                                                                 required
                                                                                                                                                                                                                                           style={{ padding: 10 }}
                                                                                                                                                                                                                                                   />
-                                                                                                                                                                                                                                                          <select value={role} onChange={(e) => setRole(e.target.value)} style={{ padding: 10 }}>
-                                                                                                                                                                                                                                                                    <option>STUDENT</option>
-                                                                                                                                                                                                                                                                              <option>TEACHER</option>
-                                                                                                                                                                                                                                                                                      </select>
+                                                                                                                                                                                                                                                          
                                                                                                                                                                                                                                                                                               <input
                                                                                                                                                                                                                                                                                                         value={accessCode}
                                                                                                                                                                                                                                                                                                                   onChange={(e) => setAccessCode(e.target.value)}
