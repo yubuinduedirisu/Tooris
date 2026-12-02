@@ -17,6 +17,8 @@ model AccessCode {
 }
 
 model User {
+  sessions         Session[]
+  founderCredential FounderCredential?
   id                String              @id @default(cuid())
   email             String              @unique
   password          String
@@ -192,6 +194,7 @@ model ExamSession {
 model Institution {
   id        String              @id @default(cuid())
   name      String              @unique
+  slug           String   @unique
   type      String              @default("SCHOOL")
   createdAt DateTime            @default(now())
   members   InstitutionMember[]
@@ -318,4 +321,33 @@ model GatewayCode {
   usedAt      DateTime?
   createdById String
   createdAt   DateTime @default(now())
+}
+
+model FounderCredential {
+  id             String   @id @default(cuid())
+  userId         String   @unique
+  credentialType String
+  secretHash     String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("founder_credentials")
+}
+
+model Session {
+  id                   String    @id @default(cuid())
+  userId               String
+  jti                  String    @unique
+  refreshTokenHash     String
+  accessTokenExpiresAt DateTime
+  refreshTokenExpiresAt DateTime
+  expiresAt            DateTime
+  revokedAt            DateTime?
+  isRevoked            Boolean   @default(false)
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+  user                 User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
 }
