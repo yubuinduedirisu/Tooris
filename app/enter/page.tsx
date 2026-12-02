@@ -1,9 +1,9 @@
 "use client";
 import { useState } from "react";
 export default function P1(){
-const [f,setF]=useState<any>({n:"",t:"Registration Number",id:"",e:"",p:"",ins:"",cat:"Student",role:"Student",st:"New Account",dob:"",g:"",m:"Single",gn:"",gp:"",gc:false,hn:"",hp:"",hc:false,hasG:"No",gan:"",gap:"",addr:""});
+const [f,setF]=useState<any>({n:"",t:"Admission Number",id:"",e:"",p:"",ins:"",cat:"Student",role:"Student",st:"New Account",dob:"",g:"",m:"Single",gn:"",gp:"",gc:false,hn:"",hp:"",hc:false,hasG:"No",gan:"",gap:"",addr:""});
 const [msg,setMsg]=useState("");
-const s=(k:string,v:any)=>setF({...f,[k]:v});
+const s=(k:string,v:any)=>setF((p:any)=>({...p,[k]:v}));
 const age=f.dob?new Date().getFullYear()-new Date(f.dob).getFullYear():0;
 const needG=f.dob&&age<15, needH=f.g==="Woman / Female"&&f.m==="Married", needGu=f.hasG==="Yes";
 const I={display:"block",width:"100%",padding:12,margin:"6px 0 12px"} as any;
@@ -15,10 +15,11 @@ if(needGu&&(!f.gan||!f.gap)) return setMsg("Guarantor REQUIRED");
 sessionStorage.setItem("tooris_face1","verified"); sessionStorage.setItem("tooris_verified_role",f.role);
 setMsg("Verified..."); setTimeout(()=>location.href="/gateway",700);}
 return <main style={{padding:20,maxWidth:480,margin:"0 auto",fontFamily:"sans-serif"}}><h1>Identity Verification</h1>
-<form onSubmit={go}>
+<form onSubmit={go} autoComplete="on">
 <input style={I} placeholder="1. Full Name *" value={f.n} onChange={e=>s("n",e.target.value)}/>
-<select style={I} value={f.t} onChange={e=>s("t",e.target.value)}><option>Registration Number</option><option>Admission Number</option></select>
-<input style={I} placeholder="2. ID Number *" value={f.id} onChange={e=>s("id",e.target.value)}/>
+<label>2. Admission / Registration Number *</label>
+<select style={I} value={f.t} onChange={e=>s("t",e.target.value)}><option>Admission Number</option><option>Registration Number</option></select>
+<input style={I} placeholder={`Type your ${f.t} here - e.g. ${f.t==="Admission Number"?"ADM-2026-001":"REG-2026-001"}`} value={f.id} onChange={e=>s("id",e.target.value)}/>
 <input style={I} placeholder="3. Email *" value={f.e} onChange={e=>s("e",e.target.value)}/>
 <input style={I} placeholder="4. Phone *" value={f.p} onChange={e=>s("p",e.target.value)}/>
 <input style={I} placeholder="5. Institution *" value={f.ins} onChange={e=>s("ins",e.target.value)}/>
