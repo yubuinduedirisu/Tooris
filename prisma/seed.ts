@@ -7,7 +7,7 @@ async function main() {
   const hashed = await bcrypt.hash("ToorisAdmin123!", 10);
 
   const institution = await prisma.institution.upsert({
-    where: { name: "Tooris Demo Institution", slug: "tooris-demo-institution" },
+    where: { name: "Tooris Demo Institution" },
     update: {},
     create: {
             name: "Tooris Demo Institution", slug: "tooris-demo-institution",
