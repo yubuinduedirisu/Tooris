@@ -6,8 +6,8 @@ export async function GET(req: Request) {
   if (!token) return NextResponse.json({ success: false, error: "Not logged in" }, { status: 401 });
   let decoded: any;
   try { decoded = jwt.verify(token, process.env.JWT_SECRET!); } catch { return NextResponse.json({ success: false, error: "Bad token" }, { status: 401 }); }
-  const caller = await prisma.user.findUnique({ where: { id: decoded.id } });
+  const caller = await (prisma as any).user.findUnique({ where: { id: decoded.id } });
   if (!caller || caller.role !== "SUPREME_AUTHORITY") return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
-  const users = await prisma.user.findMany({ select: { id: true, email: true, role: true, createdAt: true }, orderBy: { createdAt: "desc" }, take: 100 });
+  const users = await (prisma as any).user.findMany({ select: { id: true, email: true, role: true, createdAt: true }, orderBy: { createdAt: "desc" }, take: 100 });
   return NextResponse.json({ success: true, data: users });
 }

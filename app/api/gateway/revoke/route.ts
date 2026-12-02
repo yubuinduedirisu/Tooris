@@ -13,6 +13,6 @@ export async function POST(req: Request) {
   const b = await req.json().catch(() => ({}));
   const id = String(b.id || ""); const code = String(b.code || "");
   if (!id && !code) return NextResponse.json({ success: false, error: "id or code required" }, { status: 400 });
-  const rec = await prisma.gatewayCode.updateMany({ where: id ? { id } : { code }, data: { used: true, usedAt: new Date() } });
+  const rec = await (prisma as any).gatewayCode.updateMany({ where: id ? { id } : { code }, data: { used: true, usedAt: new Date() } });
   return NextResponse.json({ success: true, data: { revoked: rec.count } });
 }

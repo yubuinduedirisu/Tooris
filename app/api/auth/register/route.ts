@@ -15,12 +15,12 @@ export async function POST(req: NextRequest) {
                                       );
                                           }
 
-                                              const existing = await prisma.user.findUnique({ where: { email } });
+                                              const existing = await (prisma as any).user.findUnique({ where: { email } });
                                                   if (existing) {
                                                         return NextResponse.json({ error: "User already exists" }, { status: 400 });
                                                             }
 
-                                                                const codeRecord = await prisma.accessCode.findUnique({
+                                                                const codeRecord = await (prisma as any).accessCode.findUnique({
                                                                       where: { code: accessCode },
                                                                           });
 
@@ -37,11 +37,11 @@ export async function POST(req: NextRequest) {
 
                                                                                                                                 const hashed = await bcrypt.hash(password, 10);
 
-                                                                                                                                    const user = await prisma.user.create({
+                                                                                                                                    const user = await (prisma as any).user.create({
                                                                                                                                           data: { email, password: hashed, role: "STUDENT" },
                                                                                                                                               });
 
-                                                                                                                                                  await prisma.accessCode.update({
+                                                                                                                                                  await (prisma as any).accessCode.update({
                                                                                                                                                         where: { code: accessCode },
                                                                                                                                                               data: { status: "USED", usedAt: new Date() },
                                                                                                                                                                   });

@@ -13,8 +13,8 @@ export async function POST(req: Request) {
   if (b.consent !== true) return NextResponse.json({ ok: false, msg: "Consent required" }, { status: 400 });
   if (age < 18 && !guardianEmail.includes("@")) return NextResponse.json({ ok: false, msg: "Guardian email required under 18" }, { status: 400 });
   const isChild = age < 18;
-  await prisma.user.update({ where: { id: u.id }, data: { age, isChild, consentGiven: true, guardianEmail: isChild ? guardianEmail : null, dataProtected: true } });
-  await prisma.consentLog.create({ data: { userId: u.id, type: "privacy", given: true } });
-  await prisma.auditLog.create({ data: { actorId: u.id, actorEmail: u.email, action: "CONSENT_GIVEN", target: u.id, detail: JSON.stringify({ age, isChild }), ip: req.headers.get("x-forwarded-for") || "unknown" } });
+  await (prisma as any).user.update({ where: { id: u.id }, data: { age, isChild, consentGiven: true, guardianEmail: isChild ? guardianEmail : null, dataProtected: true } });
+  await (prisma as any).consentLog.create({ data: { userId: u.id, type: "privacy", given: true } });
+  await (prisma as any).auditLog.create({ data: { actorId: u.id, actorEmail: u.email, action: "CONSENT_GIVEN", target: u.id, detail: JSON.stringify({ age, isChild }), ip: req.headers.get("x-forwarded-for") || "unknown" } });
   return NextResponse.json({ ok: true, msg: "Consent saved" });
 }

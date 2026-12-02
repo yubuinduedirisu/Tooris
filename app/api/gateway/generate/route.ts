@@ -22,7 +22,7 @@ export async function POST(req: Request) {
   const code = crypto.randomInt(100000, 999999).toString();
   const expiresAt = new Date(Date.now() + minutes * 60 * 1000);
 
-  const rec = await prisma.gatewayCode.create({
+  const rec = await (prisma as any).gatewayCode.create({
     data: { code, expiresAt, createdById: u.id, used: false },
   });
 

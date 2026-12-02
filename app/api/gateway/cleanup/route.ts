@@ -10,6 +10,6 @@ export async function POST(req: Request) {
   const u = getUser(req);
   if (!u) return NextResponse.json({ success: false, error: "Not logged in" }, { status: 401 });
   if (u.role !== "SUPREME_AUTHORITY" && u.role !== "SECURITY_AGENT") return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
-  const res = await prisma.gatewayCode.deleteMany({ where: { OR: [{ expiresAt: { lt: new Date() } }, { used: true }] } });
+  const res = await (prisma as any).gatewayCode.deleteMany({ where: { OR: [{ expiresAt: { lt: new Date() } }, { used: true }] } });
   return NextResponse.json({ success: true, data: { deleted: res.count } });
 }

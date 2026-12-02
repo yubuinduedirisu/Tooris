@@ -10,6 +10,6 @@ export async function GET(req: Request) {
   const u = getUser(req);
   if (!u) return NextResponse.json({ success: false, error: "Not logged in" }, { status: 401 });
   if (u.role !== "SUPREME_AUTHORITY" && u.role !== "SECURITY_AGENT") return NextResponse.json({ success: false, error: "Forbidden" }, { status: 403 });
-  const rows = await prisma.gatewayCode.findMany({ orderBy: { createdAt: "desc" }, take: 50 });
+  const rows = await (prisma as any).gatewayCode.findMany({ orderBy: { createdAt: "desc" }, take: 50 });
   return NextResponse.json({ success: true, data: rows });
 }
