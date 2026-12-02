@@ -1,11 +1,1 @@
-import Link from "next/link";
-export default function Home() {
-  return (
-    <div style={{padding:40}}>
-      <h1>✅ App is Running!</h1>
-      <p>M6 Enrollment working</p>
-      <Link href="/my-courses" style={{color:"blue", fontSize:20}}>→ Go to My Courses</Link>
-      <br/><br/>
-    </div>
-  );
-}
+import Link from "next/link"; export default function Home() { return (<main style={{maxWidth:900,margin:"0 auto",padding:24,fontFamily:"sans-serif"}}><h1 style={{fontSize:42}}>TOORIS - All-in-One AI School Platform</h1><p>Nigeria + Islamiyyah + International. AI Tutor, Digital Twin, Exams, Attendance, Fees, Admin.</p><div style={{display:"flex",gap:12,flexWrap:"wrap"}}><Link href="/gateway" style={{padding:12,background:"#111",color:"#fff",borderRadius:8}}>Enter Gateway</Link><Link href="/dashboard" style={{padding:12,border:"1px solid #111",borderRadius:8}}>Dashboard</Link><Link href="/features" style={{padding:12,border:"1px solid #111",borderRadius:8}}>Features</Link></div><h2 style={{marginTop:30}}>What TOORIS Does</h2><ul><li>AI Tutor with WhatsApp-style learning</li><li>Digital Twin - tracks every student progress</li><li>Curriculum - NERDC, WAEC, Islamiyyah</li><li>Attendance, Exams, Grading, Reports</li><li>Parent + Student + Teacher + Admin portals</li><li>Payments, Access Codes, Subscriptions</li></ul><p><Link href="/about">About</Link> | <Link href="/contact">Contact</Link> | <Link href="/billing">Billing</Link></p></main>); }

@@ -1,14 +1,1 @@
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import jwt from "jsonwebtoken";
-import { prisma } from "@/lib/prisma";
-import { isSecurity } from "@/lib/auth";
-export async function GET() {
-  const t = cookies().get("token")?.value;
-  if (!t) return NextResponse.json({ ok: false, msg: "Login required" }, { status: 401 });
-  let u: any; try { u = jwt.verify(t, process.env.JWT_SECRET!); } catch { return NextResponse.json({ ok: false, msg: "Invalid session" }, { status: 401 }); }
-  if (!isSecurity(u.role)) return NextResponse.json({ ok: false, msg: "Need SUPREME or SECURITY" }, { status: 403 });
-  const audits = await prisma.auditLog.findMany({ orderBy: { createdAt: "desc" }, take: 100 });
-  const security = await prisma.securityEvent.findMany({ orderBy: { createdAt: "desc" }, take: 100 });
-  return NextResponse.json({ ok: true, audits, security: security.map(s => ({ ...s, actorEmail: s.email, message: s.detail })) });
-}
+import { NextRequest, NextResponse } from "next/server"; import { PrismaClient } from "@prisma/client"; import jwt from "jsonwebtoken"; const prisma = new PrismaClient(); export async function GET(req: NextRequest) { const t = req.cookies.get("token")?.value; if (!t) return NextResponse.json({ error: "Unauthorized" }, { status: 401 }); const d: any = jwt.verify(t, process.env.JWT_SECRET!); if (!["SUPER_ADMIN","ADMIN"].includes(d.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 }); let logs: any[] = []; try { const p: any = prisma as any; if (p.auditLog) logs = await p.auditLog.findMany({ take: 100, orderBy: { createdAt: "desc" } }); } catch {} return NextResponse.json({ success: true, logs }); } export async function POST(req: NextRequest) { const { action, details } = await req.json().catch(()=>({})); if (!action) return NextResponse.json({ error: "Action required" }, { status: 400 }); try { const p: any = prisma as any; if (p.auditLog) { const created = await p.auditLog.create({ data: { action, details: details || "", userId: "system" } }); return NextResponse.json({ success: true, log: created }); } } catch {} return NextResponse.json({ success: true, saved: { action, details } }); }

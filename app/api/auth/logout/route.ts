@@ -1,6 +1,1 @@
-import { NextResponse } from "next/server";
-export async function POST(){
-  const res = NextResponse.json({success:true});
-  res.cookies.set("token","",{httpOnly:true,path:"/",maxAge:0});
-  return res;
-}
+import { NextRequest, NextResponse } from "next/server"; import { PrismaClient } from "@prisma/client"; import jwt from "jsonwebtoken"; const prisma = new PrismaClient(); export async function POST(req: NextRequest) { try { const t = req.cookies.get("token")?.value; if (t) { try { const d: any = jwt.verify(t, process.env.JWT_SECRET!); await prisma.session.deleteMany({ where: { userId: d.id } as any }).catch(()=>{}); await prisma.auditLog.create({ data: { userId: d.id, action: "LOGOUT", details: "Session revoked" } as any }).catch(()=>{}); } catch {} } const res = NextResponse.json({ success: true }); res.cookies.set("token", "", { httpOnly: true, secure: true, sameSite: "strict", path: "/", maxAge: 0 }); res.cookies.set("gateway", "", { httpOnly: true, secure: true, sameSite: "strict", path: "/", maxAge: 0 }); return res; } catch { return NextResponse.json({ success: true }); } }

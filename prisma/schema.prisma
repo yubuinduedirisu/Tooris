@@ -40,6 +40,13 @@ model User {
   credentials       Credential[]
   accessibility     AccessibilityProfile?
   safetyFlags       SafetyFlag[]
+  emailVerified               Boolean   @default(false)
+  emailVerificationToken      String?
+  emailVerificationExpiresAt  DateTime?
+  resetToken                  String?
+  resetTokenExpiresAt         DateTime?
+  mfaSecret                   String?
+  mfaEnabled                  Boolean   @default(false)
 }
 
 model Course {
