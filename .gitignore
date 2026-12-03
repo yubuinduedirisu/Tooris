@@ -26,3 +26,8 @@ audit_reports/
 cookies.txt
 .env.local
 .env.local
+node_modules/
+build/
+dist/
+.env
+.env.local
