@@ -24,3 +24,5 @@ audit_reports/
 *.zip
 *.tar.gz
 cookies.txt
+.env.local
+.env.local

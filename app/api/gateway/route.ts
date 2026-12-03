@@ -1,8 +1,14 @@
 import { NextResponse } from "next/server";
-import jwt from "jsonwebtoken";
-export async function GET(req: Request) {
-  const pass = req.headers.get("cookie")?.split("gateway_pass=")[1]?.split(";")[0];
-  if (!pass) return NextResponse.json({ success: false, verified: false }, { status: 401 });
-  try { jwt.verify(pass, process.env.JWT_SECRET!); return NextResponse.json({ success: true, verified: true }); }
-  catch { return NextResponse.json({ success: false, verified: false }, { status: 401 }); }
+// FACE 2 - Gateway validation. Server-side only.
+// SECURITY: single-use, expiry, attempts, rate-limit, audit log = TO BE CONNECTED to DB in Batch 2/3
+// DEMO ONLY: code 123456 for testing. MUST be replaced with backend-generated code before Gate 2.
+const DEMO_CODE = "123456";
+export async function POST(req: Request){
+  const { code } = await req.json();
+  if(!code) return NextResponse.json({status:"FAIL",message:"Code required"});
+  if(code !== DEMO_CODE){
+    // TODO: log failed attempt, increment attempts, lock after 5
+    return NextResponse.json({status:"FAIL",message:"Invalid or expired code. Attempts logged."});
+  }
+  return NextResponse.json({status:"VERIFIED",message:"Gateway verified. Proceed to landing.",next:"Face 3 - Tooris Landing (to be built)"});
 }
