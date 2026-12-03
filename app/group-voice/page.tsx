@@ -1,0 +1,3 @@
+"use client"; import {useState} from "react";
+export default function G(){ const [inRoom,setInRoom]=useState(false); const [muted,setMuted]=useState(false);
+return <main style={{padding:20,maxWidth:600,margin:"auto",fontFamily:"sans-serif"}}><h1>11. Group Voice Rooms</h1><p>Room: JSS1 - English</p><p>Status: {inRoom?"Joined ✅":"Not Joined"}</p><button onClick={()=>setInRoom(!inRoom)} style={{padding:12,background:"#000",color:"#fff",borderRadius:8,marginRight:8}}>{inRoom?"Leave":"Join Room"}</button><button onClick={()=>setMuted(!muted)} style={{padding:12,borderRadius:8}}>{muted?"Unmute":"Mute"}</button><p><a href="/chat">← Chat</a> | <a href="/offline">Offline →</a></p></main>}

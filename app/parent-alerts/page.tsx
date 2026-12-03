@@ -1,0 +1,1 @@
+export default function P(){ return <main style={{padding:20,fontFamily:"sans-serif"}}><h1>15. Parent Alerts</h1><ul><li>✅ Aisha joined Voice Class - 9:00am</li><li>✅ Aisha finished Quiz - 85%</li><li>⚠️ Aisha missed Assignment</li></ul><p><a href="/library">← Library</a> | <a href="/assignments">Assignments →</a></p></main>}

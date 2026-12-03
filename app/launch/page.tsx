@@ -1,0 +1,1 @@
+export default function P(){ return <main style={{padding:20,fontFamily:"sans-serif"}}><h1>20. Final Launch</h1><p>Tooris is READY ✅</p><p>All 20 Batches Complete.</p><p><a href="/dashboard/student">Go to Dashboard</a></p></main>}

@@ -1,0 +1,1 @@
+export default function P(){ return <main style={{padding:20,fontFamily:"sans-serif"}}><h1>19. Admin Analytics</h1><p>Students: 120 | Classes: 12 | Avg Score: 82% | Payments: ₦450,000</p><p><a href="/co-pilot">← Co-Pilot</a> | <a href="/launch">Launch →</a></p></main>}
