@@ -1,0 +1,6 @@
+"use client"; import {useState,useEffect} from "react";
+export default function FaceTwo(){
+const [code,setCode]=useState(""); const [realCode,setRealCode]=useState(""); const [msg,setMsg]=useState(""); const [tries,setTries]=useState(0);
+useEffect(()=>{ setRealCode(Math.floor(100000+Math.random()*900000).toString()); },[]);
+const verify=()=>{ if(tries>=3){setMsg("Too many attempts - Locked");return;} if(code===realCode){setMsg("Verified ✅"); setTimeout(()=>{window.location.href="/face-three"},800);} else {setTries(tries+1); setMsg("Invalid Code "+(tries+1)+"/3");} };
+return <main style={{padding:20,maxWidth:600,margin:"auto",fontFamily:"sans-serif",textAlign:"center"}}><h1>Welcome</h1><p>General Information & Promotions</p><div style={{background:"#f5f5f5",padding:20,borderRadius:12}}>📢 Community Flyer - Learn & Grow<br/>🎉 Banner - New Opportunities</div><p>Enter Gateway Code</p><input value={code} onChange={e=>setCode(e.target.value)} placeholder="6-Digit Code" style={{padding:12,width:"80%",textAlign:"center",fontSize:20}}/><br/><button onClick={verify} style={{padding:12,background:"#000",color:"#fff",borderRadius:8,marginTop:10,width:"80%"}}>Verify Gateway</button><p>{msg}</p><p style={{fontSize:11}}>Demo: Check console for code. Production: via WhatsApp/SMS</p></main>}
