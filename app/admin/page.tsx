@@ -1,1 +1,10 @@
-export default function Admin(){return(<main style={{padding:20,fontFamily:"sans-serif"}}><h1>TOORIS</h1><h2>Admin</h2><div style={{background:"#eee",padding:16,borderRadius:10}}><b>Users: 450 | Schools: 12 | Businesses: 30 | Orders: 120</b></div></main>)}
+"use client";
+import { useEffect, useState } from "react";
+export default function Admin(){
+ const [data,setData]=useState<any>(null);
+ useEffect(()=>{ fetch("/api/admin").then(r=>r.json()).then(setData).catch(()=>setData({error:"API not ready"})) },[]);
+ return <div style={{padding:20}}>
+  <h1>Admin Dashboard</h1>
+  {!data ? <p>Loading...</p> : <pre>{JSON.stringify(data,null,2)}</pre>}
+ </div>
+}
