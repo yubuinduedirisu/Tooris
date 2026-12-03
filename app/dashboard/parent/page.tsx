@@ -1,1 +1,1 @@
-export default function Page(){ return <main style={{padding:24,fontFamily:"sans-serif"}}><h1>${r[0].toUpperCase()+r.slice(1)} Dashboard</h1><p>Welcome to Tooris. Your courses, progress & schedule live here.</p><a href="/institution">← Institution</a></main> }
+export default function Page(){ return <main style={{padding:24,fontFamily:"sans-serif"}}><h1>Parent Dashboard</h1><p>Welcome to Tooris. Your courses, progress & schedule live here.</p><a href="/institution">← Institution</a></main> }
