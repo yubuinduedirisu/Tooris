@@ -1,11 +1,9 @@
-import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
-export async function POST(req: Request) {
-  const user = await getCurrentUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  const b = await req.json();
-  const log = await (prisma as any).aiInteraction.create({ data: { userId: user.id, type: "FEEDBACK", prompt: b.submission || "test", response: "Great work! 80% - fix details" } });
-  return NextResponse.json({ feedback: log.response });
+import { NextResponse, NextRequest } from "next/server";
+import { callAI } from "@/lib/ai";
+
+export async function POST(req: NextRequest) {
+  const { submission, subject } = await req.json().catch(() => ({}) as any);
+  if (!submission) return NextResponse.json({ error: "Submission required" }, { status: 400 });
+  const r = await callAI("You are Tooris AI Tutor. Give helpful, safe, accurate feedback for a " + (subject || "General") + " student submission. Be specific: what is good, what to fix, and next step. Submission: " + String(submission).slice(0, 2000));
+  return NextResponse.json({ success: true, feedback: r });
 }
-export async function GET() { return NextResponse.json({ future: "F1 Feedback" }); }
