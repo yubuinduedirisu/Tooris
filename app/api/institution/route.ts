@@ -1,3 +1,9 @@
 import { NextResponse } from "next/server";
-export async function GET(){ return NextResponse.json({status:"ACTIVE", path:""}); }
-export async function POST(req:Request){ const b=await req.json().catch(()=>({})); return NextResponse.json({success:true, data:b}); }
+// BATCH 3 - Institution check. DB connection in next step.
+// DEMO ONLY: "DEMO" passes. Real DB check replaces this before Gate 3.
+export async function POST(req: Request){
+ const { name } = await req.json();
+ if(!name) return NextResponse.json({status:"FAIL",message:"Institution required"});
+ if(name.toUpperCase()==="DEMO") return NextResponse.json({status:"VERIFIED",message:"Demo Institution verified. Proceed."});
+ return NextResponse.json({status:"PENDING",message:"Institution not found. Request verification."});
+}

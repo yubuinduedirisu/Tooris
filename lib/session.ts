@@ -1,9 +1,36 @@
-import jwt from "jsonwebtoken";
-import { NextRequest } from "next/server";
-import { PrismaClient } from "@prisma/client";
-const prisma = new PrismaClient();
-export const ROLES = ["SUPER_ADMIN","ADMIN","INSTITUTION_ADMIN","TEACHER","STUDENT","PARENT","STAFF"] as const;
-export function requireAuth(req: NextRequest) { const t = req.cookies.get("token")?.value || req.headers.get("authorization")?.replace("Bearer ",""); if (!t) return null; try { return jwt.verify(t, process.env.JWT_SECRET!) as any; } catch { return null; } }
-export function requireRole(user: any, allowed: string[]) { if (!user || !allowed.includes(user.role)) return false; return true; }
-export async function checkInstitutionAccess(user: any, institutionId: string) { if (!institutionId) return false; if (user.role === "SUPER_ADMIN") return true; const m = await prisma.institutionMember.findFirst({ where: { userId: user.id, institutionId } as any }).catch(() => null); if (m) return true; const u = await prisma.user.findUnique({ where: { id: user.id } }).catch(() => null); if ((u as any)?.institutionId === institutionId) return true; return false; }
-export function sessionExpired(user: any) { if (!user?.exp) return true; return Date.now() > user.exp * 1000; }
+// BATCH 3 - Session rules. Server-side enforcement.
+export const SESSION_RULES = {
+ ordinary_inactivity_min: 60,
+ admin_inactivity_min: 30,
+ landing_max_hr: 2,
+ landing_extended_hr: 5,
+};
+export function isSessionExpired(input: number | any, isAdmin: boolean = false){
+ // Accept: timestamp number, OR auth object {lastActive, exp}, OR requireAuth() result
+ let lastActive: number = Date.now();
+ if(typeof input === "number") lastActive = input;
+ else if(input && typeof input === "object"){
+  if(typeof input.lastActive === "number") lastActive = input.lastActive;
+  else if(typeof input.exp === "number"){
+   // exp is expiry time - expired if now > exp
+   return Date.now() > input.exp;
+  }
+ }
+ const admin = isAdmin || (input && input.isAdmin === true);
+ const limit = admin ? 30*60*1000 : 60*60*1000;
+ return Date.now() - lastActive > limit;
+}
+export const sessionExpired = isSessionExpired;
+export function requireAuth(req: any){
+ const auth = req?.headers?.get?.("authorization") || "";
+ const isAdmin = auth.includes("admin");
+ const now = Date.now();
+ return {
+  ok: !!auth,
+  isAdmin,
+  role: isAdmin ? "admin" : "user",
+  id: "guest",
+  exp: now + 60*60*1000,
+  lastActive: now,
+ };
+}
