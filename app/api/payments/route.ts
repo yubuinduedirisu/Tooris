@@ -1,1 +1,10 @@
-import { NextRequest, NextResponse } from "next/server"; import { PrismaClient } from "@prisma/client"; const prisma = new PrismaClient(); export async function POST(req: NextRequest) { const { studentId, amount, method, reference } = await req.json().catch(()=>({})); if (!studentId || !amount) return NextResponse.json({ error: "studentId and amount required" }, { status: 400 }); try { const p: any = prisma as any; if (p.payment) { const created = await p.payment.create({ data: { studentId, amount: Number(amount), method: method || "TRANSFER", reference: reference || "PAY-" + Date.now(), status: "PENDING" } }); return NextResponse.json({ success: true, payment: created, next: "Confirm with provider webhook in Stage 4" }); } } catch {} return NextResponse.json({ success: true, saved: { studentId, amount, method }, note: "Fallback - connect Paystack/Flutterwave before launch" }); } export async function GET(req: NextRequest) { let list: any[] = []; try { const p: any = prisma as any; if (p.payment) list = await p.payment.findMany({ take: 100, orderBy: { createdAt: "desc" } }); } catch {} return NextResponse.json({ success: true, payments: list }); }
+import { NextResponse } from "next/server";
+import { createPayment } from "@/lib/payments";
+export async function POST(req: Request){
+ const { payerId, receiverId, amount, purpose } = await req.json();
+ if(!payerId || !amount) return NextResponse.json({error:"payerId + amount required"},{status:400});
+ const p = createPayment(payerId, receiverId||"tooris", amount, purpose||"subscription");
+ if(!p) return NextResponse.json({error:"Invalid payment"},{status:400});
+ return NextResponse.json({success:true, payment:p, checkoutUrl:`https://paystack.com/pay/${p.id}`, message:"Mock checkout - plug Paystack key in .env to go live"});
+}
+export async function GET(){ return NextResponse.json({success:true, message:"Payments API live"}); }
