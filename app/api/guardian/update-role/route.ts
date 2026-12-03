@@ -1,4 +1,5 @@
-import { NextResponse } from "next/server";
+import { NextResponse } from "next/server"
+import { requireRole, SUPREME_ONLY } from "@/lib/role-guard";;
 import jwt from "jsonwebtoken";
 import { prisma } from "@/lib/prisma";
 import { VALID_ROLES } from "@/lib/permissions";

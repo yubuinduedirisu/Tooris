@@ -68,3 +68,38 @@ export function canAccess(role: RoleId, portal: Portal): boolean {
 export function getPortalForRole(role: RoleId): Portal {
   return ROLES[role].portal;
 }
+
+// BATCH 3 - Normalize legacy uppercase roles -> new RoleId
+export function normalizeRole(r: any): RoleId {
+  if (!r) return "approved_user";
+  const m: Record<string, RoleId> = {
+    "SUPREME_AUTHORITY": "super_authority",
+    "SUPER_ADMIN": "system_admin",
+    "SUPERADMIN": "system_admin",
+    "ADMIN": "platform_admin",
+    "FOUNDER": "founder",
+    "SYSTEM_ADMIN": "system_admin",
+    "PLATFORM_ADMIN": "platform_admin",
+    "HIERARCHY_MEMBER": "hierarchy_member",
+    "INSTITUTION_ADMIN": "institution_admin",
+    "HEAD_OF_INSTITUTION": "head_of_institution",
+    "HEAD_OF_SECTION": "head_of_section",
+    "ADMIN_OFFICER": "admin_officer",
+    "TEACHER": "teacher",
+    "ACADEMIC_STAFF": "academic_staff",
+    "NON_ACADEMIC_STAFF": "non_academic_staff",
+    "ADMIN_STAFF": "admin_staff",
+    "BUSINESS_PERSONNEL": "business_personnel",
+    "STUDENT": "student",
+    "PARENT": "parent",
+    "ORDINARY_USER": "ordinary_user",
+    "COMMUNITY_MEMBER": "community_member",
+    "APPROVED_USER": "approved_user",
+    "GUARDIAN": "parent",
+    "SECURITY_AGENT": "hierarchy_member",
+  };
+  const k = String(r).trim();
+  if ((m as any)[k]) return (m as any)[k];
+  const low = k.toLowerCase() as RoleId;
+  return (Object.keys(ROLES).includes(low) ? low : "approved_user") as RoleId;
+}
