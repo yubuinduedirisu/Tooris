@@ -1,1 +1,17 @@
-"use client"; import { useEffect, useState } from "react"; export default function Dashboard() { const [data, setData] = useState<any>(null); useEffect(()=>{ fetch("/api/ai/progress").then(r=>r.json()).then(setData).catch(()=>{}); fetch("/api/announcements").then(r=>r.json()).then((j:any)=>setData((p:any)=>({...p, announcements: j.announcements}))).catch(()=>{}); },[]); return (<main style={{maxWidth:800,margin:"20px auto",padding:20}}><h1>TOORIS Dashboard</h1><p>Average: {data?.average ?? "Loading..."}</p><p>Level: {data?.digitalTwin?.level ?? ""}</p><h2>Announcements</h2>{(data?.announcements||[]).map((a:any,i:number)=><div key={i} style={{border:"1px solid #ddd",padding:10,margin:8}}><b>{a.title}</b><p>{a.message}</p></div>)}<p><a href="/gateway">Gateway</a> | <a href="/student">Student</a> | <a href="/parent">Parent</a></p></main>); }
+import { SCHOOLS } from "@/lib/schools";
+export default function Dashboard({ searchParams }: { searchParams: { code?: string } }) {
+  const code = searchParams.code || "1F2n3s4b5b6";
+  const school = SCHOOLS[code];
+  if (!school) return <div style={{padding:20}}><h1>Wrong Code</h1><p>Cannot enter TOORIS</p></div>;
+  return (
+    <div style={{padding:20}}>
+      <h1>{school.name}</h1>
+      <p>Code: {code} | Owner: Mamerika | TOORIS</p>
+      <h2>Select Dashboard</h2>
+      <a href={`/dashboard/student?code=${code}`}><button>Student</button></a><br/><br/>
+      <a href={`/dashboard/teacher?code=${code}`}><button>Teacher</button></a><br/><br/>
+      <a href={`/dashboard/parent?code=${code}`}><button>Parent</button></a><br/><br/>
+      <a href={`/dashboard/admin?code=${code}`}><button>Admin</button></a>
+    </div>
+  );
+}
