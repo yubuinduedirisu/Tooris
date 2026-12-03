@@ -1,0 +1,1 @@
+export default function Audit(){return(<main style={{padding:20,fontFamily:"sans-serif"}}><h1>TOORIS</h1><h2>Audit Logs</h2><p>Login - User 1 - Today 8:00am</p><p>Order - Order #001 - Today 9:00am</p><p>Payment - ₦5,000 - Today 9:05am</p></main>)}

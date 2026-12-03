@@ -1,0 +1,1 @@
+export default function Super(){return(<main style={{padding:20,fontFamily:"sans-serif"}}><h1>TOORIS</h1><h2>Super</h2><p>Manage Admins, Delete Users, View All</p><button style={{padding:12,background:"#000",color:"#fff",borderRadius:10}}>Manage Users</button></main>)}

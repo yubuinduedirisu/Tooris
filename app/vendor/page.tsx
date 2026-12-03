@@ -1,0 +1,1 @@
+export default function Vendor(){return(<main style={{padding:20,fontFamily:"sans-serif"}}><h1>TOORIS</h1><h2>Vendor</h2><div style={{background:"#eee",padding:16,borderRadius:10}}><b>My Shop</b><p>Products: 12 | Orders: 5 | Sales: ₦45,000</p></div></main>)}

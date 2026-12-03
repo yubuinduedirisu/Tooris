@@ -1,0 +1,1 @@
+export default function Teacher(){return(<main style={{padding:20,fontFamily:"sans-serif"}}><h1>TOORIS</h1><h2>Teacher</h2><div style={{background:"#eee",padding:16,borderRadius:10}}><b>Class: JSS 1</b><p>Maths | 30 Students</p><button style={{padding:10,background:"#000",color:"#fff",borderRadius:8}}>Add Assignment</button></div></main>)}

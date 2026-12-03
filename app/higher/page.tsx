@@ -1,0 +1,1 @@
+export default function Higher(){return(<main style={{padding:20,fontFamily:"sans-serif"}}><h1>TOORIS</h1><h2>Higher</h2><p>Universities, Polytechnics, Colleges</p><div style={{background:"#eee",padding:16,borderRadius:10}}><b>TOORIS University</b><p>Courses: 20 | Students: 500</p></div></main>)}
