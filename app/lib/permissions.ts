@@ -1,0 +1,19 @@
+export const REQUEST_ONLY = ["Teacher","Institutional Staff","Academic Staff","Non-Academic Staff","Department Head","Institution Admin","Higher-Authority","Super-Authority","Business Admin","Business Employee"];
+export const PERMISSIONS: Record<string, any> = {
+"Student / Learner": {canSee: ["Own profile","Own institution","Classes","Subjects","Teachers","Results","Materials","Assignments","Announcements","Marketplace"], canDo: ["View own records"], cannot: ["Other students","Other institutions","Admin dashboard","Staff info","Higher-authority"]},
+"Teacher": {canSee: ["Own profile","Approved institutions","Assigned classes","Assigned students","Subjects","Academic records","Materials","Assignments","Announcements","Marketplace"], canDo: ["Manage assigned classes"], cannot: ["Unassigned classes","Unrelated records","Admin info","Other institutions"]},
+"Parent / Guardian": {canSee: ["Own profile","Verified children","Progress","Attendance","Assessment summaries","Announcements","Teacher comms","Marketplace"], canDo: ["View children progress"], cannot: ["Unrelated students","Unverified relationships","Admin","Other families"]},
+"Guarantor": {canSee: ["Own profile","Verified relationships","Authorised info","Notifications","Marketplace"], canDo: ["View authorised info"], cannot: ["Unrelated students","Unrelated institutions"]},
+"Institutional Staff": {canSee: ["Own profile","Assigned institution","Department","Authorised operational info","Announcements","Marketplace"], canDo: ["Assigned duties"], cannot: ["Unassigned areas","Private student info"]},
+"Academic Staff": {canSee: ["Own profile","Assigned institution","Department","Academic records","Announcements","Marketplace"], canDo: ["Academic duties"], cannot: ["Unassigned dept","Admin controls"]},
+"Non-Academic Staff": {canSee: ["Own profile","Assigned institution","Department","Operational info","Announcements","Marketplace"], canDo: ["Operational duties"], cannot: ["Academic records","Admin controls"]},
+"Department Head": {canSee: ["Own institution","Own department","Dept staff","Dept students","Dept records","Reports","Marketplace"], canDo: ["Manage department"], cannot: ["Other departments","Other institutions"]},
+"Institution Admin": {canSee: ["Own institution","Approved users","Departments","Operations","Academic admin","Reports","Configs","Announcements","Access mgmt"], canDo: ["Manage institution","Approve members","Suspend users"], cannot: ["Other institutions","Private student info","Higher-authority","Super-authority","Platform admin"]},
+"Higher-Authority": {canSee: ["Assigned institutions","Institution admins","Permitted reports","Cross-institution in jurisdiction","Oversight","Marketplace"], canDo: ["Oversight in jurisdiction"], cannot: ["Outside jurisdiction","Super-authority"]},
+"Super-Authority": {canSee: ["Platform oversight","Cross-institution","Hierarchy","Platform reports","Governance","Security"], canDo: ["Platform oversight"], cannot: ["Private records beyond authorisation"]},
+"Business Owner": {canSee: ["Business profile","Registered enterprises","Authorised personnel","Own listings","Operations","Reports","Marketplace"], canDo: ["Manage business"], cannot: ["Other businesses"]},
+"Business Admin": {canSee: ["Assigned business","Assigned responsibilities","Permitted records","Operations"], canDo: ["Assigned business duties"], cannot: ["Other businesses","Owner controls"]},
+"Business Employee": {canSee: ["Assigned business","Assigned responsibilities","Permitted records"], canDo: ["Assigned duties"], cannot: ["Other businesses","Admin controls"]},
+"Other User": {canSee: ["Own profile","Public info","Marketplace"], canDo: ["View public"], cannot: ["Private records"]},
+"Other Approved User": {canSee: ["Own profile","Public info","Marketplace"], canDo: ["View public"], cannot: ["Private records"]}
+};

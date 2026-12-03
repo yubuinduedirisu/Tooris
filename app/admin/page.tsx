@@ -1,2 +1,1 @@
-import { PORTALS } from "@/lib/roles";
-export default function Page(){ return <main style={{padding:32,fontFamily:"sans-serif"}}><h1>{PORTALS.admin.title}</h1><p>{PORTALS.admin.desc}</p><p>Only Founder / Super Authority / System Admin / Platform Admin / Institution Admin can enter here.</p><a href="/">← Back to Home</a></main> }
+export default function Admin(){return(<main style={{padding:20,fontFamily:"sans-serif"}}><h1>TOORIS</h1><h2>Admin</h2><div style={{background:"#eee",padding:16,borderRadius:10}}><b>Users: 450 | Schools: 12 | Businesses: 30 | Orders: 120</b></div></main>)}
