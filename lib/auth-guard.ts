@@ -9,15 +9,15 @@ export function canUserSee(u: UserSession, what: string): boolean {
   return canAccess(u.role, what);
 }
 export function canEnterSchool(u: UserSession, schoolCode: string): boolean {
-  if(!canUserSee(u, "own-school") && !canUserSee(u, "assigned-schools") && u.role!=="super" && u.role!=="higher") return false;
-  if(u.role==="super") return true;
-  if(u.role==="higher") return true;
+  if(!canUserSee(u, "own-school") && !canUserSee(u, "assigned-schools") && u.role!=="super-authority" && u.role!=="higher-authority") return false;
+  if(u.role==="super-authority") return true;
+  if(u.role==="higher-authority") return true;
   return u.schoolCode === schoolCode;
 }
 export function noSelfPromote(currentRole: Role, newRole: Role): boolean {
   if(currentRole===newRole) return true;
-  if(currentRole==="super") return true;
-  if(currentRole==="higher" && newRole!=="super") return true;
-  if(currentRole==="admin" && ["student","teacher","parent","guardian","staff"].includes(newRole)) return true;
+  if(currentRole==="super-authority") return true;
+  if(currentRole==="higher-authority" && newRole!=="super-authority") return true;
+  if(currentRole==="institution-admin" && ["student","teacher","parent","guardian","staff"].includes(newRole)) return true;
   return false;
 }

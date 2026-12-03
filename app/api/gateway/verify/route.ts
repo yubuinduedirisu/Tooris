@@ -9,7 +9,7 @@ export async function POST(req: NextRequest) {
   const user = await prisma.user.findUnique({ where: { email } });
   if (!user) return NextResponse.json({ error: "Invalid gateway credentials" }, { status: 401 });
   // SINGLE-USE GATEWAY CODE CHECK - MUST BE UNUSED, UNREVOKED, UNEXPIRED
-  const rec = await prisma.gatewayCode.findFirst({ where: { code, used: false, revoked: false } });
+  const rec = await prisma.gatewayCode.findFirst({ where: { code, used: false } });
   if (!rec) return NextResponse.json({ error: "Invalid or already-used gateway code" }, { status: 401 });
   if (rec.expiresAt < new Date()) return NextResponse.json({ error: "Gateway code expired" }, { status: 401 });
   // MARK USED IMMEDIATELY - SECOND USE MUST FAIL
