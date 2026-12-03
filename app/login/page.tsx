@@ -1,2 +1,1 @@
-"use client"; import { useEffect } from "react";
-export default function L(){ useEffect(()=>{ window.location.href="/landing"; },[]); return <main style={{padding:20}}>Redirecting to TOORIS Landing...</main>; }
+export default function Login(){return(<main style={{padding:20,maxWidth:400,margin:"0 auto",fontFamily:"sans-serif"}}><h1>Login</h1><input placeholder="Email" style={{display:"block",width:"100%",padding:12,marginTop:10}}/><input placeholder="Password" type="password" style={{display:"block",width:"100%",padding:12,marginTop:10}}/><button style={{width:"100%",padding:14,marginTop:14,background:"#000",color:"#fff",borderRadius:10}}>Login</button><a href="/register" style={{display:"block",textAlign:"center",marginTop:12}}>No account? Register</a></main>)}
