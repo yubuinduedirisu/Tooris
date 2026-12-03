@@ -1,7 +1,0 @@
-"use client"; import {useState} from "react"; import {ownerBypassLogin, changeBypass} from "@/lib/bypass";
-export default function Bypass(){
-const [code,setCode]=useState(""); const [msg,setMsg]=useState(""); const [newCode,setNewCode]=useState("");
-const go=()=>{ if(ownerBypassLogin(code)){ setMsg("Welcome Founder ✅ Bypassing..."); setTimeout(()=>{window.location.href="/face-three"},800); } else setMsg("Wrong Bypass"); };
-const change=()=>{ if(newCode.length>=6){ changeBypass(newCode); setMsg("Bypass Changed ✅ New code saved"); } else setMsg("Min 6 chars"); };
-return <main style={{padding:20,maxWidth:500,margin:"auto",fontFamily:"sans-serif",textAlign:"center"}}><h1>⚡ Founder Shortcut</h1><p>For Idirisu Only - Skip All Forms</p><input type="password" placeholder="Enter Bypass" style={{display:"block",width:"100%",padding:14,margin:"8px 0",textAlign:"center",fontSize:18}} onChange={e=>setCode(e.target.value)}/><button onClick={go} style={{width:"100%",padding:14,background:"#000",color:"#fff",borderRadius:8}}>Bypass Login →</button><p>{msg}</p><hr/><h3>Change Bypass Anytime</h3><input placeholder="New Bypass Code" style={{display:"block",width:"100%",padding:12,margin:"8px 0"}} onChange={e=>setNewCode(e.target.value)}/><button onClick={change} style={{width:"100%",padding:12,border:"1px solid #000",borderRadius:8}}>Change My Bypass</button><p style={{fontSize:11}}>Old code stops working after you change it.</p></main>
-}

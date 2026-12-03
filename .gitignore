@@ -24,3 +24,10 @@ audit_reports/
 *.zip
 *.tar.gz
 cookies.txt
+.env.local
+.env.local
+node_modules/
+build/
+dist/
+.env
+.env.local
