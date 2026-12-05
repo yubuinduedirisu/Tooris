@@ -201,7 +201,7 @@ model ExamSession {
 model Institution {
   id        String              @id @default(cuid())
   name      String              @unique
-  slug           String   @unique
+  slug String? @unique
   type      String              @default("SCHOOL")
   createdAt DateTime            @default(now())
   members   InstitutionMember[]
