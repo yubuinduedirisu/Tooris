@@ -358,3 +358,20 @@ model Session {
 
   @@map("sessions")
 }
+
+// Unit 6 — CARVAMS Persistence
+model Carvams {
+  id               String   @id
+  fullName         String
+  email            String
+  phone            String
+  institution      String
+  status           String   @default("SUBMITTED")
+  admissionCode    String?
+  registrationNumber String?
+  resumptionDate   String?
+  assignedDuty     String?
+  correctionNote   String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
