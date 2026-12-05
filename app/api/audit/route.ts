@@ -1,1 +1,11 @@
-import { NextRequest, NextResponse } from "next/server"; import { PrismaClient } from "@prisma/client"; import jwt from "jsonwebtoken"; const prisma = new PrismaClient(); export async function GET(req: NextRequest) { const t = req.cookies.get("token")?.value; if (!t) return NextResponse.json({ error: "Unauthorized" }, { status: 401 }); const d: any = jwt.verify(t, process.env.JWT_SECRET!); if (!["SUPER_ADMIN","ADMIN"].includes(d.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 }); let logs: any[] = []; try { const p: any = prisma as any; if (p.auditLog) logs = await p.auditLog.findMany({ take: 100, orderBy: { createdAt: "desc" } }); } catch {} return NextResponse.json({ success: true, logs }); } export async function POST(req: NextRequest) { const { action, details } = await req.json().catch(()=>({})); if (!action) return NextResponse.json({ error: "Action required" }, { status: 400 }); try { const p: any = prisma as any; if (p.auditLog) { const created = await p.auditLog.create({ data: { action, details: details || "", userId: "system" } }); return NextResponse.json({ success: true, log: created }); } } catch {} return NextResponse.json({ success: true, saved: { action, details } }); }
+import { NextResponse } from "next/server";
+const serverAudit: any[] = [];
+export async function GET() {
+  return NextResponse.json({ success: true, type: "tooris-audit-server", count: serverAudit.length, data: serverAudit });
+}
+export async function POST(req: Request) {
+  const body = await req.json().catch(() => ({}));
+  const item = { id: Date.now().toString(), createdAt: new Date().toISOString(), action: body.action || "log", actor: body.actor || "system", detail: body.detail || "" };
+  serverAudit.push(item);
+  return NextResponse.json({ success: true, data: item });
+}
