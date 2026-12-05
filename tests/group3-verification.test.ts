@@ -1,3 +1,4 @@
+import { describe, it, expect } from "vitest";
 import fs from "fs";
 describe("GROUP 3 - 100%", () => {
   it("agents route exists", () => { expect(fs.existsSync("app/api/agents/route.ts")).toBe(true); });
