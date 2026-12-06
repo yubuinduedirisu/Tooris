@@ -1,1 +1,13 @@
-import { NextRequest, NextResponse } from "next/server"; import { PrismaClient } from "@prisma/client"; const prisma = new PrismaClient(); export async function GET(req: NextRequest) { let list: any[] = []; try { const m: any = (prisma as any).fee; if (m) list = await m.findMany({ take: 100 }); } catch {} return NextResponse.json({ success: true, fees: list }); } export async function POST(req: NextRequest) { const { studentId, amount, status } = await req.json().catch(()=>({})); if (!studentId || amount === undefined) return NextResponse.json({ error: "studentId and amount required" }, { status: 400 }); try { const m: any = (prisma as any).fee; if (m) { const created = await m.create({ data: { studentId, amount: Number(amount), status: status || "PENDING" } }); return NextResponse.json({ success: true, created }); } } catch {} return NextResponse.json({ success: true, saved: { studentId, amount }, note: "Fallback" }); }
+import { NextRequest, NextResponse } from "next/server";
+import { PrismaClient } from "@prisma/client";
+const prisma = new PrismaClient();
+export async function GET() {
+  const fees = await prisma.fee.findMany({ orderBy: { createdAt: "desc" }, take: 50 });
+  return NextResponse.json({ success: true, fees });
+}
+export async function POST(req: NextRequest) {
+  const { studentId, amount, note } = await req.json();
+  if (!studentId || !amount) return NextResponse.json({ error: "studentId + amount required" }, { status: 400 });
+  const fee = await prisma.fee.create({ data: { studentId, amount: Number(amount), note: note || "", status: "PENDING" } });
+  return NextResponse.json({ success: true, fee });
+}

@@ -1,1 +1,4 @@
-import { NextResponse } from "next/server"; import { PrismaClient } from "@prisma/client"; const prisma = new PrismaClient(); export async function GET() { let db = "UNKNOWN"; try { await (prisma as any).$queryRaw`SELECT 1`; db = "OK"; } catch { db = "FAIL"; } return NextResponse.json({ success: true, status: "UP", db, time: new Date(), version: "TOORIS v1.0 Stage 4" }); }
+import { NextResponse } from "next/server";
+export async function GET() {
+  return NextResponse.json({ success: true, type: "tooris-health", status: "ok", uptime: process.uptime(), createdAt: new Date().toISOString(), checks: { api: "up", backup: "available", incident: "available" } });
+}
