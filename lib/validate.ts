@@ -17,6 +17,10 @@ export function validateGovernance(body: any) {
 export function requireFields(body: any, fields: string[]) {
   for (const f of fields) {
     if (!body?.[f]) return f + " is required";
+export function requireFields(body: any, fields: string[]): string | null {
+  if (!body || typeof body !== "object") return "body required";
+  for (const f of fields) {
+    if (body[f] === undefined || body[f] === null || body[f] === "") return `${f} required`;
   }
   return null;
 }
