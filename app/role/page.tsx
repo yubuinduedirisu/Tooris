@@ -8,7 +8,7 @@ export default function Role(){
    <h1>Select Your Role</h1>
    <p>Role decides what you can see. Admin is verified separately.</p>
    <div style={{display:"grid",gap:12,marginTop:20}}>
-    {roles.map((r)=>(
+    {roles.map((r: any) =>(
      <button key={r} onClick={()=>setRole(r)} style={{padding:14,borderRadius:10,border:"1px solid #ddd",background:role===r?"#000":"#fff",color:role===r?"#fff":"#000",fontSize:16}}>{r}</button>
     ))}
    </div>

@@ -1,7 +1,7 @@
 const hits = new Map<string, number[]>();
 export function checkRateLimit(ip: string, max = 5): boolean {
   const now = Date.now();
-  const arr = (hits.get(ip) || []).filter(t => now - t < 60000);
+  const arr = (hits.get(ip) || []).filter((t: any) => now - t < 60000);
   if (arr.length >= max) return false;
   arr.push(now); hits.set(ip, arr); return true;
 }

@@ -24,5 +24,5 @@ const RECS = [
 ];
 
 export async function GET() {
-  return NextResponse.json({ ok: true, total: 20, complete: RECS.filter(r => r.status === "COMPLETE").length, recommendations: RECS });
+  return NextResponse.json({ ok: true, total: 20, complete: RECS.filter((r: any) => r.status === "COMPLETE").length, recommendations: RECS });
 }
