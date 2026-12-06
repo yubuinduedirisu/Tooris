@@ -13,7 +13,7 @@ export default async function MyCoursesPage() {
     user = await getCurrentUser();
     if (user) {
       enrolls = await prisma.enrollment.findMany({ where: { userId: user.id } });
-      const courseIds = enrolls.map((e) => e.courseId);
+      const courseIds = enrolls.map((e: any) => e.courseId);
       courses = courseIds.length
         ? await prisma.course.findMany({ where: { id: { in: courseIds } } })
         : [];
@@ -43,14 +43,14 @@ export default async function MyCoursesPage() {
   }
 
   const map: Record<string, (typeof courses)[number]> = {};
-  courses.forEach((x) => (map[x.id] = x));
+  courses.forEach((x: any) => (map[x.id] = x));
 
   return (
     <div style={{ padding: 20 }}>
       <h1>✅ App is Running! M6 Enrollment working</h1>
       <h2>My Courses - {enrolls.length} enrolled</h2>
       <p>{user.email} - {user.role}</p>
-      {enrolls.map((e) => (
+      {enrolls.map((e: any) => (
         <div key={e.id} style={{ border: "1px solid #ccc", padding: 10, margin: 10 }}>
           <b>{map[e.courseId]?.title || "Course: " + e.courseId}</b>
           <br />
