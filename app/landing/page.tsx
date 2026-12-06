@@ -9,7 +9,7 @@ export default function Landing(){
    <p>Secure, multilingual, AI-powered educational ecosystem.</p>
    <p style={{color:"green"}}>Identity + Gateway Verified</p>
    <div style={{display:"grid",gap:12,marginTop:20}}>
-    {options.map((o)=>(
+    {options.map((o: any) =>(
      <button key={o} onClick={()=>setChoice(o)} style={{padding:14,borderRadius:10,border:"1px solid #ddd",background:choice===o?"#000":"#fff",color:choice===o?"#fff":"#000",fontSize:16}}>{o}</button>
     ))}
    </div>

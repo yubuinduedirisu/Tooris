@@ -32,7 +32,7 @@ export default function ManageRoles(){
     <h1>Manage Roles</h1><p>Verified members only. You: {login} ({role})</p>
     <h3>Select Member</h3>
     {members.length===0 && <p>No members yet. Approve someone in /admin first.</p>}
-    {members.map((m,i)=>(<div key={i} onClick={()=>setTarget(m.login)} style={{padding:12,background:target===m.login?"#dbeafe":"#f8fafc",borderRadius:8,marginTop:8,cursor:"pointer"}}><b>{m.login}</b> - {m.role} - {m.institution} {m.login===login && "(YOU - cannot change)"}</div>))}
+    {members.map((m: any, i: any) =>(<div key={i} onClick={()=>setTarget(m.login)} style={{padding:12,background:target===m.login?"#dbeafe":"#f8fafc",borderRadius:8,marginTop:8,cursor:"pointer"}}><b>{m.login}</b> - {m.role} - {m.institution} {m.login===login && "(YOU - cannot change)"}</div>))}
     <select value={newRole} onChange={e=>setNewRole(e.target.value)} style={{width:"100%",padding:12,marginTop:16}}>
       <option>Student / Learner</option><option>Teacher</option><option>Parent / Guardian</option><option>Guarantor</option><option>Institutional Staff</option><option>Academic Staff</option><option>Non-Academic Staff</option><option>Department Head</option><option>Institution Admin</option><option>Higher-Authority</option><option>Super-Authority</option><option>Business Owner</option><option>Business Admin</option><option>Business Employee</option>
     </select>
