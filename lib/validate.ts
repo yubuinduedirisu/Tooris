@@ -13,3 +13,11 @@ export function validateGovernance(body: any) {
   if (!isSafeString(body?.approver, 200)) return { ok: false, message: "approver required - human oversight" };
   return { ok: true };
 }
+
+export function requireFields(body: any, fields: string[]): string | null {
+  if (!body || typeof body !== "object") return "body required";
+  for (const f of fields) {
+    if (body[f] === undefined || body[f] === null || body[f] === "") return `${f} required`;
+  }
+  return null;
+}
