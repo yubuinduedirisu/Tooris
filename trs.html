@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRS Face 2 - GO WAY</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#FFF8E7}
+header{background:linear-gradient(135deg,#0B3D2E,#1A7A5A,#D4AF37);color:#fff;padding:15px;text-align:center;border-radius:0 0 22px 22px}
+.logo{width:60px;height:60px;background:#D4AF37;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#0B3D2E;margin:0 auto;border:3px solid #fff;animation:float 10s infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+h1{margin:5px 0 0;letter-spacing:3px}.sub{font-size:11px;opacity:.9}
+.net{margin:10px 12px 0;background:#111;color:#fff;padding:8px 12px;border-radius:12px;font-size:11px;display:flex;justify-content:space-between}
+.net b{color:#00FF88}.timer{margin:8px 12px 0;background:#fff;border:1px solid #F0D9A0;padding:9px 12px;border-radius:12px;font-size:12px;display:flex;justify-content:space-between;font-weight:700;color:#0B3D2E}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 12px}.cat{padding:11px 5px;border-radius:14px;text-align:center;font-size:11px;font-weight:800;cursor:pointer}.c1{background:linear-gradient(135deg,#FFD9C0,#FFB8A0)}.c2{background:linear-gradient(135deg,#FFC0CB,#FF9AB0)}.c3{background:linear-gradient(135deg,#A8E6CF,#1A7A5A);color:#fff}.c4{background:linear-gradient(135deg,#FFE29A,#F2C94C)}.c5{background:linear-gradient(135deg,#C3AED6,#FF9AB0)}.c6{background:linear-gradient(135deg,#A0E7E5,#1A7A5A);color:#fff}.c7{background:linear-gradient(135deg,#D5C4FF,#FFD6E0)}.c8{background:linear-gradient(135deg,#FFD194,#FF8C69)}
+.news{margin:0 12px 10px;background:linear-gradient(90deg,#FFF3E0,#E0C3FF);padding:9px 11px;border-radius:13px;font-size:12px;overflow:hidden;white-space:nowrap}.news span{display:inline-block;animation:news 10s linear infinite}@keyframes news{0%{transform:translateX(10%)}100%{transform:translateX(-80%)}}
+h3{margin:10px 12px 8px;color:#0B3D2E;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:0 12px 10px}.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #F0D9A0;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.08)}.card img{width:100%;height:72px;object-fit:cover;display:block}.card div{padding:7px 8px;font-size:11px;text-align:center}.card b{display:block;color:#0B3D2E;font-size:12px}
+.banner{margin:0 12px 10px;padding:12px;border-radius:16px;color:#fff;display:flex;justify-content:space-between;align-items:center}.b1{background:linear-gradient(135deg,#FF6B6B,#FFD93D)}.b2{background:linear-gradient(135deg,#6A5ACD,#FF9AB0)}.b3{background:linear-gradient(135deg,#11998E,#38EF7D)}
+.btn{width:100%;padding:13px;border:none;border-radius:13px;font-weight:900;font-size:14px;cursor:pointer;background:linear-gradient(135deg,#D4AF37,#0B3D2E);color:#fff;margin:5px 0}.btn2{background:#fff;color:#0B3D2E;border:2px solid #0B3D2E}
+.hidden{display:none}.popup{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;z-index:999;padding:20px}.pop{background:#fff;width:100%;max-width:360px;border-radius:18px;padding:18px;text-align:center;border:3px solid #D4AF37}.code{font-size:24px;font-weight:900;color:#0B3D2E;background:#FFF8E7;padding:10px;border-radius:12px;border:2px dashed #D4AF37}
+.admin{margin:12px;background:#111;color:#fff;padding:12px;border-radius:14px;font-size:12px}.admin input{width:100%;padding:10px;margin:5px 0;border-radius:10px;border:none}
+.web{margin:0 12px 10px;text-align:center;font-size:11px;color:#888;background:#fff;padding:9px;border-radius:12px;border:1px solid #F0D9A0}
+.goway{margin:10px 12px;background:linear-gradient(135deg,#D4AF37,#0B3D2E);color:#fff;padding:13px;border-radius:16px;text-align:center;font-weight:900;font-size:15px;cursor:pointer;letter-spacing:1px}
+</style></head><body>
+<header><div class="logo">TRS</div><h1>TRS</h1><div class="sub">Face 2 • GO WAY • No Login • Banners • Pictures • Animals</div></header>
+<div class="net"><span>🌐 NET: <b id="netStatus">● CONNECTED - ALL RESOURCES</b></span><span>🔄 <b id="lastUpdate">Just Now</b></span></div>
+<div class="timer"><span>⏱ Face: <b id="t15">15:00</b></span><span>Code: <b id="t10">10:00</b></span><span>Info: <b id="infoCount">50+ Daily</b></span></div>
+<div class="goway" onclick="openGoWay()">🚀 GO WAY → GET CODE + SN → ENTER</div>
+<div class="cats">
+<div class="cat c1" onclick="openGoWay()">✨<br>Interested</div><div class="cat c2" onclick="openGoWay()">❤️<br>Funny Love</div><div class="cat c3" onclick="openGoWay()">🌿<br>Natural</div><div class="cat c4" onclick="openGoWay()">📰<br>News</div>
+<div class="cat c5" onclick="openGoWay()">🎯<br>Items</div><div class="cat c6" onclick="openGoWay()">🐾<br>Animals</div><div class="cat c7" onclick="openGoWay()">📸<br>Pictures</div><div class="cat c8" onclick="openGoWay()">☀️<br>Good Vibes</div>
+</div>
+<div class="news"><b>🌐 LIVE NEWS • </b><span id="newsTxt">Loading live news from Net... • • •</span></div>
+<h3>🐾 Live From Net - Animals & Nature <button onclick="refreshNet()" style="background:#0B3D2E;color:#fff;border:none;padding:4px 10px;border-radius:20px;font-size:11px">↻ Refresh Net</button></h3>
+<div class="grid" id="grid1"></div>
+<div class="banner b1"><div><b>Funny Love Zone</b><br><span style="font-size:11px">Good Vibes Only • From Net</span></div><button style="background:#fff;border:none;padding:6px 11px;border-radius:20px;font-weight:800" onclick="openGoWay()">Go →</button></div>
+<div class="banner b2"><div><b>Natural Vibes Today</b><br><span style="font-size:11px">Calm • Real • Beautiful</span></div><button style="background:#fff;border:none;padding:6px 11px;border-radius:20px;font-weight:800" onclick="openGoWay()">Go →</button></div>
+<div class="banner b3"><div><b id="liveFlyer">Welcome to TRS</b><br><span style="font-size:11px" id="liveFlyerSub">Learn • Grow • Shine • Live</span></div><button style="background:#fff;border:none;padding:6px 11px;border-radius:20px;font-weight:800" onclick="openGoWay()">Go →</button></div>
+<h3>🌸 More Live Pictures - From Net</h3>
+<div class="grid" id="grid2"></div>
+<div class="web">🌐 Website Info • TRS • GO WAY • Net: All Resources • No Tourist Info • Old Anytime • New Face 1 Only</div>
+<div style="margin:0 12px"><button class="btn" onclick="refreshNet()">🌐 UPDATE FROM NET NOW ↻</button><button class="btn" onclick="openGoWay()">🚀 OPEN GO WAY → GET CODE</button></div>
+<div class="admin"><b>👑 001 CONTROL - Full Control Over GO WAY + Net + Engine</b><br><span style="opacity:.8">001 Can Override GO WAY, Change / Replace / Remove</span><br><br>
+<input id="a1" placeholder="001: Override Flyer Title"><input id="a2" placeholder="001: Override News"><label style="font-size:11px"><input type="checkbox" id="netOff" style="width:auto"> 001: Turn OFF Net - Use Old Only</label>
+<button class="btn" style="background:#D4AF37;color:#0B3D2E" onclick="adminChange()">001 APPLY ✓</button>
+<button class="btn btn2" style="border-color:#D4AF37;color:#fff;background:transparent" onclick="adminRemove()">001 REMOVE LAST ✕</button>
+<button class="btn" style="background:#fff;color:#0B3D2E" onclick="adminRestore()">001 RESTORE + NET ON ↺</button></div>
+<div id="goWayPop" class="popup hidden"><div class="pop"><h2 style="color:#0B3D2E;margin:0">🚀 GO WAY 🚀</h2><p>SN Directive: <b id="snTxt">SN-001</b></p><p id="directTxt">Go To Flyer 1</p><div class="code" id="goWayCode">TRS-0000</div><p style="font-size:11px;color:#666">Code 10 Min After Click • Face 15 Min • Login Saved Face 1 • Net Live<br>GO WAY tells you which to hit</p><button class="btn" onclick="enterGoWay()">GO → ENTER</button><button class="btn btn2" onclick="closeGoWay()">CLOSE</button></div></div>
+<div id="dash" class="hidden"><header><div class="logo" style="width:55px;height:55px;font-size:18px">TRS</div><h1>Dashboard</h1></header><div style="padding:16px;text-align:center"><b>Welcome - Via GO WAY</b></div></div>
+<script>
+let netItems=[];
+let fallback=[["Cute Cat","Cozy Moment","https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400"],["Dog","Playtime","https://images.unsplash.com/photo-1552053831-71594a27632d?w=400"],["Lion Cub","Wild & Gentle","https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=400"],["Butterfly","Nature Bloom","https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=400"],["Birds","Morning Chirp","https://images.unsplash.com/photo-1444464666168-49d633b86797?w=400"],["Flowers","Spring Field","https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=400"],["Sunset","Golden Hour","https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400"],["Nature","Lakeside","https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=400"],["Horse","Free & Brave","https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=400"]];
+async function refreshNet(){
+  document.getElementById('netStatus').innerText='● UPDATING FROM NET...';
+  document.getElementById('lastUpdate').innerText=new Date().toLocaleTimeString();
+  let items=[...fallback];
+  try{
+    let n=await fetch('https://hacker-news.firebaseio.com/v0/topstories.json').then(r=>r.json());
+    let newsTxt='';
+    for(let i=0;i<5;i++){let s=await fetch('https://hacker-news.firebaseio.com/v0/item/'+n[i]+'.json').then(r=>r.json());if(s&&s.title)newsTxt+=s.title+' • ';}
+    document.getElementById('newsTxt').innerText=newsTxt+' 50+ Daily • From Net + Old + New • • •';
+    document.getElementById('liveFlyer').innerText='Live: '+(newsTxt.split('•')[0].slice(0,28));
+    document.getElementById('liveFlyerSub').innerText='Updated From Net • Just Now';
+  }catch(e){document.getElementById('newsTxt').innerText='TRS Live • Sunset • Lion Cub • Butterfly • 50 Daily • From Old + New + Net • • •';}
+  try{
+    let d=await fetch('https://dog.ceo/api/breeds/image/random/3').then(r=>r.json());
+    if(d.message){d.message.forEach((u,i)=>{items.push(["Live Dog "+(i+1),"From Net • Dog API",u])})}
+    let c=await fetch('https://api.thecatapi.com/v1/images/search?limit=3').then(r=>r.json());
+    c.forEach((o,i)=>{items.push(["Live Cat "+(i+1),"From Net • Cat API",o.url])});
+  }catch(e){}
+  while(items.length<50){let f=fallback[items.length%fallback.length];items.push([f[0]+" • "+(items.length+1),f[1]+" • Old Pool",f[2]])}
+  netItems=items;document.getElementById('infoCount').innerText=items.length+'+ Daily';
+  document.getElementById('netStatus').innerText='● CONNECTED - ALL RESOURCES';
+  render();
+}
+let idx=0;function render(){let g1=document.getElementById('grid1'),g2=document.getElementById('grid2');if(!netItems.length)netItems=[...fallback];g1.innerHTML='';g2.innerHTML='';for(let i=0;i<6;i++){let a=netItems[(idx+i)%netItems.length];g1.innerHTML+='<div class="card" onclick="openGoWay()"><img src="'+a[2]+'" loading="lazy"><div><b>'+a[0]+'</b>'+a[1]+'</div></div>'}for(let i=3;i<9;i++){let a=netItems[(idx+i)%netItems.length];g2.innerHTML+='<div class="card" onclick="openGoWay()"><img src="'+a[2]+'" loading="lazy"><div><b>'+a[0]+'</b>'+a[1]+'</div></div>'}}
+setInterval(()=>{if(!document.getElementById('netOff').checked){idx=(idx+2)%netItems.length;render()}},600000);
+setInterval(()=>{if(!document.getElementById('netOff').checked)refreshNet()},600000);
+refreshNet();
+let t15=15*60,t10=10*60;setInterval(()=>{if(t15>0){t15--;let m=Math.floor(t15/60),s=t15%60;document.getElementById('t15').innerText=m+':'+(s<10?'0':'')+s}else{alert('15 Min Expired - Redirect. Login saved Face 1.');t15=15*60}if(t10>0){t10--;let m=Math.floor(t10/60),s=t10%60;document.getElementById('t10').innerText=m+':'+(s<10?'0':'')+s}},1000);
+let targets=["FLYER 1 - Cute Cat","FLYER 2 - Dog","FLYER 3 - Lion Cub","LIVE NEWS Ticker","BANNER - Funny Love","BANNER - Natural","LIVE DOG From Net"];
+function openGoWay(){t10=10*60;let code='TRS-'+Math.floor(1000+Math.random()*9000);document.getElementById('goWayCode').innerText=code;let sn='SN-'+String(Math.floor(1+Math.random()*50)).padStart(3,'0');document.getElementById('snTxt').innerText=sn;let tgt=targets[Math.floor(Math.random()*targets.length)];document.getElementById('directTxt').innerHTML='GO TO <b>'+tgt+'</b><br><small>SN: '+sn+' • Code: '+code+' • GO WAY</small>';document.getElementById('goWayPop').classList.remove('hidden')}
+function closeGoWay(){document.getElementById('goWayPop').classList.add('hidden')}
+function enterGoWay(){closeGoWay();document.getElementById('dash').classList.remove('hidden');window.scrollTo(0,0)}
+function adminChange(){let a1=document.getElementById('a1').value,a2=document.getElementById('a2').value;if(a1)document.getElementById('liveFlyer').innerText=a1;if(a2)document.getElementById('newsTxt').innerText=a2;alert('001 Overrode GO WAY + Net ✓')}
+function adminRemove(){netItems.pop();render();alert('001 Removed ✕')}
+function adminRestore(){document.getElementById('netOff').checked=false;refreshNet();alert('001 Restored + Net ON ↺')}
+</script></body></html>
