@@ -1,1 +1,12 @@
-import { NextRequest, NextResponse } from "next/server"; import jwt from "jsonwebtoken"; const PROTECTED = ["/dashboard","/admin","/institution","/teacher","/student","/parent"]; const ADMIN_ONLY = ["/admin"]; export function middleware(req: NextRequest) { const path = req.nextUrl.pathname; const isProtected = PROTECTED.some(p => path.startsWith(p)); if (!isProtected) return NextResponse.next(); const token = req.cookies.get("token")?.value; const gateway = req.cookies.get("gateway")?.value; if (!token) return NextResponse.redirect(new URL("/login", req.url)); try { const d: any = jwt.verify(token, process.env.JWT_SECRET!); if (Date.now() > d.exp * 1000) { const r = NextResponse.redirect(new URL("/login", req.url)); r.cookies.delete("token"); return r; } if (ADMIN_ONLY.some(p => path.startsWith(p)) && d.role !== "SUPER_ADMIN" && d.role !== "ADMIN") return NextResponse.redirect(new URL("/dashboard", req.url)); if (!gateway && path !== "/gateway") return NextResponse.redirect(new URL("/gateway", req.url)); return NextResponse.next(); } catch { const r = NextResponse.redirect(new URL("/login", req.url)); r.cookies.delete("token"); return r; } } export const config = { matcher: ["/dashboard/:path*","/admin/:path*","/institution/:path*","/teacher/:path*","/student/:path*","/parent/:path*"] };
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+export function middleware(req: NextRequest){
+  const protectedPaths = ['/home','/institution','/dashboard','/security','/profile'];
+  const isProtected = protectedPaths.some(p=>req.nextUrl.pathname.startsWith(p));
+  if(isProtected){
+    const session = req.cookies.get('tooris_session');
+    if(!session){ return NextResponse.redirect(new URL('/login?reason=auth_required', req.url)); }
+  }
+  return NextResponse.next();
+}
+export const config = { matcher: ['/home/:path*','/institution/:path*','/dashboard/:path*','/security/:path*','/profile/:path*'] };
