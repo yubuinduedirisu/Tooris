@@ -47,10 +47,13 @@ model User {
   resetTokenExpiresAt         DateTime?
   mfaSecret                   String?
   mfaEnabled                  Boolean   @default(false)
+  coursesCreated Course[]
 }
 
 model Course {
   id          String           @id @default(cuid())
+  teacherId String?
+  teacher   User?   @relation(fields: [teacherId], references: [id])
   title       String
   level       String           @default("ALL")
   isChildSafe Boolean          @default(true)
