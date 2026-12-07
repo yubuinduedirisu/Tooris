@@ -13,3 +13,13 @@ export function validateGovernance(body: any) {
   if (!isSafeString(body?.approver, 200)) return { ok: false, message: "approver required - human oversight" };
   return { ok: true };
 }
+
+
+export function requireFields(body: any, fields: string[]) {
+  for (const f of fields) {
+    if (body?.[f] === undefined || body?.[f] === null || body?.[f] === '') {
+      throw new Error(`Missing field: ${f}`);
+    }
+  }
+  return body;
+}
