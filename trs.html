@@ -1,5 +1,73 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<<<<<<< HEAD
+<title>TRS - SMs</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#FFF8E7}
+header{background:#0B3D2E;color:#fff;padding:20px;text-align:center;border-bottom:4px solid #D4AF37}
+.logo{width:90px;height:90px;background:#D4AF37;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#0B3D2E;margin:0 auto;border:3px solid #fff}
+h1{margin:10px 0 0;color:#D4AF37}small{color:#fff}
+.card{background:#fff;margin:15px;padding:18px;border-radius:18px;box-shadow:0 8px 25px rgba(0,0,0,.12);border:1px solid #F0D98C}
+label{font-weight:700;color:#0B3D2E;font-size:13px}input{width:100%;padding:13px;margin:6px 0 12px;border:2px solid #E8D9A0;border-radius:12px;outline:none}
+.btn{width:100%;padding:15px;border:none;border-radius:16px;font-weight:900;font-size:16px;cursor:pointer;background:linear-gradient(135deg,#D4AF37,#0B3D2E);color:#fff;margin:6px 0}
+.btn2{background:#fff;color:#0B3D2E;border:2px solid #0B3D2E}
+.hidden{display:none}.preview{width:100%;height:110px;border:2px dashed #D4AF37;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#FFF8E7;margin:6px 0 12px;text-align:center;color:#888}
+.preview img{width:100%;height:100%;object-fit:cover}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px 90px}.box{background:#fff;padding:15px;border-radius:16px;box-shadow:0 5px 15px rgba(0,0,0,.1);border-left:5px solid #D4AF37}.box b{color:#0B3D2E}.box span{font-size:12px;color:#666}.gold{background:linear-gradient(135deg,#D4AF37,#FFF2B0)}
+.help{position:fixed;right:15px;bottom:15px;width:60px;height:60px;border-radius:50%;background:#D4AF37;color:#fff;font-size:30px;border:3px solid #fff;cursor:pointer;z-index:99}
+.tophelp{position:absolute;right:15px;top:15px;width:32px;height:32px;border-radius:50%;background:#D4AF37;border:none;font-size:18px;cursor:pointer}
+</style></head><body>
+<div id="loginPage">
+<header style="position:relative"><button class="tophelp" onclick="help()">?</button><div class="logo">TRS</div><h1>TRS</h1><small>Title: SMs | Founder: Yubuindu Ediris Bolack Mamerika</small></header>
+<div class="card">
+<h2 style="color:#0B3D2E;margin:0">Login Only</h2><p style="color:#666;font-size:13px">Removed all info except login info</p>
+<label>Email</label><input id="email" type="email" placeholder="yubuinduedirisubolackmamerika@gmail.com">
+<label>Password</label><input id="pass" type="password" placeholder="••••••••">
+<label>Age</label><input id="age" type="number" placeholder="Enter age" oninput="checkAge()">
+<div id="guardian" class="hidden" style="background:#FFF8E7;padding:12px;border-radius:12px;border:2px solid #D4AF37">
+<b style="color:#0B3D2E">Guardian Details - Below 17</b><br><br>
+<label>Parent Name</label><input id="pname" placeholder="Parent Full Name">
+<label>Parent Phone</label><input id="pphone" placeholder="Parent Phone">
+</div>
+<label>Passport Photo - Preview Visible</label>
+<input type="file" accept="image/*" onchange="preview(this,'photoPrev')">
+<div class="preview" id="photoPrev">No Photo Yet - Upload To See Here</div>
+<label>Signature - Preview Visible</label>
+<input type="file" accept="image/*" onchange="preview(this,'signPrev')">
+<div class="preview" id="signPrev">No Signature Yet - Upload To See Here</div>
+<button class="btn" onclick="login()">LOGIN →</button>
+<button class="btn btn2" onclick="clearAll()">CLEAR</button>
+<button class="btn" onclick="login()">SUBMIT DETAILS ✓</button>
+</div></div>
+<div id="dash" class="hidden">
+<header><div class="logo" style="width:60px;height:60px;font-size:20px">TRS</div><h1>TRS Dashboard - SMs</h1><small>Founder: Yubuindu Ediris Bolack Mamerika | Reg: 001 | Admission: H A | Phone: 08160861381</small></header>
+<div class="card"><b>Your Account</b><br><span>Name: Yubuindu Ediris Bolack Mamerika<br>Email: yubuinduedirisubolackmamerika@gmail.com<br>Role: Founder | Title: SMs</span></div>
+<div class="grid">
+<div class="box"><b>👤 Profile</b><br><span>Founder Account</span></div>
+<div class="box"><b>🎓 Students</b><br><span>156 Active</span></div>
+<div class="box"><b>📝 Admissions</b><br><span>12 Pending</span></div>
+<div class="box"><b>🆔 Registration</b><br><span>89 Registered</span></div>
+<div class="box"><b>📚 Courses</b><br><span>24 Courses</span></div>
+<div class="box"><b>📖 Learning</b><br><span>Learning by Fadi</span></div>
+<div class="box"><b>✅ Attendance</b><br><span>94.5%</span></div>
+<div class="box"><b>📊 Results</b><br><span>Avg 84%</span></div>
+<div class="box"><b>💳 Payments</b><br><span>View Payments</span></div>
+<div class="box"><b>👨‍🏫 Teachers</b><br><span>18 Staff</span></div>
+<div class="box"><b>💬 Messages</b><br><span>5 Unread</span></div>
+<div class="box gold"><b>📱 SMS</b><br><span>New 3 - Send SMS</span></div>
+<div class="box"><b>⚙️ Settings</b><br><span>App Settings</span></div>
+<div class="box"><b>📄 Reports</b><br><span>View Reports</span></div>
+<div class="box"><b>🏆 Certificates</b><br><span>34 Issued</span></div>
+<div class="box"><b>❓ Help</b><br><span>How to use TRS</span></div>
+</div></div>
+<button class="help" onclick="help()">?</button>
+<script>
+function checkAge(){let a=document.getElementById('age').value;document.getElementById('guardian').classList.toggle('hidden',!(a && a<17))}
+function preview(el,id){let f=el.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{document.getElementById(id).innerHTML='<img src="'+e.target.result+'">'};r.readAsDataURL(f)}
+function login(){if(!document.getElementById('email').value||!document.getElementById('pass').value){alert('Enter Email + Password');return}let a=document.getElementById('age').value;if(a&&a<17&&(!document.getElementById('pname').value||!document.getElementById('pphone').value)){alert('Below 17 - Fill Guardian Details');return}document.getElementById('loginPage').classList.add('hidden');document.getElementById('dash').classList.remove('hidden');window.scrollTo(0,0)}
+function clearAll(){document.querySelectorAll('input').forEach(i=>i.value='');document.getElementById('guardian').classList.add('hidden');document.getElementById('photoPrev').innerHTML='No Photo Yet - Upload To See Here';document.getElementById('signPrev').innerHTML='No Signature Yet - Upload To See Here'}
+function help(){alert('TRS HELP\n\nTitle: SMs\nFounder: Yubuindu Ediris Bolack Mamerika\nPhone: 08160861381\n\nHow to use: Login > Dashboard > SMS / Students / Results')}
+=======
 <title>TRS Face 2 - GO WAY</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}body{margin:0;background:#FFF8E7}
@@ -83,4 +151,5 @@ function enterGoWay(){closeGoWay();document.getElementById('dash').classList.rem
 function adminChange(){let a1=document.getElementById('a1').value,a2=document.getElementById('a2').value;if(a1)document.getElementById('liveFlyer').innerText=a1;if(a2)document.getElementById('newsTxt').innerText=a2;alert('001 Overrode GO WAY + Net ✓')}
 function adminRemove(){netItems.pop();render();alert('001 Removed ✕')}
 function adminRestore(){document.getElementById('netOff').checked=false;refreshNet();alert('001 Restored + Net ON ↺')}
+>>>>>>> origin/main
 </script></body></html>
