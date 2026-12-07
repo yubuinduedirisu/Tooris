@@ -13,6 +13,6 @@ export default function CreateInst(){
     <input value={name} onChange={e=>setName(e.target.value)} placeholder="Institution Name" style={{width:"100%",padding:12,marginTop:12}} />
     <button onClick={()=>{ if(!name) return; const code="TOORIS-"+Math.floor(100000+Math.random()*900000); const n=[...list,{name,code,createdBy:localStorage.getItem("tooris_login")||"admin"}]; localStorage.setItem("tooris_institutions",JSON.stringify(n)); setList(n); alert("Created! Code: "+code+" - Share this code"); }} style={{width:"100%",padding:14,background:"#2563eb",color:"#fff",border:"none",borderRadius:12,marginTop:12}}>Create + Generate Code</button>
     <h2 style={{marginTop:24}}>Your Institutions</h2>
-    {list.map((x,i)=>(<div key={i} style={{padding:12,background:"#f8fafc",borderRadius:8,marginTop:8}}><b>{x.name}</b><br/>Code: <b>{x.code}</b><br/><small>Share this code - without it no one can request to join</small></div>))}
+    {list.map((x: any, i: any) =>(<div key={i} style={{padding:12,background:"#f8fafc",borderRadius:8,marginTop:8}}><b>{x.name}</b><br/>Code: <b>{x.code}</b><br/><small>Share this code - without it no one can request to join</small></div>))}
   </main>);
 }

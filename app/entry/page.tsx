@@ -20,7 +20,7 @@ export default function Entry(){
   <select value={form.idType} onChange={e=>setForm({...form,idType:e.target.value})} style={{display:"block",width:"100%",padding:10,margin:"6px 0 12px"}}>
    <option>Registration Number</option><option>Admission Number</option>
   </select>
-  {["idNumber","fullName","institution","contact","email"].map(f=>(
+  {["idNumber","fullName","institution","contact","email"].map((f: any) =>(
    <div key={f} style={{marginBottom:12}}>
     <label style={{textTransform:"capitalize",fontWeight:"bold"}}>{f}</label>
     <input value={(form as any)[f]} onChange={e=>setForm({...form,[f]:e.target.value})} placeholder={f} style={{display:"block",width:"100%",padding:10,borderRadius:8,border:"1px solid #ddd",marginTop:4}}/>

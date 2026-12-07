@@ -14,12 +14,10 @@ export function validateGovernance(body: any) {
   return { ok: true };
 }
 
-
-export function requireFields(body: any, fields: string[]) {
+export function requireFields(body: any, fields: string[]): string | null {
+  if (!body || typeof body !== "object") return "body required";
   for (const f of fields) {
-    if (body?.[f] === undefined || body?.[f] === null || body?.[f] === '') {
-      throw new Error(`Missing field: ${f}`);
-    }
+    if (body[f] === undefined || body[f] === null || body[f] === "") return `${f} required`;
   }
-  return body;
+  return null;
 }

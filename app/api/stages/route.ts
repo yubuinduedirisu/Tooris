@@ -20,5 +20,5 @@ const STAGES = [
 ];
 
 export async function GET() {
-  return NextResponse.json({ ok: true, total: 16, complete: STAGES.filter(s => s.status === "COMPLETE").length, stages: STAGES });
+  return NextResponse.json({ ok: true, total: 16, complete: STAGES.filter((s: any) => s.status === "COMPLETE").length, stages: STAGES });
 }
