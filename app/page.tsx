@@ -1,10 +1,10 @@
 "use client";import {useState} from 'react';import {useRouter} from 'next/navigation';
 export default function FaceOne(){
-const r=useRouter();const [f,setF]=useState({name:'',phone:'',gmail:'',admission:'',regcode:'',age:'',sex:'',country:'Nigeria',middle:'',nick:'',guardianPhone:'',marital:'Single',husbandPhone:''});
+const r=useRouter();const [f,setF]=useState<Record<string,string>>({name:'',phone:'',gmail:'',admission:'',regcode:'',age:'',sex:'',country:'Nigeria',middle:'',nick:'',guardianPhone:'',marital:'Single',husbandPhone:''});
 const [mode,setMode]=useState('new');const [email,setEmail]=useState('');const [pass,setPass]=useState('');const [photo,setPhoto]=useState('');
 const under17=parseInt(f.age||'0')<17&&f.age!=='';
-const update=(k,v)=>setF(p=>({...p,[k]:v}));
-const submitNew=(e)=>{e.preventDefault();
+const update=(k:string,v:string)=>setF(p=>({...p,[k]:v}));
+const submitNew=(e: React.FormEvent)=>{e.preventDefault();
  const missing=['name','phone','gmail','admission','regcode','age','sex','country'].filter(k=>!f[k]);
  if(missing.length>0){alert('Face One incomplete. Missing: '+missing.join(', ')+'. You cannot enter Face Two.');return;}
  if(under17&&!f.guardianPhone){alert('Below 17: Guardian phone + signature / written permission required.');return;}
@@ -12,7 +12,7 @@ const submitNew=(e)=>{e.preventDefault();
  localStorage.setItem('face1',JSON.stringify(f));localStorage.setItem('face1_pass',pass||'face1pass');
  r.push('/face-two');
 };
-const submitMissingCode=(e)=>{e.preventDefault();localStorage.setItem('face1_partial',JSON.stringify(f));r.push('/face-two?nocode=1');};
+const submitMissingCode=(e: React.MouseEvent)=>{e.preventDefault();localStorage.setItem('face1_partial',JSON.stringify(f));r.push('/face-two?nocode=1');};
 return(<main style={{padding:20,maxWidth:520,margin:'0 auto',fontFamily:'sans-serif'}}>
 <h2 style={{textAlign:'center'}}>FACE ONE - INITIAL ACCESS</h2>
 <p style={{textAlign:'center',fontSize:13,color:'#555'}}>New Users / Existing Users. No platform access yet.</p>
