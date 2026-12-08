@@ -1,0 +1,1 @@
+"use client";export default function News(){return <main style={{padding:20}}><h1>TOORIS News</h1><p>Official news and announcements.</p></main>}
