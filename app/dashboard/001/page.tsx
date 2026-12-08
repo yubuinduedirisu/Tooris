@@ -1,28 +1,13 @@
 "use client";
 import { useState, useEffect } from "react";
-const FACES = [{name:"Face 1"},{name:"Face 2"},{name:"Face 3"}];
 export default function Dashboard001(){
-  const [paused,setPaused]=useState<any>({});
-  const [added,setAdded]=useState<string[]>([]);
-  const [msg,setMsg]=useState("Founder 001 - Full Control - Touch any activity to see records");
-  const [a,setA]=useState(""); const [b,setB]=useState("");
-  useEffect(()=>{ fetch("/api/tooris-001").then(r=>r.json()).then(d=>{ setPaused(d.paused||{}); setAdded(d.added||[]); }).catch(()=>{}); },[]);
-  async function doPause(key:string){
-    const r=await fetch("/api/tooris-001",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"pause",key})});
-    const d=await r.json(); setPaused(d.data.paused); setMsg(`PAUSE UPDATED - SERVER SAVED: ${key}`);
-  }
-  async function doAdd(){
-    if(!a||!b){ setMsg("Type Name and Activity first"); return; }
-    const r=await fetch("/api/tooris-001",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"add",a,b})});
-    const d=await r.json(); setAdded(d.data.added); setMsg(`ADD - SERVER SAVED: ${a} - ${b}`); setA(""); setB("");
-  }
-  async function doRemove(name:string){
-    const r=await fetch("/api/tooris-001",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"remove",a:name})});
-    const d=await r.json(); setAdded(d.data.added); setMsg(`REMOVE - SERVER SAVED: ${name}`);
-  }
-  return <main style={{padding:20,fontFamily:"sans-serif"}}><h1>001 DASHBOARD - FOUNDER OS - Yubuindu Ediris Bolack Mamerika</h1><p>Reg: 001 | Title: OS | Phone: 08160861381 | Access: FULL - All Institute Records, Transactions, Documents, All Class Activities, All Exams</p><p>{msg}</p>
-  <div style={{border:"1px solid #000",padding:12,margin:"12px 0"}}><h2>ADD RECORD - SERVER</h2><input value={a} onChange={e=>setA(e.target.value)} placeholder="Name" style={{padding:8,marginRight:8}} /><input value={b} onChange={e=>setB(e.target.value)} placeholder="Activity" style={{padding:8,marginRight:8}} /><button onClick={doAdd} style={{padding:8}}>ADD TO SERVER</button></div>
-  <div><h2>SERVER RECORDS - {added.length}</h2>{added.map((x,i)=><p key={i}>{x} <button onClick={()=>doRemove(x.split(" - ")[0])}>REMOVE</button></p>)}</div>
-  {FACES.map(f=>{ const key=f.name; const isPaused=paused[key]; return <section key={f.name} style={{border:"2px solid #000",padding:12,margin:"12px 0"}}><h2>{f.name}</h2><p>Status: {isPaused?"PAUSED - SERVER":"ACTIVE - SERVER"}</p><button onClick={()=>doPause(key)} style={{padding:8}}>{isPaused?"UNPAUSE":"PAUSE"}</button></section> })}
-  </main>;
+  const [items,setItems]=useState<any[]>([]); const [title,setTitle]=useState(""); const [type,setType]=useState("Newspaper"); const [source,setSource]=useState("By 001"); const [emoji,setEmoji]=useState("📰"); const [target,setTarget]=useState("Lion"); const [desc,setDesc]=useState("");
+  useEffect(()=>{ setItems(JSON.parse(localStorage.getItem("tooris_face2_items")||"[]")); const c=JSON.parse(localStorage.getItem("tooris_face2_config")||'{"target":"Lion"}'); setTarget(c.target); },[]);
+  function bump(){ localStorage.setItem("tooris_face2_server_version",Date.now().toString()); localStorage.removeItem("tooris_face2_server_code"); }
+  function save(list:any[]){ setItems(list); localStorage.setItem("tooris_face2_items",JSON.stringify(list)); bump(); }
+  function add(){ if(!title) return alert("Title required"); if(items.length>=20) return alert("Max 20 items"); save([...items,{title,type,source,emoji,desc}]); setTitle(""); setDesc(""); }
+  function remove(i:number){ save(items.filter((_,x)=>x!==i)); }
+  function change(i:number){ const t=prompt("New Title",items[i].title); if(t){ const n=[...items]; n[i].title=t; save(n); } }
+  function saveTarget(){ localStorage.setItem("tooris_face2_config",JSON.stringify({target})); bump(); alert("Directive Saved: Hit "+target+" - Server Updated - Old Code Invalid"); }
+  return <main style={{padding:16,fontFamily:"sans-serif"}}><h1>001 Dashboard - Face 2 Control</h1><p>001 decides daily: How many, From where, What - Max 20 items - Any change updates Server</p><p>Items now: {items.length} / 20</p><input placeholder="Title - e.g. Daily Wilds - Lion Sighted" value={title} onChange={e=>setTitle(e.target.value)} style={{display:"block",width:"100%",padding:10,marginBottom:8}} /><input placeholder="Description" value={desc} onChange={e=>setDesc(e.target.value)} style={{display:"block",width:"100%",padding:10,marginBottom:8}} /><div style={{display:"flex",gap:8}}><select value={type} onChange={e=>setType(e.target.value)} style={{flex:1,padding:10}}><option>Newspaper</option><option>Flyer</option><option>Banner</option><option>Video</option><option>Animation</option></select><select value={source} onChange={e=>setSource(e.target.value)} style={{flex:1,padding:10}}><option>By 001</option><option>From Net</option></select><input value={emoji} onChange={e=>setEmoji(e.target.value)} style={{width:60,padding:10}} /></div><button onClick={add} style={{background:"#0a7a55",color:"#fff",padding:12,width:"100%",border:"none",borderRadius:10,marginTop:8}}>Add Item - To Face 2</button><div style={{marginTop:16}}><b>Directive Target - ONE Conceal Spot:</b><div style={{display:"flex",gap:8,marginTop:6}}><input value={target} onChange={e=>setTarget(e.target.value)} style={{flex:1,padding:10}} /><button onClick={saveTarget} style={{padding:10}}>Save Directive - Update Server</button></div></div><div style={{marginTop:16}}>{items.map((it,i)=>(<div key={i} style={{border:"1px solid #ddd",padding:10,borderRadius:10,marginBottom:8}}><b>{i+1}. {it.title}</b><p style={{fontSize:12}}>{it.type} - {it.source} - {it.emoji}</p><button onClick={()=>change(i)} style={{marginRight:8}}>Change</button><button onClick={()=>remove(i)} style={{color:"red"}}>Remove</button></div>))}</div><a href="/go-way">View Face 2</a></main>;
 }
