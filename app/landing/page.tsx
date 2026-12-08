@@ -1,20 +1,8 @@
 "use client";
 import { useState } from "react";
 export default function Landing(){
- const [choice,setChoice]=useState("");
- const options=["Create / New","Continue","Institution Selection","Institutional Access","Market / Enterprise Portal"];
- return (
-  <div style={{padding:20,fontFamily:"sans-serif",maxWidth:700,margin:"0 auto",textAlign:"center"}}>
-   <h1>TOORIS</h1>
-   <p>Secure, multilingual, AI-powered educational ecosystem.</p>
-   <p style={{color:"green"}}>Identity + Gateway Verified</p>
-   <div style={{display:"grid",gap:12,marginTop:20}}>
-    {options.map((o: any) =>(
-     <button key={o} onClick={()=>setChoice(o)} style={{padding:14,borderRadius:10,border:"1px solid #ddd",background:choice===o?"#000":"#fff",color:choice===o?"#fff":"#000",fontSize:16}}>{o}</button>
-    ))}
-   </div>
-   {choice && <p style={{marginTop:16}}>Selected: <b>{choice}</b> - Access depends on verified role.</p>}
-   <p style={{marginTop:16,fontSize:12,color:"#888"}}>Session: Ordinary 1hr / Admin 30min - Enforced in Batch 3</p>
-  </div>
- );
+  const [email,setEmail]=useState(""); const [pass,setPass]=useState(""); const [center,setCenter]=useState(""); const [reg,setReg]=useState(""); const [msg,setMsg]=useState(""); const [code,setCode]=useState("");
+  function genCode(){ const c="SECT-"+Math.random().toString(36).slice(2,8).toUpperCase(); setCode(c); setMsg("Machine Generated Sect Admin Code - Waiting for 001 Approval - Head Design Program"); }
+  function login(){ const saved=localStorage.getItem("tooris_face1_"+email); if(!saved) return setMsg("No FACE 1 Account - Go to FACE 1 First"); const u=JSON.parse(saved); if(u.pass!==pass) return setMsg("Wrong Old Password"); if(!center||!reg) return setMsg("Center Code + Registration Number required for FACE 3"); localStorage.setItem("tooris_area_"+email+"_"+center, JSON.stringify({email,center,reg})); setMsg("FACE 3 LOGIN OK - Area: "+center+" - Welcome"); }
+  return <main style={{padding:20,fontFamily:"sans-serif"}}><h1>FACE 3 - LANDING PAGE</h1><p>All Features Added by 001 - From Here Everyone Signs Into Their Particular Area</p><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><span style={{border:"1px solid #000",padding:10}}>Economical : Markets</span><span style={{border:"1px solid #000",padding:10}}>Academical</span><span style={{border:"1px solid #000",padding:10}}>Library</span></div><h2 style={{marginTop:20}}>Landing Login</h2><p>Use ONE Account in BOTH Face 1 + Face 3 - Provide Old Email + Old Password + New Sect Code</p><input placeholder="Old Email" value={email} onChange={e=>setEmail(e.target.value)} style={{display:"block",width:"100%",padding:12,marginBottom:10}} /><input placeholder="Old Password" type="password" value={pass} onChange={e=>setPass(e.target.value)} style={{display:"block",width:"100%",padding:12,marginBottom:10}} /><input placeholder="Center Code - e.g. MARKET-001 / ACAD-001" value={center} onChange={e=>setCenter(e.target.value)} style={{display:"block",width:"100%",padding:12,marginBottom:10}} /><input placeholder="Registration Number in that Sect" value={reg} onChange={e=>setReg(e.target.value)} style={{display:"block",width:"100%",padding:12,marginBottom:10}} /><button onClick={login} style={{background:"#000",color:"#fff",padding:14,width:"100%"}}>Login to Area</button><button onClick={genCode} style={{padding:14,width:"100%",marginTop:10}}>Generate Sect Admin Code - Machine - Head Design - 001 Approval</button>{code&&<p><b>Generated Code: {code}</b> - Save it - Use as Center Code</p>}<p>{msg}</p><a href="/go-way">← Back to FACE 2 GO WAY</a></main>;
 }

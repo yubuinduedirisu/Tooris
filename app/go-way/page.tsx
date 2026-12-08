@@ -1,0 +1,2 @@
+"use client";
+export default function GoWay(){ return <main style={{padding:20,fontFamily:"sans-serif",textAlign:"center"}}><h1>FACE 2 - GO WAY</h1><p>Formerly Magic Page - Now GO WAY - The Road Inside</p><p>From FACE 1 General Account - Now choose your way</p><a href="/landing" style={{display:"block",background:"#000",color:"#fff",padding:16,margin:10}}>→ GO TO FACE 3 - LANDING PAGE</a><a href="/" style={{display:"block",padding:12}}>← Back to FACE 1 - Registration</a><a href="/dashboard/001" style={{display:"block",padding:12}}>001 - Founder Dashboard</a></main>; }
