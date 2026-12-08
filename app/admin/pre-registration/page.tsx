@@ -17,7 +17,7 @@ return <main style={{padding:16,maxWidth:600,margin:"0 auto",fontFamily:"system-
 <div style={{background:"#fff",borderRadius:18,padding:16,marginBottom:12}}><b>Add One User</b>
 <input style={I} placeholder="Full Name" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/>
 <input style={I} placeholder="Institution" value={f.institution} onChange={e=>setF({...f,institution:e.target.value})}/>
-<select style={I} value={f.idType} onChange={e=>setF({...f,idType:e.target.value})}><option>Admission Number</option><option>Registration Number</option><option>Student ID</option><option>Staff ID</option><option>National ID (NIN)</option><option>Passport Number</option><option>Voter Card</option></select>
+<select style={I} value={f.idType} onChange={e=>setF({...f,idType:e.target.value})}><option>Admission Number</option><option>Registration Number</option><option>Student ID</option><option>Staff ID</option><option>National ID (NIN)</option><option>Passport (Optional) Number</option><option>Voter Card</option></select>
 <input style={I} placeholder="ID Number" value={f.idNumber} onChange={e=>setF({...f,idNumber:e.target.value})}/>
 <select style={I} value={f.role} onChange={e=>setF({...f,role:e.target.value})}><option>Student</option><option>Teacher</option><option>Parent</option><option>Staff</option><option>Institution</option><option>Business</option></select>
 <button onClick={add} style={{width:"100%",padding:13,background:"#0f172a",color:"#fff",border:"none",borderRadius:12,fontWeight:800}}>Add User</button></div>
