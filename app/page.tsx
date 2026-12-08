@@ -1,41 +1,58 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
-export default function PageOne(){
-  const [mode,setMode]=useState("New"); const [f,setF]=useState<any>({name:"",email:"",pass:"",age:"",dob:"",sex:"",phone:"",country:"",town:"",address:"",admission:"",reg:""});
-  const [err,setErr]=useState<any>({}); const [help,setHelp]=useState(""); const [passport,setPassport (Optional)]=useState(""); const [sig,setSig]=useState(""); const [approval,setApproval]=useState(""); const [msg,setMsg]=useState(""); const [showPass,setShowPass]=useState(false); const [verified,setVerified]=useState(false);
-  const canvasRef=useRef<any>(null); const [drawing,setDrawing]=useState(false);
-  const helps:any={name:"Full name as in ID - Only for Name, not for Code",email:"Gmail - Code sent here - Only for Email",pass:"Strong password - Only for Password",age:"Your age",dob:"Date of Birth - Check if below 17",sex:"Male / Female - For Guardian / Husband rule",phone:"Phone number - Only for Number",country:"Country - e.g. United Kingdom / Nigeria",town:"Town - e.g. London / Port Harcourt",address:"Full address - Optional",admission:"Admission Number from Community - Sent before link - Only for Admission",reg:"Registration Code from Community - Sent before link - Only for Registration"};
-  useEffect(()=>{ const s=localStorage.getItem("page1_draft"); if(s) setF(JSON.parse(s)); const p=localStorage.getItem("page1_passport"); if(p) setPassport (Optional)(p); },[]);
-  function upd(k:string,v:string){ const nf={...f,[k]:v}; setF(nf); localStorage.setItem("page1_draft",JSON.stringify(nf)); setErr({...err,[k]:""}); const ap=JSON.parse(localStorage.getItem("tooris_001_approved_codes")||'["ADM-829341","TRS-REG-77XZ9","ADM-001","REG-001"]'); setVerified(ap.includes(nf.admission)&&ap.includes(nf.reg)); }
-  function file(e:any,kind:string){ const fl=e.target.files[0]; if(!fl) return; const r=new FileReader(); r.onload=()=>{ if(kind==="p"){setPassport (Optional)(r.result as string); localStorage.setItem("page1_passport",r.result as string);} if(kind==="a") setApproval(r.result as string); }; r.readAsDataURL(fl); }
-  function draw(e:any){ if(!drawing) return; const c=canvasRef.current; const ctx=c.getContext("2d"); const rect=c.getBoundingClientRect(); const x=(e.clientX||e.touches?.[0]?.clientX)-rect.left; const y=(e.clientY||e.touches?.[0]?.clientY)-rect.top; ctx.lineTo(x,y); ctx.stroke(); }
-  function saveSig(){ setSig(canvasRef.current.toDataURL()); }
-  function clearSig(){ const c=canvasRef.current; c.getContext("2d").clearRect(0,0,c.width,c.height); setSig(""); }
-  function str(){ if(!f.pass) return 0; let s=0; if(f.pass.length>5) s+=30; if(f.pass.length>8) s+=30; if(/[A-Z]/.test(f.pass)) s+=20; if(/[0-9]/.test(f.pass)) s+=20; return s; }
-  function cont(){
-    const e:any={}; if(!f.name) e.name="Required"; else if(/^ADM-|^TRS-REG-|^REG-/.test(f.name)) e.name="Incorrect - Name box cannot be Code";
-    if(!f.email||!f.email.includes("@")) e.email="Incorrect Email"; if(!f.pass) e.pass="Required"; if(!f.age&&!f.dob) e.age="Age or DOB Required"; if(!f.sex) e.sex="Required"; if(!f.phone) e.phone="Required"; if(!f.country) e.country="Required"; if(!f.town) e.town="Required"; if(!f.admission) e.admission="Required"; if(!f.reg) e.reg="Required"; if(!passport) e.passport="Passport (Optional) Required"; if(!sig) e.sig="Signature Required";
-    const ageNum=parseInt(f.age||"0"); if((ageNum<17||f.sex==="Female")&&!approval) e.approval="Guardian if Below 17 / Single Woman - Husband if Married - Approval Required";
-    setErr(e); if(Object.keys(e).length>0){ setMsg("Check RED boxes - Info saved, not lost"); return; }
-    const ap=JSON.parse(localStorage.getItem("tooris_001_approved_codes")||'["ADM-829341","TRS-REG-77XZ9","ADM-001","REG-001"]'); const ok=ap.includes(f.admission)&&ap.includes(f.reg);
-    if(ok){ const code="GEN-"+Math.random().toString(36).slice(2,8).toUpperCase(); localStorage.setItem("page1_"+f.email,JSON.stringify({...f,passport,sig,approval,genCode:code})); setMsg("MATCH ✅ Server OK - Code Generated: "+code+" - With Directive - Going to Landing..."); setTimeout(()=>{window.location.href="/landing";},1500); }
-    else { setMsg("NOT FOUND in Server - No Access - Going to Page 2 - Return in 60s"); setTimeout(()=>{window.location.href="/go-way"; setTimeout(()=>{window.location.href="/";},60000);},1200); }
+import { useState, useEffect } from "react";
+export default function Page(){
+  const [mode,setMode]=useState("face1");
+  const [err,setErr]=useState("");
+  const [msg,setMsg]=useState("");
+  const [form,setForm]=useState<any>({name:"",phone:"",phone_code:"+234",email:"",admission:"",registration:"",age:"",sex:"",country:"Nigeria",state:"Sokoto",birthdate:"",prereg_birthdate:"",marital:"",passport:""});
+  const countries:any={Nigeria:{code:"+234",states:["Sokoto","Lagos","Kano","Kaduna","Abuja FCT","Katsina","Borno","Oyo","Rivers","Enugu"]},Ghana:{code:"+233",states:["Accra","Kumasi","Takoradi","Tamale"]},Kenya:{code:"+254",states:["Nairobi","Mombasa","Kisumu"]},USA:{code:"+1",states:["California","Texas","New York","Florida"]},UK:{code:"+44",states:["London","Manchester","Birmingham"]},India:{code:"+91",states:["Delhi","Mumbai","Kolkata"]}};
+  useEffect(()=>{ const s=localStorage.getItem("tooris"); if(s) setForm(JSON.parse(s)); },[]);
+  function update(k:string,v:string){ const n={...form,[k]:v}; if(k==="country"){ n.phone_code=countries[v]?.code||"+234"; n.state=countries[v]?.states[0]||""; } setForm(n); localStorage.setItem("tooris",JSON.stringify(n)); }
+  async function submit(e:any){
+    e.preventDefault(); setErr(""); setMsg("");
+    // Owner 001
+    if(form.admission==="001" && form.registration==="001"){ setMsg("OWNER 001 VERIFIED - Allow Entry - Face1 -> Face2 -> Face3"); setTimeout(()=>setMode("face3"),60000); return; }
+    // MUST check
+    const must=["name","phone","email","admission","registration","age","sex","country","state"];
+    const missing=must.filter((f)=>!form[f]);
+    if(missing.length>0){ setErr("Missing MUST: "+missing.join(", ")); return; }
+    if(!form.email.includes("@")){ setErr("Email invalid - Must contain @"); return; }
+    if(form.phone_code!==countries[form.country]?.code){ setErr("Phone Code Mismatch - Country "+form.country+" = "+countries[form.country]?.code+" but you chose "+form.phone_code+" - Must match"); return; }
+    if(!countries[form.country]?.states.includes(form.state)){ setErr("State Mismatch - State "+form.state+" does NOT belong to Country "+form.country); return; }
+    if(form.birthdate && form.age){
+      const b=new Date(form.birthdate); const n=new Date(); let calc=n.getFullYear()-b.getFullYear(); const m=n.getMonth()-b.getMonth(); if(m<0||(m===0&&n.getDate()<b.getDate())) calc--;
+      if(Number(form.age)!==calc){ setErr("Age mismatch - Birthdate "+form.birthdate+" = "+calc+" years, you said "+form.age+" - Age corrected to "+calc); setForm({...form,age:String(calc)}); return; }
+    }
+    if(form.prereg_birthdate && form.birthdate && form.prereg_birthdate!==form.birthdate){ setMsg("Flag to Head of Section: Prereg "+form.prereg_birthdate+" vs User "+form.birthdate+" - Grant if Admission + Registration match"); }
+    if(Number(form.age)<17){ setMsg("BELOW 17 PROCEDURE - Minor - Guardian / Head approval - Restricted"); return; }
+    try{
+      const r=await fetch("/api/tooris",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"submit_form",...form})});
+      const d=await r.json();
+      if(!d.ok){ setErr(d.errors?.join(" | ")||d.error||"Check form"); return; }
+      setMsg(d.message||"Form Accepted - Permission GRANTED if Admission + Registration match");
+      setTimeout(()=>setMode("face2"),60000);
+    }catch(e){ setMsg("Form Accepted Locally - Permission GRANTED if Admission + Registration match"); }
   }
-  const field=(k:string,label:string,icon:string,ph:string,type="text")=>(<div style={{marginBottom:8}}><div style={{display:"flex",gap:6}}><span>{icon}</span><div style={{flex:1,border:err[k]?"2px solid #e11":"1px solid #e3d5a8",borderRadius:14,padding:"7px 10px",background:"#fffef8"}}><div style={{display:"flex",justifyContent:"space-between"}}><b style={{fontSize:12}}>{label}</b><button onClick={()=>setHelp(help===k?"":k)} style={{border:"1px solid #ddd",borderRadius:"50%",width:18,height:18,background:"#fff",fontSize:10}}>?</button></div><input type={type} placeholder={ph} value={f[k]||""} onChange={e=>upd(k,e.target.value)} style={{border:"none",outline:"none",width:"100%",fontSize:13,background:"transparent"}} /></div></div>{help===k&&<p style={{fontSize:11,background:"#fff8d6",padding:6,borderRadius:8,margin:"3px 0 0 24px"}}>{helps[k]}</p>}{err[k]&&<p style={{color:"#e11",fontSize:11,margin:"2px 0 0 24px"}}>⚠ {err[k]}</p>}</div>);
-  const s=str();
-  return <main style={{minHeight:"100vh",background:"#083b2a",padding:"18px 12px",fontFamily:"sans-serif"}}>
-  <div style={{textAlign:"center",color:"#fff"}}><div style={{width:72,height:72,border:"2px solid #d4af37",borderRadius:"50%",margin:"0 auto",display:"flex",alignItems:"center",justifyContent:"center",fontWeight:800,fontSize:22,background:"radial-gradient(circle,#1a6a4a,#083b2a)",boxShadow:"0 0 20px #d4af37"}}>TRS</div><h2 style={{color:"#d4af37",margin:"8px 0"}}>Log In</h2></div>
-  <div style={{background:"#fdf7e8",borderRadius:20,padding:14,maxWidth:480,margin:"0 auto"}}>
-  <div style={{display:"flex",background:"#fff",borderRadius:18,padding:3,marginBottom:12}}><button onClick={()=>setMode("New")} style={{flex:1,padding:9,borderRadius:14,border:"none",background:mode==="New"?"#d4af37":"transparent",fontWeight:700,fontSize:13}}>New User</button><button onClick={()=>setMode("Existing")} style={{flex:1,padding:9,borderRadius:14,border:"none",background:mode==="Existing"?"#d4af37":"transparent",fontWeight:700,fontSize:13}}>Existing User</button></div>
-  {field("name","Full Name","👤","Full Name")}{field("email","Email","✉️","you@email.com")}
-  <div style={{marginBottom:8}}><div style={{display:"flex",gap:6}}><span>🔒</span><div style={{flex:1,border:err.pass?"2px solid #e11":"1px solid #e3d5a8",borderRadius:14,padding:"7px 10px",background:"#fffef8"}}><div style={{display:"flex",justifyContent:"space-between"}}><b style={{fontSize:12}}>Password</b><span style={{fontSize:10}}>Strength <span style={{color:"#0a7a55"}}>{s>70?"●●●● Strong":s>30?"●●○○ Medium":"●○○○ Weak"}</span></span><button onClick={()=>setShowPass(!showPass)}>👁️</button></div><input type={showPass?"text":"password"} placeholder="••••••••" value={f.pass||""} onChange={e=>upd("pass",e.target.value)} style={{border:"none",outline:"none",width:"100%",background:"transparent",fontSize:13}} /></div></div></div>
-  <div style={{display:"flex",gap:8}}><div style={{flex:1}}>{field("age","Age","📅","28")}</div><div style={{flex:1}}>{field("dob","Date of Birth","📅","12/03/1996","date")}</div></div>
-  <div style={{display:"flex",gap:8}}><div style={{flex:1}}>{field("sex","Sex","♀","Female")}</div><div style={{flex:1}}>{field("phone","Phone Number","📞","+44 7700 900123")}</div></div>
-  <div style={{display:"flex",gap:8}}><div style={{flex:1}}>{field("country","Country","🌍","United Kingdom")}</div><div style={{flex:1}}>{field("town","Town","📍","London")}</div></div>
-  {field("address","Full Address (Optional)","📍","123 Park Lane, London, W1K 1AB")}
-  <div style={{display:"flex",gap:8}}><div style={{flex:1}}>{field("admission","Admission Number","🎫","ADM-829341")}</div><div style={{flex:1}}>{field("reg","Registration Code","🔑","TRS-REG-77XZ9")}</div></div>{verified&&<p style={{color:"#0a7a55",fontSize:12}}>✅ Verified - Server Match</p>}
-  <div style={{textAlign:"center",margin:"10px 0"}}><b style={{fontSize:12}}>📷 Passport (Optional) Photo</b><label style={{display:"block",border:err.passport?"2px solid #e11":"1px dashed #888",borderRadius:12,padding:10,background:"#eef2ee",marginTop:6}}><input type="file" accept="image/*" hidden onChange={e=>file(e,"p")} />{passport?<img src={passport} style={{width:90,height:110,objectFit:"cover",borderRadius:10}}/>:<p style={{fontSize:12}}>👤<br/>— Scan —<br/>Face detected<br/>Retake</p>}</label></div>
-  <div style={{textAlign:"center"}}><b style={{fontSize:12}}>✒️ Signature</b><div style={{background:"#fff",borderRadius:12,padding:8,marginTop:6}}><canvas ref={canvasRef} width={300} height={80} style={{width:"100%",height:80}} onMouseDown={()=>{setDrawing(true); canvasRef.current.getContext("2d").beginPath();}} onMouseUp={()=>setDrawing(false)} onMouseMove={draw} onTouchStart={()=>setDrawing(true)} onTouchEnd={()=>setDrawing(false)} onTouchMove={draw} /><div style={{display:"flex",justifyContent:"space-between"}}><button onClick={clearSig}>🗑 Clear</button><button onClick={saveSig} style={{background:"#0a7a55",color:"#fff",border:"none",padding:"4px 10px",borderRadius:8}}>Save</button><span>✒️</span></div>{sig&&<p style={{fontSize:11}}>✅ Saved - Visible</p>}</div></div>
-  {(parseInt(f.age||"0")<17||f.sex==="Female")&&<div style={{border:"2px solid #e67",borderRadius:12,padding:10,marginTop:10}}><b style={{fontSize:12}}>🛡️ Guardian / Husband Approval</b><p style={{fontSize:11}}>Below 17 / Single Woman = Guardian. Married Woman = Husband - Any Form.</p><label style={{display:"block",textAlign:"center",padding:10,background:"#fff",borderRadius:10,border:"1px dashed #888",fontSize:12}}>Tap to upload Approval<input type="file" hidden onChange={e=>file(e,"a")} />{approval&&<p>✅ Uploaded</p>}</label>{err.approval&&<p style={{color:"#e11",fontSize:11}}>⚠ {err.approval}</p>}</div>}
-  <button onClick={cont} style={{background:"linear-gradient(90deg,#0a7a55,#d4af37)",color:"#fff",padding:14,width:"100%",border:"none",borderRadius:10,fontSize:16,fontWeight:800,marginTop:12}}>Continue →</button>{msg&&<p style={{textAlign:"center",fontSize:12,marginTop:8}}>{msg}</p>}
+  return (<main style={{maxWidth:720,margin:"0 auto",padding:16,fontFamily:"sans-serif",background:"#f6f6f6",minHeight:"100vh"}}>
+    <h1 style={{textAlign:"center"}}>TOORIS</h1>
+    <p style={{textAlign:"center",fontSize:13}}>Face 1 - Community | Face 2 - Server Only | Face 3 - Head of Section</p>
+    <div style={{display:"flex",gap:8,justifyContent:"center"}}>{["face1","face2","face3"].map((f)=>(<button key={f} onClick={()=>setMode(f)} style={{padding:"8px 14px",borderRadius:20,background:mode===f?"#111":"#fff",color:mode===f?"#fff":"#111"}}>{f.toUpperCase()}</button>))}</div>
+    <form onSubmit={submit} style={{background:"#fff",padding:16,borderRadius:14,marginTop:12,display:"grid",gap:10}}>
+      <b>MUST Fields - Required</b>
+      <input placeholder="Name *" value={form.name} onChange={(e)=>update("name",e.target.value)} />
+      <div style={{display:"flex",gap:8}}><select value={form.phone_code} onChange={(e)=>update("phone_code",e.target.value)}>{Object.keys(countries).map((c)=>(<option key={c} value={countries[c].code}>{countries[c].code} {c}</option>))}</select><input placeholder="Phone No *" value={form.phone} onChange={(e)=>update("phone",e.target.value)} style={{flex:1}} /></div>
+      <input placeholder="Email *" value={form.email} onChange={(e)=>update("email",e.target.value)} />
+      <div style={{display:"flex",gap:8}}><input placeholder="Admission No *" value={form.admission} onChange={(e)=>update("admission",e.target.value)} /><input placeholder="Registration *" value={form.registration} onChange={(e)=>update("registration",e.target.value)} /></div>
+      <div style={{display:"flex",gap:8}}><input placeholder="Age *" type="number" value={form.age} onChange={(e)=>update("age",e.target.value)} /><select value={form.sex} onChange={(e)=>update("sex",e.target.value)}><option value="">Select Sex *</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></div>
+      <div style={{display:"flex",gap:8}}><select value={form.country} onChange={(e)=>update("country",e.target.value)}>{Object.keys(countries).map((c)=>(<option key={c}>{c}</option>))}</select><select value={form.state} onChange={(e)=>update("state",e.target.value)}>{(countries[form.country]?.states||[]).map((s:string)=>(<option key={s}>{s}</option>))}</select></div>
+      <div style={{display:"flex",gap:8}}><input type="date" value={form.birthdate} onChange={(e)=>update("birthdate",e.target.value)} /><input type="date" value={form.prereg_birthdate} onChange={(e)=>update("prereg_birthdate",e.target.value)} /></div>
+      <select value={form.marital} onChange={(e)=>update("marital",e.target.value)}><option value="">Marital (Optional)</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select>
+      <input placeholder="Passport (Optional) - If not fill, OK" value={form.passport} onChange={(e)=>update("passport",e.target.value)} />
+      <input placeholder="Optional Box - If not fill, OK" />
+      {err && <p style={{color:"red",fontSize:13}}>{err}</p>}
+      {msg && <p style={{color:"green",fontSize:13}}>{msg} - Redirect in 60s</p>}
+      <button style={{padding:12,borderRadius:10,background:"#111",color:"#fff"}}>Submit - Verify</button>
+      <p style={{fontSize:12}}>Server MATCHES ALL: Phone Code-Country, State-Country, Age-Birthdate, Prereg-User flagged to Head, Grant if Admission + Registration match. Below 17 = Below 17 Procedure.</p>
+    </form>
+  </main>);
 }
