@@ -20,7 +20,7 @@ async function submit(ev:any){ ev.preventDefault(); ev.stopPropagation();
     if(!f.registration || !/^[0-9]{3}$/.test(f.registration)) errs.registration="Incorrect - 3 digits";
     if(Object.keys(errs).length>0){ setE(errs); setM("Fix red boxes - NO access"); return; }
     try{ const r=await fetch("/api/tooris",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"page1_verify",login:f.login,password:f.password,admission:f.admission,registration:f.registration})}); const d=await r.json().catch(()=>({ok:false,error:"Server - Bad response - NO access"})); if(!r.ok || !d.ok){ setE(d.fieldErrors||{login:"Incorrect - Server rejected"}); setM(d.error||"Server rejected - NO access"); return; } }catch(err){ setM("Server - Cannot verify - NO access"); return; }
-    setM("Verified - Go Face 2"); setTimeout(()=>window.location.href="/face2",1000); return;
+    setM(""); setTimeout(()=>window.location.href="/face2",1000); return;
   }
   if(!f.fullname||!f.login||!f.password||!f.admission||!f.registration){ setE({fullname:!f.fullname?"Incorrect - Required":undefined,login:!f.login?"Incorrect - Required":undefined,password:!f.password?"Incorrect - Required":undefined,admission:!f.admission?"Incorrect - Required":undefined,registration:!f.registration?"Incorrect - Required":undefined}); setM("Fill required boxes - NO access"); return; } setM("Account Created - Now Log In"); setTab("Log In");
 }
