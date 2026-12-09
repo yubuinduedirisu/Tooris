@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { PLACES, COUNTRY_CODES } from "./lib/tooris-places";
 export default function Page(){
 const [tab,setTab]=useState("Log In");
